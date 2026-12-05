@@ -1,0 +1,3595 @@
+{
+  "generated_at": "05.12.2026 15:14",
+  "brand": "VibeTokens",
+  "seller_name": "POLICEA",
+  "seller_id": "4233111",
+  "seller_url": "https://funpay.com/users/4233111/",
+  "total_offers": "18 354",
+  "total_sellers": "812",
+  "category_count": 12,
+  "counts": {
+    "P0": 0,
+    "P1": 12,
+    "P2": 14
+  },
+  "total_recommendations": 26,
+  "top_recommendations": [
+    {
+      "rule": "R12",
+      "priority": "P1",
+      "category": "API-ключ DeepSeek",
+      "category_id": "4506",
+      "category_game": "DeepSeek",
+      "title": "Вас нет в категории, где идёт торговля",
+      "action": "Проверить запуск лотов здесь: медиана цены 266 ₽, цена за 1M токенов около 1.43 ₽/1M.",
+      "evidence": "2000 лотов от 163 продавцов, суммарно 2359930 отзывов"
+    },
+    {
+      "rule": "R12",
+      "priority": "P1",
+      "category": "Подписка",
+      "category_id": "3559",
+      "category_game": "ChatGPT",
+      "title": "Вас нет в категории, где идёт торговля",
+      "action": "Проверить запуск лотов здесь: медиана цены 2 600 ₽, цена за 1M токенов около —.",
+      "evidence": "1443 лотов от 184 продавцов, суммарно 24648095 отзывов"
+    },
+    {
+      "rule": "R12",
+      "priority": "P1",
+      "category": "Подписка",
+      "category_id": "3173",
+      "category_game": "Claude",
+      "title": "Вас нет в категории, где идёт торговля",
+      "action": "Проверить запуск лотов здесь: медиана цены 17 566 ₽, цена за 1M токенов около —.",
+      "evidence": "252 лотов от 61 продавцов, суммарно 4148376 отзывов"
+    },
+    {
+      "rule": "R12",
+      "priority": "P1",
+      "category": "Пополнение баланса API",
+      "category_id": "4505",
+      "category_game": "DeepSeek",
+      "title": "Вас нет в категории, где идёт торговля",
+      "action": "Проверить запуск лотов здесь: медиана цены 884 ₽, цена за 1M токенов около 1.75 ₽/1M.",
+      "evidence": "1041 лотов от 133 продавцов, суммарно 2651505 отзывов"
+    },
+    {
+      "rule": "R12",
+      "priority": "P1",
+      "category": "Токены",
+      "category_id": "4448",
+      "category_game": "ChatGPT",
+      "title": "Вас нет в категории, где идёт торговля",
+      "action": "Проверить запуск лотов здесь: медиана цены 290 ₽, цена за 1M токенов около 2.69 ₽/1M.",
+      "evidence": "2000 лотов от 168 продавцов, суммарно 2377220 отзывов"
+    },
+    {
+      "rule": "R12",
+      "priority": "P1",
+      "category": "Токены",
+      "category_id": "4234",
+      "category_game": "Claude",
+      "title": "Вас нет в категории, где идёт торговля",
+      "action": "Проверить запуск лотов здесь: медиана цены 211 ₽, цена за 1M токенов около 1.56 ₽/1M.",
+      "evidence": "2000 лотов от 204 продавцов, суммарно 1712029 отзывов"
+    },
+    {
+      "rule": "R12",
+      "priority": "P1",
+      "category": "Токены",
+      "category_id": "4615",
+      "category_game": "Gemini",
+      "title": "Вас нет в категории, где идёт торговля",
+      "action": "Проверить запуск лотов здесь: медиана цены 311 ₽, цена за 1M токенов около 2.63 ₽/1M.",
+      "evidence": "2000 лотов от 160 продавцов, суммарно 1941639 отзывов"
+    },
+    {
+      "rule": "R12",
+      "priority": "P1",
+      "category": "Токены",
+      "category_id": "4629",
+      "category_game": "Grok",
+      "title": "Вас нет в категории, где идёт торговля",
+      "action": "Проверить запуск лотов здесь: медиана цены 299 ₽, цена за 1M токенов около 1.70 ₽/1M.",
+      "evidence": "2000 лотов от 151 продавцов, суммарно 1782260 отзывов"
+    }
+  ],
+  "categories": [
+    {
+      "id": "4506",
+      "name": "API-ключ DeepSeek",
+      "game": "DeepSeek",
+      "offers": 2000,
+      "sellers": 163,
+      "offers_with_volume": 1513,
+      "auto_share": 42.199999999999996,
+      "promo_share": 0.05,
+      "online_share": 96.35000000000001,
+      "price_stats": {
+        "count": 2000,
+        "min": 0.84,
+        "p10": 11.956,
+        "p25": 51.83,
+        "median": 266.03,
+        "p75": 1247.75,
+        "p90": 4319.6,
+        "max": 342159.0,
+        "mean": 2986.0975
+      },
+      "unit_price_stats": {
+        "count": 1513,
+        "min": 0.0038,
+        "p10": 0.3362,
+        "p25": 0.6691,
+        "median": 1.428,
+        "p75": 3.0036,
+        "p90": 5.0291,
+        "max": 2200.0,
+        "mean": 3.9468
+      },
+      "unit_histogram": [
+        {
+          "label": "0.003–0.01",
+          "count": 2,
+          "height": 0.4,
+          "is_opportunity": true
+        },
+        {
+          "label": "0.01–0.03",
+          "count": 1,
+          "height": 0.2,
+          "is_opportunity": false
+        },
+        {
+          "label": "0.03–0.1",
+          "count": 1,
+          "height": 0.2,
+          "is_opportunity": false
+        },
+        {
+          "label": "0.1–0.3",
+          "count": 100,
+          "height": 19.0,
+          "is_opportunity": false
+        },
+        {
+          "label": "0.3–1",
+          "count": 491,
+          "height": 93.3,
+          "is_opportunity": false
+        },
+        {
+          "label": "1–3",
+          "count": 526,
+          "height": 100.0,
+          "is_opportunity": false
+        },
+        {
+          "label": "3–10",
+          "count": 338,
+          "height": 64.3,
+          "is_opportunity": false
+        },
+        {
+          "label": "10–30",
+          "count": 50,
+          "height": 9.5,
+          "is_opportunity": false
+        },
+        {
+          "label": "30–100",
+          "count": 3,
+          "height": 0.6,
+          "is_opportunity": false
+        },
+        {
+          "label": ">1 000",
+          "count": 1,
+          "height": 0.2,
+          "is_opportunity": true
+        }
+      ],
+      "model_counts": [
+        [
+          "DeepSeek V4 Pro",
+          1040
+        ],
+        [
+          "DeepSeek V4 Flash",
+          908
+        ],
+        [
+          "DeepSeek V4.1",
+          453
+        ],
+        [
+          "Claude Opus",
+          239
+        ],
+        [
+          "GLM",
+          235
+        ],
+        [
+          "Kimi",
+          208
+        ],
+        [
+          "Claude",
+          193
+        ],
+        [
+          "GPT-6",
+          190
+        ],
+        [
+          "Qwen",
+          188
+        ],
+        [
+          "DeepSeek",
+          188
+        ],
+        [
+          "Codex",
+          187
+        ],
+        [
+          "Grok",
+          154
+        ]
+      ],
+      "positions": [],
+      "competitors": [
+        {
+          "name": "StasikD",
+          "seller_id": "6083771",
+          "score": 88.8,
+          "reviews": 10129,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 19,
+          "price_min": "7.97 ₽",
+          "price_max": "11 398 ₽",
+          "families": "DeepSeek"
+        },
+        {
+          "name": "dreamFN",
+          "seller_id": "15632176",
+          "score": 84.7,
+          "reviews": 3840,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 20,
+          "price_min": "1.00 ₽",
+          "price_max": "4 533 ₽",
+          "families": "DeepSeek"
+        },
+        {
+          "name": "theblesswield",
+          "seller_id": "15857327",
+          "score": 84.5,
+          "reviews": 4328,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 95.0,
+          "offers": 20,
+          "price_min": "1.14 ₽",
+          "price_max": "1 660 ₽",
+          "families": "DeepSeek"
+        },
+        {
+          "name": "Deadyyyy",
+          "seller_id": "3427434",
+          "score": 84.2,
+          "reviews": 3371,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 20,
+          "price_min": "30.55 ₽",
+          "price_max": "79 927 ₽",
+          "families": "DeepSeek"
+        },
+        {
+          "name": "MelodiaShop",
+          "seller_id": "13658661",
+          "score": 84.0,
+          "reviews": 8465,
+          "rating": 4.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 2,
+          "price_min": "2.28 ₽",
+          "price_max": "22.81 ₽",
+          "families": "DeepSeek"
+        },
+        {
+          "name": "Semeeg",
+          "seller_id": "5212996",
+          "score": 83.8,
+          "reviews": 3098,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 20,
+          "price_min": "2.84 ₽",
+          "price_max": "22 811 ₽",
+          "families": "DeepSeek"
+        },
+        {
+          "name": "GameBosss",
+          "seller_id": "6515745",
+          "score": 83.1,
+          "reviews": 2615,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 20,
+          "price_min": "11.43 ₽",
+          "price_max": "6 877 ₽",
+          "families": "Claude, Codex"
+        },
+        {
+          "name": "Lakioil",
+          "seller_id": "4430731",
+          "score": 82.7,
+          "reviews": 2371,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 19,
+          "price_min": "35.73 ₽",
+          "price_max": "29 730 ₽",
+          "families": "DeepSeek"
+        },
+        {
+          "name": "JongoFTK",
+          "seller_id": "7696082",
+          "score": 82.6,
+          "reviews": 2322,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 20,
+          "price_min": "1.71 ₽",
+          "price_max": "1 625 ₽",
+          "families": "DeepSeek"
+        },
+        {
+          "name": "GefiStore",
+          "seller_id": "17841025",
+          "score": 82.4,
+          "reviews": 2241,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 1,
+          "price_min": "11.92 ₽",
+          "price_max": "11.92 ₽",
+          "families": "DeepSeek"
+        }
+      ],
+      "opportunities": [
+        {
+          "label": "0.003–0.01",
+          "count": 2,
+          "reviews_per_offer": 2947.5
+        },
+        {
+          "label": ">1 000",
+          "count": 1,
+          "reviews_per_offer": 3098.0
+        }
+      ],
+      "recommendations": [
+        {
+          "rule": "R12",
+          "priority": "P1",
+          "category": "API-ключ DeepSeek",
+          "category_id": "4506",
+          "category_game": "DeepSeek",
+          "title": "Вас нет в категории, где идёт торговля",
+          "action": "Проверить запуск лотов здесь: медиана цены 266 ₽, цена за 1M токенов около 1.43 ₽/1M.",
+          "evidence": "2000 лотов от 163 продавцов, суммарно 2359930 отзывов"
+        },
+        {
+          "rule": "R8",
+          "priority": "P2",
+          "category": "API-ключ DeepSeek",
+          "category_id": "4506",
+          "category_game": "DeepSeek",
+          "title": "Свободная зона 0.003–0.01 за 1M токенов",
+          "action": "Проверить лот с ценой в диапазоне 0.003–0.01 за 1M токенов: предложения мало, а спрос выше среднего.",
+          "evidence": "в зоне 2 лотов при среднем 2947.5 отзывов на лот у их продавцов против 1334.1 в среднем по категории"
+        },
+        {
+          "rule": "R8",
+          "priority": "P2",
+          "category": "API-ключ DeepSeek",
+          "category_id": "4506",
+          "category_game": "DeepSeek",
+          "title": "Свободная зона >1 000 за 1M токенов",
+          "action": "Проверить лот с ценой в диапазоне >1 000 за 1M токенов: предложения мало, а спрос выше среднего.",
+          "evidence": "в зоне 1 лотов при среднем 3098.0 отзывов на лот у их продавцов против 1334.1 в среднем по категории"
+        }
+      ],
+      "has_target": false
+    },
+    {
+      "id": "3559",
+      "name": "Подписка",
+      "game": "ChatGPT",
+      "offers": 1443,
+      "sellers": 184,
+      "offers_with_volume": 0,
+      "auto_share": 0.0,
+      "promo_share": 0.0,
+      "online_share": 96.88149688149689,
+      "price_stats": {
+        "count": 1443,
+        "min": 54.06,
+        "p10": 649.0,
+        "p25": 1745.0,
+        "median": 2600.0,
+        "p75": 12948.0,
+        "p90": 22831.0,
+        "max": 170000.0,
+        "mean": 9997.5907
+      },
+      "unit_price_stats": {
+        "count": 0,
+        "min": null,
+        "p10": null,
+        "p25": null,
+        "median": null,
+        "p75": null,
+        "p90": null,
+        "max": null,
+        "mean": null
+      },
+      "unit_histogram": [],
+      "model_counts": [
+        [
+          "ChatGPT",
+          1209
+        ],
+        [
+          "GPT-6",
+          355
+        ],
+        [
+          "GPT-5",
+          207
+        ],
+        [
+          "Codex",
+          155
+        ],
+        [
+          "GPT-4",
+          16
+        ],
+        [
+          "Sora",
+          13
+        ]
+      ],
+      "positions": [],
+      "competitors": [
+        {
+          "name": "Killerok1",
+          "seller_id": "2091316",
+          "score": 75.0,
+          "reviews": 211160,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 20,
+          "price_min": "793 ₽",
+          "price_max": "55 800 ₽",
+          "families": "ChatGPT"
+        },
+        {
+          "name": "Mondaymorning7",
+          "seller_id": "5657573",
+          "score": 73.6,
+          "reviews": 138243,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 9,
+          "price_min": "416 ₽",
+          "price_max": "53 531 ₽",
+          "families": "ChatGPT"
+        },
+        {
+          "name": "Fludy",
+          "seller_id": "241092",
+          "score": 73.1,
+          "reviews": 118377,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 5,
+          "price_min": "663 ₽",
+          "price_max": "18 624 ₽",
+          "families": "ChatGPT, GPT-6"
+        },
+        {
+          "name": "Shop4U",
+          "seller_id": "2731850",
+          "score": 72.7,
+          "reviews": 103953,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 16,
+          "price_min": "457 ₽",
+          "price_max": "16 695 ₽",
+          "families": "ChatGPT"
+        },
+        {
+          "name": "Roymi",
+          "seller_id": "1804150",
+          "score": 72.5,
+          "reviews": 98689,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 12,
+          "price_min": "994 ₽",
+          "price_max": "60 715 ₽",
+          "families": "ChatGPT, GPT-6, GPT-5"
+        },
+        {
+          "name": "pokupatel21",
+          "seller_id": "924503",
+          "score": 72.0,
+          "reviews": 85431,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 6,
+          "price_min": "416 ₽",
+          "price_max": "9 805 ₽",
+          "families": "ChatGPT, GPT-6"
+        },
+        {
+          "name": "dadaenq",
+          "seller_id": "6027038",
+          "score": 71.4,
+          "reviews": 70418,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 8,
+          "price_min": "489 ₽",
+          "price_max": "16 695 ₽",
+          "families": "ChatGPT"
+        },
+        {
+          "name": "OtetsVitaliySvyatoy",
+          "seller_id": "2591951",
+          "score": 70.3,
+          "reviews": 49727,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 12,
+          "price_min": "733 ₽",
+          "price_max": "14 655 ₽",
+          "families": "ChatGPT, GPT-6, GPT-5"
+        },
+        {
+          "name": "Kebabich",
+          "seller_id": "713412",
+          "score": 70.2,
+          "reviews": 48571,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 4,
+          "price_min": "2 512 ₽",
+          "price_max": "25 123 ₽",
+          "families": "ChatGPT"
+        },
+        {
+          "name": "HelloKitty00",
+          "seller_id": "2123742",
+          "score": 70.1,
+          "reviews": 47184,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 10,
+          "price_min": "575 ₽",
+          "price_max": "13 942 ₽",
+          "families": "ChatGPT"
+        }
+      ],
+      "opportunities": [],
+      "recommendations": [
+        {
+          "rule": "R12",
+          "priority": "P1",
+          "category": "Подписка",
+          "category_id": "3559",
+          "category_game": "ChatGPT",
+          "title": "Вас нет в категории, где идёт торговля",
+          "action": "Проверить запуск лотов здесь: медиана цены 2 600 ₽, цена за 1M токенов около —.",
+          "evidence": "1443 лотов от 184 продавцов, суммарно 24648095 отзывов"
+        }
+      ],
+      "has_target": false
+    },
+    {
+      "id": "3173",
+      "name": "Подписка",
+      "game": "Claude",
+      "offers": 252,
+      "sellers": 61,
+      "offers_with_volume": 0,
+      "auto_share": 1.1904761904761905,
+      "promo_share": 0.3968253968253968,
+      "online_share": 91.66666666666666,
+      "price_stats": {
+        "count": 252,
+        "min": 2500.0,
+        "p10": 3456.1,
+        "p25": 6441.75,
+        "median": 17566.0,
+        "p75": 29212.5,
+        "p90": 35132.0,
+        "max": 306059.0,
+        "mean": 24791.6944
+      },
+      "unit_price_stats": {
+        "count": 0,
+        "min": null,
+        "p10": null,
+        "p25": null,
+        "median": null,
+        "p75": null,
+        "p90": null,
+        "max": null,
+        "mean": null
+      },
+      "unit_histogram": [],
+      "model_counts": [
+        [
+          "Claude",
+          218
+        ]
+      ],
+      "positions": [],
+      "competitors": [
+        {
+          "name": "Qbk666",
+          "seller_id": "11962916",
+          "score": 74.6,
+          "reviews": 6379,
+          "rating": 4.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 1,
+          "price_min": "15 264 ₽",
+          "price_max": "15 264 ₽",
+          "families": "Claude"
+        },
+        {
+          "name": "TheCoolMaxLend",
+          "seller_id": "120675",
+          "score": 71.7,
+          "reviews": 16426,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 2,
+          "price_min": "4 081 ₽",
+          "price_max": "40 808 ₽",
+          "families": "Claude"
+        },
+        {
+          "name": "Killerok1",
+          "seller_id": "2091316",
+          "score": 71.0,
+          "reviews": 211160,
+          "rating": 4.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 4,
+          "price_min": "3 513 ₽",
+          "price_max": "24 019 ₽",
+          "families": "Claude"
+        },
+        {
+          "name": "Valerian96",
+          "seller_id": "6215714",
+          "score": 68.7,
+          "reviews": 30259,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 2,
+          "price_min": "15 303 ₽",
+          "price_max": "29 586 ₽",
+          "families": "Claude"
+        },
+        {
+          "name": "Roymi",
+          "seller_id": "1804150",
+          "score": 68.5,
+          "reviews": 98689,
+          "rating": 4.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 5,
+          "price_min": "3 061 ₽",
+          "price_max": "306 059 ₽",
+          "families": "Claude"
+        },
+        {
+          "name": "Mordekaiser",
+          "seller_id": "908028",
+          "score": 68.3,
+          "reviews": 26734,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 3,
+          "price_min": "2 653 ₽",
+          "price_max": "29 586 ₽",
+          "families": "Claude"
+        },
+        {
+          "name": "bleKlok",
+          "seller_id": "5351742",
+          "score": 67.9,
+          "reviews": 24040,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 3,
+          "price_min": "3 367 ₽",
+          "price_max": "27 035 ₽",
+          "families": "Claude"
+        },
+        {
+          "name": "Vadim223444",
+          "seller_id": "1175505",
+          "score": 67.2,
+          "reviews": 19450,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 3,
+          "price_min": "4 099 ₽",
+          "price_max": "40 988 ₽",
+          "families": "Claude"
+        },
+        {
+          "name": "Sviat6765",
+          "seller_id": "1607658",
+          "score": 66.7,
+          "reviews": 16468,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 5,
+          "price_min": "3 823 ₽",
+          "price_max": "38 224 ₽",
+          "families": "Claude"
+        },
+        {
+          "name": "DIma28102",
+          "seller_id": "487106",
+          "score": 66.5,
+          "reviews": 53026,
+          "rating": 4.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 3,
+          "price_min": "2 990 ₽",
+          "price_max": "286 473 ₽",
+          "families": "Claude"
+        }
+      ],
+      "opportunities": [],
+      "recommendations": [
+        {
+          "rule": "R12",
+          "priority": "P1",
+          "category": "Подписка",
+          "category_id": "3173",
+          "category_game": "Claude",
+          "title": "Вас нет в категории, где идёт торговля",
+          "action": "Проверить запуск лотов здесь: медиана цены 17 566 ₽, цена за 1M токенов около —.",
+          "evidence": "252 лотов от 61 продавцов, суммарно 4148376 отзывов"
+        }
+      ],
+      "has_target": false
+    },
+    {
+      "id": "4505",
+      "name": "Пополнение баланса API",
+      "game": "DeepSeek",
+      "offers": 1041,
+      "sellers": 133,
+      "offers_with_volume": 363,
+      "auto_share": 0.0,
+      "promo_share": 0.0,
+      "online_share": 81.94044188280499,
+      "price_stats": {
+        "count": 1041,
+        "min": 1.13,
+        "p10": 23.95,
+        "p25": 164.94,
+        "median": 884.21,
+        "p75": 3363.0,
+        "p90": 8491.0,
+        "max": 99358.0,
+        "mean": 3214.7644
+      },
+      "unit_price_stats": {
+        "count": 363,
+        "min": 0.0894,
+        "p10": 0.2264,
+        "p25": 0.4497,
+        "median": 1.7509,
+        "p75": 19.4298,
+        "p90": 22.0303,
+        "max": 41.4,
+        "mean": 8.5567
+      },
+      "unit_histogram": [
+        {
+          "label": "0.03–0.1",
+          "count": 1,
+          "height": 0.9,
+          "is_opportunity": true
+        },
+        {
+          "label": "0.1–0.3",
+          "count": 59,
+          "height": 53.2,
+          "is_opportunity": false
+        },
+        {
+          "label": "0.3–1",
+          "count": 74,
+          "height": 66.7,
+          "is_opportunity": false
+        },
+        {
+          "label": "1–3",
+          "count": 81,
+          "height": 73.0,
+          "is_opportunity": false
+        },
+        {
+          "label": "3–10",
+          "count": 24,
+          "height": 21.6,
+          "is_opportunity": false
+        },
+        {
+          "label": "10–30",
+          "count": 111,
+          "height": 100.0,
+          "is_opportunity": false
+        },
+        {
+          "label": "30–100",
+          "count": 13,
+          "height": 11.7,
+          "is_opportunity": false
+        }
+      ],
+      "model_counts": [
+        [
+          "DeepSeek",
+          713
+        ],
+        [
+          "Kimi",
+          193
+        ],
+        [
+          "GLM",
+          183
+        ],
+        [
+          "DeepSeek V4.1",
+          171
+        ],
+        [
+          "DeepSeek V4 Flash",
+          171
+        ],
+        [
+          "Qwen",
+          162
+        ],
+        [
+          "DeepSeek V4 Pro",
+          107
+        ],
+        [
+          "GPT-6",
+          57
+        ],
+        [
+          "Gemini",
+          44
+        ],
+        [
+          "Claude",
+          41
+        ],
+        [
+          "Grok",
+          33
+        ],
+        [
+          "Claude Opus",
+          27
+        ]
+      ],
+      "positions": [],
+      "competitors": [
+        {
+          "name": "Roymi",
+          "seller_id": "1804150",
+          "score": 75.0,
+          "reviews": 98689,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 1,
+          "price_min": "138 ₽",
+          "price_max": "138 ₽",
+          "families": "DeepSeek"
+        },
+        {
+          "name": "OtetsVitaliySvyatoy",
+          "seller_id": "2591951",
+          "score": 72.6,
+          "reviews": 49727,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 6,
+          "price_min": "174 ₽",
+          "price_max": "3 252 ₽",
+          "families": "DeepSeek"
+        },
+        {
+          "name": "Acclair",
+          "seller_id": "7270081",
+          "score": 72.5,
+          "reviews": 48392,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 19,
+          "price_min": "161 ₽",
+          "price_max": "59 172 ₽",
+          "families": "DeepSeek"
+        },
+        {
+          "name": "dirtywest",
+          "seller_id": "8503986",
+          "score": 71.5,
+          "reviews": 35720,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 1,
+          "price_min": "376 ₽",
+          "price_max": "376 ₽",
+          "families": "DeepSeek"
+        },
+        {
+          "name": "StarGrace",
+          "seller_id": "2130085",
+          "score": 71.0,
+          "reviews": 31217,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 1,
+          "price_min": "137 ₽",
+          "price_max": "137 ₽",
+          "families": "DeepSeek"
+        },
+        {
+          "name": "Sellaccount00",
+          "seller_id": "4214919",
+          "score": 70.6,
+          "reviews": 27655,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 1,
+          "price_min": "134 ₽",
+          "price_max": "134 ₽",
+          "families": "DeepSeek"
+        },
+        {
+          "name": "annstasia",
+          "seller_id": "7291344",
+          "score": 69.9,
+          "reviews": 23000,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 1,
+          "price_min": "138 ₽",
+          "price_max": "138 ₽",
+          "families": "DeepSeek"
+        },
+        {
+          "name": "Darz1X",
+          "seller_id": "5684627",
+          "score": 68.8,
+          "reviews": 16386,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 6,
+          "price_min": "174 ₽",
+          "price_max": "3 252 ₽",
+          "families": "DeepSeek"
+        },
+        {
+          "name": "Karakasartas",
+          "seller_id": "2378310",
+          "score": 68.7,
+          "reviews": 16318,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 1,
+          "price_min": "125 ₽",
+          "price_max": "125 ₽",
+          "families": "DeepSeek"
+        },
+        {
+          "name": "K0piIka",
+          "seller_id": "8580313",
+          "score": 68.7,
+          "reviews": 15966,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 6,
+          "price_min": "174 ₽",
+          "price_max": "3 252 ₽",
+          "families": "DeepSeek"
+        }
+      ],
+      "opportunities": [
+        {
+          "label": "0.03–0.1",
+          "count": 1,
+          "reviews_per_offer": 1390.0
+        }
+      ],
+      "recommendations": [
+        {
+          "rule": "R12",
+          "priority": "P1",
+          "category": "Пополнение баланса API",
+          "category_id": "4505",
+          "category_game": "DeepSeek",
+          "title": "Вас нет в категории, где идёт торговля",
+          "action": "Проверить запуск лотов здесь: медиана цены 884 ₽, цена за 1M токенов около 1.75 ₽/1M.",
+          "evidence": "1041 лотов от 133 продавцов, суммарно 2651505 отзывов"
+        },
+        {
+          "rule": "R8",
+          "priority": "P2",
+          "category": "Пополнение баланса API",
+          "category_id": "4505",
+          "category_game": "DeepSeek",
+          "title": "Свободная зона 0.03–0.1 за 1M токенов",
+          "action": "Проверить лот с ценой в диапазоне 0.03–0.1 за 1M токенов: предложения мало, а спрос выше среднего.",
+          "evidence": "в зоне 1 лотов при среднем 1390.0 отзывов на лот у их продавцов против 413.6 в среднем по категории"
+        }
+      ],
+      "has_target": false
+    },
+    {
+      "id": "4448",
+      "name": "Токены",
+      "game": "ChatGPT",
+      "offers": 2000,
+      "sellers": 168,
+      "offers_with_volume": 1574,
+      "auto_share": 43.4,
+      "promo_share": 0.05,
+      "online_share": 96.2,
+      "price_stats": {
+        "count": 2000,
+        "min": 0.54,
+        "p10": 8.839,
+        "p25": 46.9225,
+        "median": 289.97,
+        "p75": 1465.75,
+        "p90": 5492.8,
+        "max": 210794.0,
+        "mean": 2945.8134
+      },
+      "unit_price_stats": {
+        "count": 1574,
+        "min": 0.117,
+        "p10": 0.3515,
+        "p25": 0.8886,
+        "median": 2.6942,
+        "p75": 5.1959,
+        "p90": 19.6192,
+        "max": 312.3,
+        "mean": 7.0933
+      },
+      "unit_histogram": [
+        {
+          "label": "0.1–0.3",
+          "count": 103,
+          "height": 22.1,
+          "is_opportunity": false
+        },
+        {
+          "label": "0.3–1",
+          "count": 320,
+          "height": 68.7,
+          "is_opportunity": false
+        },
+        {
+          "label": "1–3",
+          "count": 449,
+          "height": 96.4,
+          "is_opportunity": false
+        },
+        {
+          "label": "3–10",
+          "count": 466,
+          "height": 100.0,
+          "is_opportunity": false
+        },
+        {
+          "label": "10–30",
+          "count": 182,
+          "height": 39.1,
+          "is_opportunity": true
+        },
+        {
+          "label": "30–100",
+          "count": 37,
+          "height": 7.9,
+          "is_opportunity": true
+        },
+        {
+          "label": "100–300",
+          "count": 16,
+          "height": 3.4,
+          "is_opportunity": false
+        },
+        {
+          "label": "300–1 000",
+          "count": 1,
+          "height": 0.2,
+          "is_opportunity": false
+        }
+      ],
+      "model_counts": [
+        [
+          "GPT-6",
+          1175
+        ],
+        [
+          "Codex",
+          453
+        ],
+        [
+          "Claude Opus",
+          379
+        ],
+        [
+          "ChatGPT",
+          243
+        ],
+        [
+          "GPT-5",
+          197
+        ],
+        [
+          "Claude",
+          133
+        ],
+        [
+          "Kimi",
+          111
+        ],
+        [
+          "Gemini",
+          110
+        ],
+        [
+          "GLM",
+          109
+        ],
+        [
+          "DeepSeek",
+          78
+        ],
+        [
+          "Grok",
+          73
+        ],
+        [
+          "Qwen",
+          54
+        ]
+      ],
+      "positions": [],
+      "competitors": [
+        {
+          "name": "StasikD",
+          "seller_id": "6083771",
+          "score": 87.9,
+          "reviews": 10129,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 24,
+          "price_min": "1.17 ₽",
+          "price_max": "40 045 ₽",
+          "families": "GPT-6"
+        },
+        {
+          "name": "Kubansss",
+          "seller_id": "3937075",
+          "score": 84.3,
+          "reviews": 4228,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 11,
+          "price_min": "46.84 ₽",
+          "price_max": "19 160 ₽",
+          "families": "GPT-6, GPT-5, ChatGPT, Codex"
+        },
+        {
+          "name": "dreamFN",
+          "seller_id": "15632176",
+          "score": 83.9,
+          "reviews": 3840,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 28,
+          "price_min": "1.86 ₽",
+          "price_max": "4 654 ₽",
+          "families": "GPT-6, GPT-5, Claude"
+        },
+        {
+          "name": "Deadyyyy",
+          "seller_id": "3427434",
+          "score": 83.4,
+          "reviews": 3371,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 20,
+          "price_min": "30.80 ₽",
+          "price_max": "80 603 ₽",
+          "families": "GPT-6"
+        },
+        {
+          "name": "Jopsik",
+          "seller_id": "730238",
+          "score": 83.4,
+          "reviews": 2543,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 9,
+          "price_min": "105 ₽",
+          "price_max": "1 757 ₽",
+          "families": "Codex"
+        },
+        {
+          "name": "fylamewq",
+          "seller_id": "5002725",
+          "score": 83.3,
+          "reviews": 3299,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 1,
+          "price_min": "4.00 ₽",
+          "price_max": "4.00 ₽",
+          "families": ""
+        },
+        {
+          "name": "Semeeg",
+          "seller_id": "5212996",
+          "score": 83.1,
+          "reviews": 3098,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 30,
+          "price_min": "1.51 ₽",
+          "price_max": "25 178 ₽",
+          "families": "GPT-6, Claude"
+        },
+        {
+          "name": "Lakioil",
+          "seller_id": "4430731",
+          "score": 82.0,
+          "reviews": 2371,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 1,
+          "price_min": "12 000 ₽",
+          "price_max": "12 000 ₽",
+          "families": "ChatGPT"
+        },
+        {
+          "name": "GefiStore",
+          "seller_id": "17841025",
+          "score": 81.7,
+          "reviews": 2241,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 2,
+          "price_min": "10.20 ₽",
+          "price_max": "15.30 ₽",
+          "families": "GPT-6, Cursor, Codex, GPT-5"
+        },
+        {
+          "name": "TRIKLZ27",
+          "seller_id": "3584934",
+          "score": 80.3,
+          "reviews": 4241,
+          "rating": 4.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 14,
+          "price_min": "4.11 ₽",
+          "price_max": "19 598 ₽",
+          "families": "GPT-6"
+        }
+      ],
+      "opportunities": [
+        {
+          "label": "10–30",
+          "count": 182,
+          "reviews_per_offer": 1583.7
+        },
+        {
+          "label": "30–100",
+          "count": 37,
+          "reviews_per_offer": 1198.9
+        }
+      ],
+      "recommendations": [
+        {
+          "rule": "R12",
+          "priority": "P1",
+          "category": "Токены",
+          "category_id": "4448",
+          "category_game": "ChatGPT",
+          "title": "Вас нет в категории, где идёт торговля",
+          "action": "Проверить запуск лотов здесь: медиана цены 290 ₽, цена за 1M токенов около 2.69 ₽/1M.",
+          "evidence": "2000 лотов от 168 продавцов, суммарно 2377220 отзывов"
+        },
+        {
+          "rule": "R8",
+          "priority": "P2",
+          "category": "Токены",
+          "category_id": "4448",
+          "category_game": "ChatGPT",
+          "title": "Свободная зона 10–30 за 1M токенов",
+          "action": "Проверить лот с ценой в диапазоне 10–30 за 1M токенов: предложения мало, а спрос выше среднего.",
+          "evidence": "в зоне 182 лотов при среднем 1583.7 отзывов на лот у их продавцов против 850.5 в среднем по категории"
+        },
+        {
+          "rule": "R8",
+          "priority": "P2",
+          "category": "Токены",
+          "category_id": "4448",
+          "category_game": "ChatGPT",
+          "title": "Свободная зона 30–100 за 1M токенов",
+          "action": "Проверить лот с ценой в диапазоне 30–100 за 1M токенов: предложения мало, а спрос выше среднего.",
+          "evidence": "в зоне 37 лотов при среднем 1198.9 отзывов на лот у их продавцов против 850.5 в среднем по категории"
+        }
+      ],
+      "has_target": false
+    },
+    {
+      "id": "4234",
+      "name": "Токены",
+      "game": "Claude",
+      "offers": 2000,
+      "sellers": 204,
+      "offers_with_volume": 2000,
+      "auto_share": 49.5,
+      "promo_share": 0.05,
+      "online_share": 95.19999999999999,
+      "price_stats": {
+        "count": 2000,
+        "min": 0.43,
+        "p10": 8.929,
+        "p25": 38.9125,
+        "median": 210.79,
+        "p75": 935.1725,
+        "p90": 3408.8,
+        "max": 339613.0,
+        "mean": 2334.9527
+      },
+      "unit_price_stats": {
+        "count": 2000,
+        "min": 0.0,
+        "p10": 0.0,
+        "p25": 0.3332,
+        "median": 1.5642,
+        "p75": 5.6211,
+        "p90": 14.0502,
+        "max": 3906.0,
+        "mean": 20.8009
+      },
+      "unit_histogram": [
+        {
+          "label": "<0.001",
+          "count": 387,
+          "height": 73.6,
+          "is_opportunity": false
+        },
+        {
+          "label": "0.001–0.003",
+          "count": 6,
+          "height": 1.1,
+          "is_opportunity": false
+        },
+        {
+          "label": "0.003–0.01",
+          "count": 7,
+          "height": 1.3,
+          "is_opportunity": false
+        },
+        {
+          "label": "0.01–0.03",
+          "count": 1,
+          "height": 0.2,
+          "is_opportunity": false
+        },
+        {
+          "label": "0.03–0.1",
+          "count": 1,
+          "height": 0.2,
+          "is_opportunity": true
+        },
+        {
+          "label": "0.1–0.3",
+          "count": 87,
+          "height": 16.5,
+          "is_opportunity": false
+        },
+        {
+          "label": "0.3–1",
+          "count": 351,
+          "height": 66.7,
+          "is_opportunity": false
+        },
+        {
+          "label": "1–3",
+          "count": 373,
+          "height": 70.9,
+          "is_opportunity": false
+        },
+        {
+          "label": "3–10",
+          "count": 526,
+          "height": 100.0,
+          "is_opportunity": false
+        },
+        {
+          "label": "10–30",
+          "count": 178,
+          "height": 33.8,
+          "is_opportunity": false
+        },
+        {
+          "label": "30–100",
+          "count": 33,
+          "height": 6.3,
+          "is_opportunity": false
+        },
+        {
+          "label": "100–300",
+          "count": 25,
+          "height": 4.8,
+          "is_opportunity": false
+        },
+        {
+          "label": "300–1 000",
+          "count": 16,
+          "height": 3.0,
+          "is_opportunity": false
+        },
+        {
+          "label": ">1 000",
+          "count": 9,
+          "height": 1.7,
+          "is_opportunity": false
+        }
+      ],
+      "model_counts": [
+        [
+          "Claude Opus",
+          1464
+        ],
+        [
+          "Claude Sonnet",
+          690
+        ],
+        [
+          "GPT-6",
+          417
+        ],
+        [
+          "Claude",
+          312
+        ],
+        [
+          "GPT-5",
+          130
+        ],
+        [
+          "Codex",
+          117
+        ],
+        [
+          "DeepSeek",
+          114
+        ],
+        [
+          "GLM",
+          107
+        ],
+        [
+          "Kimi",
+          105
+        ],
+        [
+          "Gemini",
+          93
+        ],
+        [
+          "Grok",
+          70
+        ],
+        [
+          "Cursor",
+          67
+        ]
+      ],
+      "positions": [],
+      "competitors": [
+        {
+          "name": "StasikD",
+          "seller_id": "6083771",
+          "score": 90.4,
+          "reviews": 10129,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 26,
+          "price_min": "1.17 ₽",
+          "price_max": "39 342 ₽",
+          "families": "Claude"
+        },
+        {
+          "name": "brawlbuy312",
+          "seller_id": "9732482",
+          "score": 86.5,
+          "reviews": 4477,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 9,
+          "price_min": "316 ₽",
+          "price_max": "4 995 ₽",
+          "families": "Claude"
+        },
+        {
+          "name": "theblesswield",
+          "seller_id": "15857327",
+          "score": 86.3,
+          "reviews": 4328,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 30,
+          "price_min": "1.17 ₽",
+          "price_max": "17 000 ₽",
+          "families": "Claude"
+        },
+        {
+          "name": "Kubansss",
+          "seller_id": "3937075",
+          "score": 86.2,
+          "reviews": 4228,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 6,
+          "price_min": "35.13 ₽",
+          "price_max": "697 ₽",
+          "families": "Claude"
+        },
+        {
+          "name": "dreamFN",
+          "seller_id": "15632176",
+          "score": 85.8,
+          "reviews": 3840,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 12,
+          "price_min": "1.86 ₽",
+          "price_max": "931 ₽",
+          "families": "GPT-6, GPT-5, Claude"
+        },
+        {
+          "name": "MelodiaShop",
+          "seller_id": "13658661",
+          "score": 85.2,
+          "reviews": 8465,
+          "rating": 4.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 1,
+          "price_min": "23.42 ₽",
+          "price_max": "23.42 ₽",
+          "families": "Claude"
+        },
+        {
+          "name": "Deadyyyy",
+          "seller_id": "3427434",
+          "score": 85.2,
+          "reviews": 3371,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 20,
+          "price_min": "30.26 ₽",
+          "price_max": "79 189 ₽",
+          "families": "Claude"
+        },
+        {
+          "name": "Semeeg",
+          "seller_id": "5212996",
+          "score": 84.9,
+          "reviews": 3098,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 30,
+          "price_min": "3.13 ₽",
+          "price_max": "26 115 ₽",
+          "families": "GPT-6, Claude"
+        },
+        {
+          "name": "GameBosss",
+          "seller_id": "6515745",
+          "score": 84.1,
+          "reviews": 2615,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 19,
+          "price_min": "40.36 ₽",
+          "price_max": "4 539 ₽",
+          "families": "Claude, Codex"
+        },
+        {
+          "name": "GefiStore",
+          "seller_id": "17841025",
+          "score": 83.5,
+          "reviews": 2241,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 1,
+          "price_min": "12.24 ₽",
+          "price_max": "12.24 ₽",
+          "families": "Claude"
+        }
+      ],
+      "opportunities": [
+        {
+          "label": "0.03–0.1",
+          "count": 1,
+          "reviews_per_offer": 5895.0
+        }
+      ],
+      "recommendations": [
+        {
+          "rule": "R12",
+          "priority": "P1",
+          "category": "Токены",
+          "category_id": "4234",
+          "category_game": "Claude",
+          "title": "Вас нет в категории, где идёт торговля",
+          "action": "Проверить запуск лотов здесь: медиана цены 211 ₽, цена за 1M токенов около 1.56 ₽/1M.",
+          "evidence": "2000 лотов от 204 продавцов, суммарно 1712029 отзывов"
+        },
+        {
+          "rule": "R8",
+          "priority": "P2",
+          "category": "Токены",
+          "category_id": "4234",
+          "category_game": "Claude",
+          "title": "Свободная зона 0.03–0.1 за 1M токенов",
+          "action": "Проверить лот с ценой в диапазоне 0.03–0.1 за 1M токенов: предложения мало, а спрос выше среднего.",
+          "evidence": "в зоне 1 лотов при среднем 5895.0 отзывов на лот у их продавцов против 856.4 в среднем по категории"
+        }
+      ],
+      "has_target": false
+    },
+    {
+      "id": "4615",
+      "name": "Токены",
+      "game": "Gemini",
+      "offers": 2000,
+      "sellers": 160,
+      "offers_with_volume": 1507,
+      "auto_share": 41.5,
+      "promo_share": 0.05,
+      "online_share": 93.35,
+      "price_stats": {
+        "count": 2000,
+        "min": 0.93,
+        "p10": 13.09,
+        "p25": 57.03,
+        "median": 311.11,
+        "p75": 1324.75,
+        "p90": 4562.0,
+        "max": 212592.0,
+        "mean": 3007.2196
+      },
+      "unit_price_stats": {
+        "count": 1507,
+        "min": 0.0039,
+        "p10": 0.335,
+        "p25": 0.8564,
+        "median": 2.6278,
+        "p75": 4.91,
+        "p90": 8.6261,
+        "max": 1128.0,
+        "mean": 8.0534
+      },
+      "unit_histogram": [
+        {
+          "label": "0.003–0.01",
+          "count": 2,
+          "height": 0.3,
+          "is_opportunity": false
+        },
+        {
+          "label": "0.1–0.3",
+          "count": 122,
+          "height": 20.9,
+          "is_opportunity": false
+        },
+        {
+          "label": "0.3–1",
+          "count": 283,
+          "height": 48.5,
+          "is_opportunity": false
+        },
+        {
+          "label": "1–3",
+          "count": 387,
+          "height": 66.4,
+          "is_opportunity": false
+        },
+        {
+          "label": "3–10",
+          "count": 583,
+          "height": 100.0,
+          "is_opportunity": false
+        },
+        {
+          "label": "10–30",
+          "count": 88,
+          "height": 15.1,
+          "is_opportunity": true
+        },
+        {
+          "label": "30–100",
+          "count": 36,
+          "height": 6.2,
+          "is_opportunity": false
+        },
+        {
+          "label": "100–300",
+          "count": 1,
+          "height": 0.2,
+          "is_opportunity": false
+        },
+        {
+          "label": "300–1 000",
+          "count": 1,
+          "height": 0.2,
+          "is_opportunity": false
+        },
+        {
+          "label": ">1 000",
+          "count": 4,
+          "height": 0.7,
+          "is_opportunity": false
+        }
+      ],
+      "model_counts": [
+        [
+          "Gemini",
+          1420
+        ],
+        [
+          "Kimi",
+          225
+        ],
+        [
+          "GLM",
+          219
+        ],
+        [
+          "Grok",
+          218
+        ],
+        [
+          "Claude Opus",
+          208
+        ],
+        [
+          "DeepSeek",
+          201
+        ],
+        [
+          "GPT-6",
+          172
+        ],
+        [
+          "Claude",
+          167
+        ],
+        [
+          "Qwen",
+          141
+        ],
+        [
+          "Codex",
+          82
+        ],
+        [
+          "Cursor",
+          60
+        ],
+        [
+          "DeepSeek V4",
+          20
+        ]
+      ],
+      "positions": [],
+      "competitors": [
+        {
+          "name": "StasikD",
+          "seller_id": "6083771",
+          "score": 88.8,
+          "reviews": 10129,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 20,
+          "price_min": "2.83 ₽",
+          "price_max": "3 420 ₽",
+          "families": "Gemini"
+        },
+        {
+          "name": "theblesswield",
+          "seller_id": "15857327",
+          "score": 85.2,
+          "reviews": 4328,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 20,
+          "price_min": "3.00 ₽",
+          "price_max": "1 760 ₽",
+          "families": "Gemini"
+        },
+        {
+          "name": "dreamFN",
+          "seller_id": "15632176",
+          "score": 84.7,
+          "reviews": 3840,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 20,
+          "price_min": "1.00 ₽",
+          "price_max": "2 628 ₽",
+          "families": "Gemini"
+        },
+        {
+          "name": "Deadyyyy",
+          "seller_id": "3427434",
+          "score": 84.1,
+          "reviews": 3371,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 20,
+          "price_min": "31.11 ₽",
+          "price_max": "81 407 ₽",
+          "families": "Gemini"
+        },
+        {
+          "name": "MelodiaShop",
+          "seller_id": "13658661",
+          "score": 84.0,
+          "reviews": 8465,
+          "rating": 4.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 5,
+          "price_min": "2.28 ₽",
+          "price_max": "91.24 ₽",
+          "families": "Gemini"
+        },
+        {
+          "name": "Semeeg",
+          "seller_id": "5212996",
+          "score": 83.8,
+          "reviews": 3098,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 20,
+          "price_min": "1.43 ₽",
+          "price_max": "19 047 ₽",
+          "families": "Gemini"
+        },
+        {
+          "name": "Morj666",
+          "seller_id": "10076343",
+          "score": 83.1,
+          "reviews": 2659,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 20,
+          "price_min": "11.43 ₽",
+          "price_max": "6 877 ₽",
+          "families": "Claude, Codex"
+        },
+        {
+          "name": "GefiStore",
+          "seller_id": "17841025",
+          "score": 82.4,
+          "reviews": 2241,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 3,
+          "price_min": "19.87 ₽",
+          "price_max": "99.36 ₽",
+          "families": "Gemini"
+        },
+        {
+          "name": "Ecoin",
+          "seller_id": "11792348",
+          "score": 79.6,
+          "reviews": 1154,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 4,
+          "price_min": "21.86 ₽",
+          "price_max": "297 ₽",
+          "families": "Claude, Gemini"
+        },
+        {
+          "name": "jimnord1922",
+          "seller_id": "18304367",
+          "score": 79.0,
+          "reviews": 997,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 9,
+          "price_min": "30.00 ₽",
+          "price_max": "680 ₽",
+          "families": "Gemini"
+        }
+      ],
+      "opportunities": [
+        {
+          "label": "10–30",
+          "count": 88,
+          "reviews_per_offer": 847.1
+        }
+      ],
+      "recommendations": [
+        {
+          "rule": "R12",
+          "priority": "P1",
+          "category": "Токены",
+          "category_id": "4615",
+          "category_game": "Gemini",
+          "title": "Вас нет в категории, где идёт торговля",
+          "action": "Проверить запуск лотов здесь: медиана цены 311 ₽, цена за 1M токенов около 2.63 ₽/1M.",
+          "evidence": "2000 лотов от 160 продавцов, суммарно 1941639 отзывов"
+        },
+        {
+          "rule": "R8",
+          "priority": "P2",
+          "category": "Токены",
+          "category_id": "4615",
+          "category_game": "Gemini",
+          "title": "Свободная зона 10–30 за 1M токенов",
+          "action": "Проверить лот с ценой в диапазоне 10–30 за 1M токенов: предложения мало, а спрос выше среднего.",
+          "evidence": "в зоне 88 лотов при среднем 847.1 отзывов на лот у их продавцов против 510.0 в среднем по категории"
+        }
+      ],
+      "has_target": false
+    },
+    {
+      "id": "4629",
+      "name": "Токены",
+      "game": "Grok",
+      "offers": 2000,
+      "sellers": 151,
+      "offers_with_volume": 1594,
+      "auto_share": 37.75,
+      "promo_share": 0.05,
+      "online_share": 93.75,
+      "price_stats": {
+        "count": 2000,
+        "min": 0.7,
+        "p10": 10.475,
+        "p25": 49.0,
+        "median": 299.01,
+        "p75": 1503.75,
+        "p90": 6273.3,
+        "max": 336049.0,
+        "mean": 3735.2812
+      },
+      "unit_price_stats": {
+        "count": 1594,
+        "min": 0.1048,
+        "p10": 0.3477,
+        "p25": 0.5826,
+        "median": 1.7,
+        "p75": 4.6663,
+        "p90": 7.8555,
+        "max": 446.96,
+        "mean": 6.3526
+      },
+      "unit_histogram": [
+        {
+          "label": "0.1–0.3",
+          "count": 116,
+          "height": 22.6,
+          "is_opportunity": false
+        },
+        {
+          "label": "0.3–1",
+          "count": 402,
+          "height": 78.4,
+          "is_opportunity": false
+        },
+        {
+          "label": "1–3",
+          "count": 463,
+          "height": 90.3,
+          "is_opportunity": false
+        },
+        {
+          "label": "3–10",
+          "count": 513,
+          "height": 100.0,
+          "is_opportunity": false
+        },
+        {
+          "label": "10–30",
+          "count": 44,
+          "height": 8.6,
+          "is_opportunity": true
+        },
+        {
+          "label": "30–100",
+          "count": 27,
+          "height": 5.3,
+          "is_opportunity": false
+        },
+        {
+          "label": "100–300",
+          "count": 28,
+          "height": 5.5,
+          "is_opportunity": false
+        },
+        {
+          "label": "300–1 000",
+          "count": 1,
+          "height": 0.2,
+          "is_opportunity": false
+        }
+      ],
+      "model_counts": [
+        [
+          "Grok",
+          1635
+        ],
+        [
+          "Claude Opus",
+          184
+        ],
+        [
+          "GLM",
+          155
+        ],
+        [
+          "Kimi",
+          154
+        ],
+        [
+          "GPT-6",
+          145
+        ],
+        [
+          "Codex",
+          143
+        ],
+        [
+          "DeepSeek",
+          141
+        ],
+        [
+          "Claude",
+          140
+        ],
+        [
+          "Qwen",
+          109
+        ],
+        [
+          "Gemini",
+          70
+        ],
+        [
+          "Cursor",
+          34
+        ],
+        [
+          "DeepSeek V4",
+          30
+        ]
+      ],
+      "positions": [],
+      "competitors": [
+        {
+          "name": "StasikD",
+          "seller_id": "6083771",
+          "score": 88.8,
+          "reviews": 10129,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 20,
+          "price_min": "4.00 ₽",
+          "price_max": "3 300 ₽",
+          "families": "Grok"
+        },
+        {
+          "name": "theblesswield",
+          "seller_id": "15857327",
+          "score": 85.2,
+          "reviews": 4328,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 30,
+          "price_min": "1.12 ₽",
+          "price_max": "17 000 ₽",
+          "families": "Grok"
+        },
+        {
+          "name": "Deadyyyy",
+          "seller_id": "3427434",
+          "score": 84.2,
+          "reviews": 3371,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 20,
+          "price_min": "30.00 ₽",
+          "price_max": "78 500 ₽",
+          "families": "Grok"
+        },
+        {
+          "name": "Semeeg",
+          "seller_id": "5212996",
+          "score": 83.8,
+          "reviews": 3098,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 20,
+          "price_min": "2.79 ₽",
+          "price_max": "18 707 ₽",
+          "families": "Grok"
+        },
+        {
+          "name": "Morj666",
+          "seller_id": "10076343",
+          "score": 83.2,
+          "reviews": 2659,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 3,
+          "price_min": "19.30 ₽",
+          "price_max": "675 ₽",
+          "families": "Claude, Codex"
+        },
+        {
+          "name": "GameBosss",
+          "seller_id": "6515745",
+          "score": 83.1,
+          "reviews": 2615,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 20,
+          "price_min": "11.22 ₽",
+          "price_max": "6 754 ₽",
+          "families": "Claude, Codex"
+        },
+        {
+          "name": "quasebuyer",
+          "seller_id": "11186395",
+          "score": 81.4,
+          "reviews": 1748,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 3,
+          "price_min": "300 ₽",
+          "price_max": "1 100 ₽",
+          "families": "Grok"
+        },
+        {
+          "name": "Ecoin",
+          "seller_id": "11792348",
+          "score": 79.7,
+          "reviews": 1154,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 4,
+          "price_min": "21.47 ₽",
+          "price_max": "292 ₽",
+          "families": "Claude, Grok"
+        },
+        {
+          "name": "jimnord1922",
+          "seller_id": "18304367",
+          "score": 79.1,
+          "reviews": 997,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 9,
+          "price_min": "30.00 ₽",
+          "price_max": "680 ₽",
+          "families": "Grok"
+        },
+        {
+          "name": "WSkup",
+          "seller_id": "15107057",
+          "score": 78.6,
+          "reviews": 893,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 18,
+          "price_min": "56.01 ₽",
+          "price_max": "5 590 ₽",
+          "families": "Grok"
+        }
+      ],
+      "opportunities": [
+        {
+          "label": "10–30",
+          "count": 44,
+          "reviews_per_offer": 1301.4
+        }
+      ],
+      "recommendations": [
+        {
+          "rule": "R12",
+          "priority": "P1",
+          "category": "Токены",
+          "category_id": "4629",
+          "category_game": "Grok",
+          "title": "Вас нет в категории, где идёт торговля",
+          "action": "Проверить запуск лотов здесь: медиана цены 299 ₽, цена за 1M токенов около 1.70 ₽/1M.",
+          "evidence": "2000 лотов от 151 продавцов, суммарно 1782260 отзывов"
+        },
+        {
+          "rule": "R8",
+          "priority": "P2",
+          "category": "Токены",
+          "category_id": "4629",
+          "category_game": "Grok",
+          "title": "Свободная зона 10–30 за 1M токенов",
+          "action": "Проверить лот с ценой в диапазоне 10–30 за 1M токенов: предложения мало, а спрос выше среднего.",
+          "evidence": "в зоне 44 лотов при среднем 1301.4 отзывов на лот у их продавцов против 698.2 в среднем по категории"
+        }
+      ],
+      "has_target": false
+    },
+    {
+      "id": "4614",
+      "name": "Токены",
+      "game": "Kimi",
+      "offers": 1998,
+      "sellers": 159,
+      "offers_with_volume": 1419,
+      "auto_share": 44.74474474474475,
+      "promo_share": 0.0,
+      "online_share": 91.64164164164164,
+      "price_stats": {
+        "count": 1998,
+        "min": 0.7,
+        "p10": 13.511,
+        "p25": 75.205,
+        "median": 361.465,
+        "p75": 1570.25,
+        "p90": 5073.1,
+        "max": 329939.0,
+        "mean": 3275.5089
+      },
+      "unit_price_stats": {
+        "count": 1419,
+        "min": 0.11,
+        "p10": 0.3537,
+        "p25": 1.162,
+        "median": 2.32,
+        "p75": 6.1863,
+        "p90": 16.7167,
+        "max": 147.4,
+        "mean": 11.4669
+      },
+      "unit_histogram": [
+        {
+          "label": "0.1–0.3",
+          "count": 105,
+          "height": 21.5,
+          "is_opportunity": false
+        },
+        {
+          "label": "0.3–1",
+          "count": 207,
+          "height": 42.3,
+          "is_opportunity": false
+        },
+        {
+          "label": "1–3",
+          "count": 489,
+          "height": 100.0,
+          "is_opportunity": false
+        },
+        {
+          "label": "3–10",
+          "count": 427,
+          "height": 87.3,
+          "is_opportunity": false
+        },
+        {
+          "label": "10–30",
+          "count": 63,
+          "height": 12.9,
+          "is_opportunity": true
+        },
+        {
+          "label": "30–100",
+          "count": 74,
+          "height": 15.1,
+          "is_opportunity": true
+        },
+        {
+          "label": "100–300",
+          "count": 54,
+          "height": 11.0,
+          "is_opportunity": false
+        }
+      ],
+      "model_counts": [
+        [
+          "Kimi",
+          1804
+        ],
+        [
+          "GLM",
+          303
+        ],
+        [
+          "DeepSeek",
+          205
+        ],
+        [
+          "Qwen",
+          201
+        ],
+        [
+          "Claude",
+          171
+        ],
+        [
+          "Claude Opus",
+          133
+        ],
+        [
+          "GPT-6",
+          114
+        ],
+        [
+          "Codex",
+          114
+        ],
+        [
+          "Cursor",
+          74
+        ],
+        [
+          "Gemini",
+          67
+        ],
+        [
+          "Grok",
+          35
+        ],
+        [
+          "DeepSeek V4",
+          21
+        ]
+      ],
+      "positions": [],
+      "competitors": [
+        {
+          "name": "StasikD",
+          "seller_id": "6083771",
+          "score": 88.8,
+          "reviews": 10129,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 20,
+          "price_min": "2.72 ₽",
+          "price_max": "18 600 ₽",
+          "families": "Kimi"
+        },
+        {
+          "name": "theblesswield",
+          "seller_id": "15857327",
+          "score": 85.2,
+          "reviews": 4328,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 20,
+          "price_min": "3.00 ₽",
+          "price_max": "2 200 ₽",
+          "families": "Kimi"
+        },
+        {
+          "name": "Deadyyyy",
+          "seller_id": "3427434",
+          "score": 84.1,
+          "reviews": 3371,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 20,
+          "price_min": "30.00 ₽",
+          "price_max": "78 500 ₽",
+          "families": "Kimi"
+        },
+        {
+          "name": "Semeeg",
+          "seller_id": "5212996",
+          "score": 83.8,
+          "reviews": 3098,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 20,
+          "price_min": "1.37 ₽",
+          "price_max": "16 387 ₽",
+          "families": "Kimi"
+        },
+        {
+          "name": "Lakioil",
+          "seller_id": "4430731",
+          "score": 82.7,
+          "reviews": 2371,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 17,
+          "price_min": "34.20 ₽",
+          "price_max": "29 327 ₽",
+          "families": "Kimi"
+        },
+        {
+          "name": "zxcklaverz",
+          "seller_id": "8970005",
+          "score": 82.2,
+          "reviews": 2112,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 9,
+          "price_min": "300 ₽",
+          "price_max": "3 050 ₽",
+          "families": "Kimi, GLM"
+        },
+        {
+          "name": "quasebuyer",
+          "seller_id": "11186395",
+          "score": 81.4,
+          "reviews": 1748,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 3,
+          "price_min": "320 ₽",
+          "price_max": "1 100 ₽",
+          "families": "Kimi"
+        },
+        {
+          "name": "Ecoin",
+          "seller_id": "11792348",
+          "score": 79.6,
+          "reviews": 1154,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 4,
+          "price_min": "21.08 ₽",
+          "price_max": "286 ₽",
+          "families": "Claude, Kimi"
+        },
+        {
+          "name": "jimnord1922",
+          "seller_id": "18304367",
+          "score": 79.0,
+          "reviews": 997,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 9,
+          "price_min": "30.00 ₽",
+          "price_max": "680 ₽",
+          "families": "Kimi"
+        },
+        {
+          "name": "WSkup",
+          "seller_id": "15107057",
+          "score": 78.6,
+          "reviews": 893,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 20,
+          "price_min": "54.99 ₽",
+          "price_max": "5 488 ₽",
+          "families": "Kimi"
+        }
+      ],
+      "opportunities": [
+        {
+          "label": "10–30",
+          "count": 63,
+          "reviews_per_offer": 1016.3
+        },
+        {
+          "label": "30–100",
+          "count": 74,
+          "reviews_per_offer": 951.2
+        }
+      ],
+      "recommendations": [
+        {
+          "rule": "R12",
+          "priority": "P1",
+          "category": "Токены",
+          "category_id": "4614",
+          "category_game": "Kimi",
+          "title": "Вас нет в категории, где идёт торговля",
+          "action": "Проверить запуск лотов здесь: медиана цены 361 ₽, цена за 1M токенов около 2.32 ₽/1M.",
+          "evidence": "1998 лотов от 159 продавцов, суммарно 1658613 отзывов"
+        },
+        {
+          "rule": "R8",
+          "priority": "P2",
+          "category": "Токены",
+          "category_id": "4614",
+          "category_game": "Kimi",
+          "title": "Свободная зона 10–30 за 1M токенов",
+          "action": "Проверить лот с ценой в диапазоне 10–30 за 1M токенов: предложения мало, а спрос выше среднего.",
+          "evidence": "в зоне 63 лотов при среднем 1016.3 отзывов на лот у их продавцов против 827.3 в среднем по категории"
+        },
+        {
+          "rule": "R8",
+          "priority": "P2",
+          "category": "Токены",
+          "category_id": "4614",
+          "category_game": "Kimi",
+          "title": "Свободная зона 30–100 за 1M токенов",
+          "action": "Проверить лот с ценой в диапазоне 30–100 за 1M токенов: предложения мало, а спрос выше среднего.",
+          "evidence": "в зоне 74 лотов при среднем 951.2 отзывов на лот у их продавцов против 827.3 в среднем по категории"
+        }
+      ],
+      "has_target": false
+    },
+    {
+      "id": "4676",
+      "name": "Токены GLM",
+      "game": "GLM",
+      "offers": 2000,
+      "sellers": 134,
+      "offers_with_volume": 2000,
+      "auto_share": 35.099999999999994,
+      "promo_share": 0.0,
+      "online_share": 92.7,
+      "price_stats": {
+        "count": 2000,
+        "min": 1.0,
+        "p10": 11.61,
+        "p25": 58.04,
+        "median": 319.0,
+        "p75": 1481.0,
+        "p90": 6919.9,
+        "max": 334184.0,
+        "mean": 3778.4065
+      },
+      "unit_price_stats": {
+        "count": 2000,
+        "min": 0.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "median": 1.0638,
+        "p75": 3.3834,
+        "p90": 8.2988,
+        "max": 2089.5,
+        "mean": 10.484
+      },
+      "unit_histogram": [
+        {
+          "label": "<0.001",
+          "count": 510,
+          "height": 100.0,
+          "is_opportunity": false
+        },
+        {
+          "label": "0.001–0.003",
+          "count": 4,
+          "height": 0.8,
+          "is_opportunity": false
+        },
+        {
+          "label": "0.003–0.01",
+          "count": 4,
+          "height": 0.8,
+          "is_opportunity": true
+        },
+        {
+          "label": "0.01–0.03",
+          "count": 1,
+          "height": 0.2,
+          "is_opportunity": false
+        },
+        {
+          "label": "0.03–0.1",
+          "count": 2,
+          "height": 0.4,
+          "is_opportunity": true
+        },
+        {
+          "label": "0.1–0.3",
+          "count": 112,
+          "height": 22.0,
+          "is_opportunity": false
+        },
+        {
+          "label": "0.3–1",
+          "count": 330,
+          "height": 64.7,
+          "is_opportunity": false
+        },
+        {
+          "label": "1–3",
+          "count": 483,
+          "height": 94.7,
+          "is_opportunity": false
+        },
+        {
+          "label": "3–10",
+          "count": 383,
+          "height": 75.1,
+          "is_opportunity": false
+        },
+        {
+          "label": "10–30",
+          "count": 106,
+          "height": 20.8,
+          "is_opportunity": false
+        },
+        {
+          "label": "30–100",
+          "count": 24,
+          "height": 4.7,
+          "is_opportunity": false
+        },
+        {
+          "label": "100–300",
+          "count": 31,
+          "height": 6.1,
+          "is_opportunity": false
+        },
+        {
+          "label": "300–1 000",
+          "count": 6,
+          "height": 1.2,
+          "is_opportunity": true
+        },
+        {
+          "label": ">1 000",
+          "count": 4,
+          "height": 0.8,
+          "is_opportunity": false
+        }
+      ],
+      "model_counts": [
+        [
+          "GLM",
+          1761
+        ],
+        [
+          "Kimi",
+          237
+        ],
+        [
+          "Claude",
+          184
+        ],
+        [
+          "DeepSeek",
+          178
+        ],
+        [
+          "Qwen",
+          172
+        ],
+        [
+          "GPT-6",
+          135
+        ],
+        [
+          "Claude Opus",
+          101
+        ],
+        [
+          "Cursor",
+          75
+        ],
+        [
+          "Grok",
+          60
+        ],
+        [
+          "Codex",
+          54
+        ],
+        [
+          "Cline",
+          48
+        ],
+        [
+          "Gemini",
+          45
+        ]
+      ],
+      "positions": [],
+      "competitors": [
+        {
+          "name": "StasikD",
+          "seller_id": "6083771",
+          "score": 84.2,
+          "reviews": 10129,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 21,
+          "price_min": "2.00 ₽",
+          "price_max": "3 283 ₽",
+          "families": "GLM"
+        },
+        {
+          "name": "theblesswield",
+          "seller_id": "15857327",
+          "score": 81.0,
+          "reviews": 4328,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 30,
+          "price_min": "1.16 ₽",
+          "price_max": "17 000 ₽",
+          "families": "GLM"
+        },
+        {
+          "name": "Deadyyyy",
+          "seller_id": "3427434",
+          "score": 80.1,
+          "reviews": 3371,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 20,
+          "price_min": "30.00 ₽",
+          "price_max": "78 500 ₽",
+          "families": "GLM"
+        },
+        {
+          "name": "Semeeg",
+          "seller_id": "5212996",
+          "score": 79.8,
+          "reviews": 3098,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 20,
+          "price_min": "2.89 ₽",
+          "price_max": "19 387 ₽",
+          "families": "GLM"
+        },
+        {
+          "name": "dreamFN",
+          "seller_id": "15632176",
+          "score": 79.5,
+          "reviews": 3840,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 92.3076923076923,
+          "offers": 26,
+          "price_min": "1.00 ₽",
+          "price_max": "4 614 ₽",
+          "families": "GLM"
+        },
+        {
+          "name": "Lakioil",
+          "seller_id": "4430731",
+          "score": 78.8,
+          "reviews": 2371,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 17,
+          "price_min": "36.00 ₽",
+          "price_max": "24 282 ₽",
+          "families": "GLM"
+        },
+        {
+          "name": "JongoFTK",
+          "seller_id": "7696082",
+          "score": 78.7,
+          "reviews": 2322,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 30,
+          "price_min": "87.07 ₽",
+          "price_max": "1 698 ₽",
+          "families": ""
+        },
+        {
+          "name": "Ecoin",
+          "seller_id": "11792348",
+          "score": 76.1,
+          "reviews": 1154,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 4,
+          "price_min": "22.25 ₽",
+          "price_max": "302 ₽",
+          "families": "Claude, GLM"
+        },
+        {
+          "name": "WSkup",
+          "seller_id": "15107057",
+          "score": 75.2,
+          "reviews": 893,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 100.0,
+          "offers": 18,
+          "price_min": "58.04 ₽",
+          "price_max": "5 793 ₽",
+          "families": "GLM"
+        },
+        {
+          "name": "Acclair",
+          "seller_id": "7270081",
+          "score": 75.0,
+          "reviews": 48392,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 1,
+          "price_min": "767 ₽",
+          "price_max": "767 ₽",
+          "families": ""
+        }
+      ],
+      "opportunities": [
+        {
+          "label": "0.003–0.01",
+          "count": 4,
+          "reviews_per_offer": 1473.8
+        },
+        {
+          "label": "0.03–0.1",
+          "count": 2,
+          "reviews_per_offer": 2065.0
+        },
+        {
+          "label": "300–1 000",
+          "count": 6,
+          "reviews_per_offer": 8095.7
+        }
+      ],
+      "recommendations": [
+        {
+          "rule": "R12",
+          "priority": "P1",
+          "category": "Токены GLM",
+          "category_id": "4676",
+          "category_game": "GLM",
+          "title": "Вас нет в категории, где идёт торговля",
+          "action": "Проверить запуск лотов здесь: медиана цены 319 ₽, цена за 1M токенов около 1.06 ₽/1M.",
+          "evidence": "2000 лотов от 134 продавцов, суммарно 2015398 отзывов"
+        },
+        {
+          "rule": "R8",
+          "priority": "P2",
+          "category": "Токены GLM",
+          "category_id": "4676",
+          "category_game": "GLM",
+          "title": "Свободная зона 0.003–0.01 за 1M токенов",
+          "action": "Проверить лот с ценой в диапазоне 0.003–0.01 за 1M токенов: предложения мало, а спрос выше среднего.",
+          "evidence": "в зоне 4 лотов при среднем 1473.8 отзывов на лот у их продавцов против 1314.9 в среднем по категории"
+        },
+        {
+          "rule": "R8",
+          "priority": "P2",
+          "category": "Токены GLM",
+          "category_id": "4676",
+          "category_game": "GLM",
+          "title": "Свободная зона 0.03–0.1 за 1M токенов",
+          "action": "Проверить лот с ценой в диапазоне 0.03–0.1 за 1M токенов: предложения мало, а спрос выше среднего.",
+          "evidence": "в зоне 2 лотов при среднем 2065.0 отзывов на лот у их продавцов против 1314.9 в среднем по категории"
+        }
+      ],
+      "has_target": false
+    },
+    {
+      "id": "4507",
+      "name": "Услуги DeepSeek",
+      "game": "DeepSeek",
+      "offers": 943,
+      "sellers": 203,
+      "offers_with_volume": 120,
+      "auto_share": 0.0,
+      "promo_share": 0.0,
+      "online_share": 73.38282078472959,
+      "price_stats": {
+        "count": 943,
+        "min": 1.17,
+        "p10": 1.18,
+        "p25": 29.28,
+        "median": 117.11,
+        "p75": 441.33,
+        "p90": 2213.0,
+        "max": 234216.0,
+        "mean": 1272.3562
+      },
+      "unit_price_stats": {
+        "count": 120,
+        "min": 0.3278,
+        "p10": 0.4701,
+        "p25": 19.7619,
+        "median": 20.9536,
+        "p75": 22.0369,
+        "p90": 23.1259,
+        "max": 23.7138,
+        "mean": 17.7713
+      },
+      "unit_histogram": [
+        {
+          "label": "0.3–1",
+          "count": 17,
+          "height": 17.2,
+          "is_opportunity": false
+        },
+        {
+          "label": "1–3",
+          "count": 4,
+          "height": 4.0,
+          "is_opportunity": true
+        },
+        {
+          "label": "10–30",
+          "count": 99,
+          "height": 100.0,
+          "is_opportunity": false
+        }
+      ],
+      "model_counts": [
+        [
+          "DeepSeek",
+          528
+        ],
+        [
+          "Kimi",
+          173
+        ],
+        [
+          "GLM",
+          166
+        ],
+        [
+          "Qwen",
+          158
+        ],
+        [
+          "Claude",
+          61
+        ],
+        [
+          "Claude Opus",
+          34
+        ],
+        [
+          "ChatGPT",
+          29
+        ],
+        [
+          "GPT-6",
+          29
+        ],
+        [
+          "DeepSeek V4.1",
+          21
+        ],
+        [
+          "Grok",
+          19
+        ],
+        [
+          "DeepSeek R1",
+          18
+        ],
+        [
+          "Codex",
+          11
+        ]
+      ],
+      "positions": [],
+      "competitors": [
+        {
+          "name": "nutellals",
+          "seller_id": "2448145",
+          "score": 75.0,
+          "reviews": 12698,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 1,
+          "price_min": "153 ₽",
+          "price_max": "153 ₽",
+          "families": ""
+        },
+        {
+          "name": "sloniksky",
+          "seller_id": "1106292",
+          "score": 73.5,
+          "reviews": 8913,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 1,
+          "price_min": "153 ₽",
+          "price_max": "153 ₽",
+          "families": ""
+        },
+        {
+          "name": "shtormkiss",
+          "seller_id": "4974776",
+          "score": 72.4,
+          "reviews": 6805,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 1,
+          "price_min": "153 ₽",
+          "price_max": "153 ₽",
+          "families": ""
+        },
+        {
+          "name": "BasilisksTeam",
+          "seller_id": "7620265",
+          "score": 71.1,
+          "reviews": 5056,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 1,
+          "price_min": "153 ₽",
+          "price_max": "153 ₽",
+          "families": ""
+        },
+        {
+          "name": "Unbessix",
+          "seller_id": "16754675",
+          "score": 69.1,
+          "reviews": 3145,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 20,
+          "price_min": "659 ₽",
+          "price_max": "13 175 ₽",
+          "families": "DeepSeek"
+        },
+        {
+          "name": "Pozitv",
+          "seller_id": "2964255",
+          "score": 68.1,
+          "reviews": 2474,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 14,
+          "price_min": "351 ₽",
+          "price_max": "351 ₽",
+          "families": "DeepSeek"
+        },
+        {
+          "name": "MarvelB0oster",
+          "seller_id": "3175723",
+          "score": 65.8,
+          "reviews": 1436,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 3,
+          "price_min": "49.99 ₽",
+          "price_max": "150 ₽",
+          "families": "DeepSeek"
+        },
+        {
+          "name": "W1ENC1E",
+          "seller_id": "7951145",
+          "score": 65.6,
+          "reviews": 1390,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 20,
+          "price_min": "2.03 ₽",
+          "price_max": "1 310 ₽",
+          "families": "Kimi, GLM, Qwen, ChatGPT"
+        },
+        {
+          "name": "vangs",
+          "seller_id": "4148868",
+          "score": 65.5,
+          "reviews": 3456,
+          "rating": 4.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 3,
+          "price_min": "58.55 ₽",
+          "price_max": "58.55 ₽",
+          "families": ""
+        },
+        {
+          "name": "Exc789",
+          "seller_id": "7507360",
+          "score": 64.8,
+          "reviews": 1131,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 15,
+          "price_min": "1.17 ₽",
+          "price_max": "17.57 ₽",
+          "families": "DeepSeek"
+        }
+      ],
+      "opportunities": [
+        {
+          "label": "1–3",
+          "count": 4,
+          "reviews_per_offer": 1080.0
+        }
+      ],
+      "recommendations": [
+        {
+          "rule": "R12",
+          "priority": "P1",
+          "category": "Услуги DeepSeek",
+          "category_id": "4507",
+          "category_game": "DeepSeek",
+          "title": "Вас нет в категории, где идёт торговля",
+          "action": "Проверить запуск лотов здесь: медиана цены 117 ₽, цена за 1M токенов около 20.95 ₽/1M.",
+          "evidence": "943 лотов от 203 продавцов, суммарно 357075 отзывов"
+        },
+        {
+          "rule": "R8",
+          "priority": "P2",
+          "category": "Услуги DeepSeek",
+          "category_id": "4507",
+          "category_game": "DeepSeek",
+          "title": "Свободная зона 1–3 за 1M токенов",
+          "action": "Проверить лот с ценой в диапазоне 1–3 за 1M токенов: предложения мало, а спрос выше среднего.",
+          "evidence": "в зоне 4 лотов при среднем 1080.0 отзывов на лот у их продавцов против 756.8 в среднем по категории"
+        }
+      ],
+      "has_target": false
+    },
+    {
+      "id": "3755",
+      "name": "Услуги Hailuo AI",
+      "game": "Hailuo AI",
+      "offers": 677,
+      "sellers": 81,
+      "offers_with_volume": 61,
+      "auto_share": 0.0,
+      "promo_share": 0.0,
+      "online_share": 78.58197932053176,
+      "price_stats": {
+        "count": 677,
+        "min": 1.05,
+        "p10": 10.0,
+        "p25": 77.77,
+        "median": 490.0,
+        "p75": 3722.0,
+        "p90": 10175.2,
+        "max": 55000.0,
+        "mean": 3037.8294
+      },
+      "unit_price_stats": {
+        "count": 61,
+        "min": 0.1974,
+        "p10": 0.2296,
+        "p25": 0.303,
+        "median": 0.4121,
+        "p75": 1.08,
+        "p90": 1.1429,
+        "max": 2.8,
+        "mean": 0.7108
+      },
+      "unit_histogram": [
+        {
+          "label": "0.1–0.3",
+          "count": 14,
+          "height": 48.3,
+          "is_opportunity": false
+        },
+        {
+          "label": "0.3–1",
+          "count": 29,
+          "height": 100.0,
+          "is_opportunity": false
+        },
+        {
+          "label": "1–3",
+          "count": 18,
+          "height": 62.1,
+          "is_opportunity": true
+        }
+      ],
+      "model_counts": [
+        [
+          "Kimi",
+          143
+        ],
+        [
+          "DeepSeek",
+          136
+        ],
+        [
+          "GLM",
+          136
+        ],
+        [
+          "Qwen",
+          136
+        ],
+        [
+          "MiniMax",
+          121
+        ],
+        [
+          "GPT-6",
+          39
+        ],
+        [
+          "Claude",
+          35
+        ],
+        [
+          "Claude Opus",
+          31
+        ],
+        [
+          "Gemini",
+          20
+        ],
+        [
+          "ChatGPT",
+          5
+        ],
+        [
+          "Codex",
+          4
+        ],
+        [
+          "Cursor",
+          4
+        ]
+      ],
+      "positions": [],
+      "competitors": [
+        {
+          "name": "Acclair",
+          "seller_id": "7270081",
+          "score": 75.0,
+          "reviews": 48392,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 1,
+          "price_min": "519 ₽",
+          "price_max": "519 ₽",
+          "families": ""
+        },
+        {
+          "name": "Isengardwow",
+          "seller_id": "445652",
+          "score": 71.6,
+          "reviews": 19602,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 6,
+          "price_min": "583 ₽",
+          "price_max": "31 344 ₽",
+          "families": ""
+        },
+        {
+          "name": "NeSWeaK",
+          "seller_id": "1858601",
+          "score": 71.1,
+          "reviews": 16777,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 6,
+          "price_min": "648 ₽",
+          "price_max": "11 240 ₽",
+          "families": ""
+        },
+        {
+          "name": "ranger007",
+          "seller_id": "15237335",
+          "score": 70.2,
+          "reviews": 13433,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 4,
+          "price_min": "660 ₽",
+          "price_max": "10 998 ₽",
+          "families": ""
+        },
+        {
+          "name": "Nigach",
+          "seller_id": "7373873",
+          "score": 68.0,
+          "reviews": 7237,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 2,
+          "price_min": "1.10 ₽",
+          "price_max": "1.10 ₽",
+          "families": ""
+        },
+        {
+          "name": "NestinYT",
+          "seller_id": "5779752",
+          "score": 67.5,
+          "reviews": 6369,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 3,
+          "price_min": "3 354 ₽",
+          "price_max": "10 448 ₽",
+          "families": ""
+        },
+        {
+          "name": "theblesswield",
+          "seller_id": "15857327",
+          "score": 66.0,
+          "reviews": 4328,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 6,
+          "price_min": "63.00 ₽",
+          "price_max": "2 475 ₽",
+          "families": "MiniMax"
+        },
+        {
+          "name": "OLEHOI",
+          "seller_id": "2712226",
+          "score": 66.0,
+          "reviews": 4322,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 3,
+          "price_min": "1.10 ₽",
+          "price_max": "1.10 ₽",
+          "families": ""
+        },
+        {
+          "name": "lattn2005",
+          "seller_id": "9161299",
+          "score": 65.7,
+          "reviews": 3904,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 6,
+          "price_min": "631 ₽",
+          "price_max": "10 956 ₽",
+          "families": ""
+        },
+        {
+          "name": "xxannrqqly",
+          "seller_id": "3682740",
+          "score": 65.0,
+          "reviews": 3260,
+          "rating": 5.0,
+          "online": true,
+          "auto_share": 0.0,
+          "offers": 6,
+          "price_min": "649 ₽",
+          "price_max": "11 898 ₽",
+          "families": ""
+        }
+      ],
+      "opportunities": [
+        {
+          "label": "1–3",
+          "count": 18,
+          "reviews_per_offer": 1648.7
+        }
+      ],
+      "recommendations": [
+        {
+          "rule": "R12",
+          "priority": "P1",
+          "category": "Услуги Hailuo AI",
+          "category_id": "3755",
+          "category_game": "Hailuo AI",
+          "title": "Вас нет в категории, где идёт торговля",
+          "action": "Проверить запуск лотов здесь: медиана цены 490 ₽, цена за 1M токенов около 0.4121 ₽/1M.",
+          "evidence": "677 лотов от 81 продавцов, суммарно 802605 отзывов"
+        },
+        {
+          "rule": "R8",
+          "priority": "P2",
+          "category": "Услуги Hailuo AI",
+          "category_id": "3755",
+          "category_game": "Hailuo AI",
+          "title": "Свободная зона 1–3 за 1M токенов",
+          "action": "Проверить лот с ценой в диапазоне 1–3 за 1M токенов: предложения мало, а спрос выше среднего.",
+          "evidence": "в зоне 18 лотов при среднем 1648.7 отзывов на лот у их продавцов против 762.6 в среднем по категории"
+        }
+      ],
+      "has_target": false
+    }
+  ],
+  "discovery": {
+    "total_games_scanned": 912,
+    "ai_games": [
+      "ChatGPT",
+      "Claude",
+      "Cursor AI",
+      "DeepSeek",
+      "Gemini",
+      "GitHub Copilot",
+      "GLM",
+      "Grok",
+      "Kimi",
+      "Midjourney",
+      "Perplexity",
+      "QwenCloud"
+    ],
+    "categories": [
+      "4506",
+      "4507",
+      "4676",
+      "3755",
+      "4448",
+      "4234",
+      "4615",
+      "4629",
+      "4614",
+      "4505",
+      "3559",
+      "3173"
+    ]
+  },
+  "price_actions": {
+    "ru": [],
+    "down": [],
+    "up_count": 0,
+    "down_count": 0,
+    "up_total": "0.0000 ₽",
+    "down_total": "0.0000 ₽",
+    "total": 0
+  },
+  "repo_url": "https://github.com/xyesos6567/funpay-market-analyzer",
+  "repo_slug": "xyesos6567/funpay-market-analyzer",
+  "refresh_url": "https://github.com/xyesos6567/funpay-market-analyzer/actions/workflows/analyze.yml",
+  "seller_overview": {
+    "total_offers": 0,
+    "by_category": {},
+    "categories": []
+  },
+  "collection": {
+    "collected": 12,
+    "failed": []
+  }
+}
