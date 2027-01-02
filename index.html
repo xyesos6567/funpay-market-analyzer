@@ -1,0 +1,4270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Анализ рынка FunPay — VibeTokens</title>
+<style>
+  :root {
+    --bg: #0f1117; --panel: #171a23; --panel2: #1e222d; --line: #2a2f3d;
+    --text: #e6e9f0; --muted: #98a0b3; --accent: #6c8cff;
+    --p0: #ff5c6c; --p1: #ffb020; --p2: #4bc4a0; --ok: #4bc4a0; --warn: #ffb020;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.55 -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 80px; }
+  h1 { font-size: 26px; margin: 0 0 6px; }
+  h2 { font-size: 20px; margin: 34px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 20px 0 10px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .sub { color: var(--muted); font-size: 14px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 20px 0; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .card .num { font-size: 24px; font-weight: 600; }
+  .card .lbl { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin: 14px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; font-size: 13px; }
+  tr:last-child td { border-bottom: none; }
+  .num-col { text-align: right; font-variant-numeric: tabular-nums; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+  .badge.p0 { background: rgba(255,92,108,.16); color: var(--p0); }
+  .badge.p1 { background: rgba(255,176,32,.16); color: var(--p1); }
+  .badge.p2 { background: rgba(75,196,160,.16); color: var(--p2); }
+  .badge.rule { background: var(--panel2); color: var(--muted); }
+  .badge.ok { background: rgba(75,196,160,.16); color: var(--ok); }
+  .badge.no { background: rgba(255,92,108,.16); color: var(--p0); }
+  .rec { border-left: 3px solid var(--line); padding: 10px 0 10px 14px; margin: 12px 0; }
+  .rec.p0 { border-left-color: var(--p0); }
+  .rec.p1 { border-left-color: var(--p1); }
+  .rec.p2 { border-left-color: var(--p2); }
+  .rec .title { font-weight: 600; margin-bottom: 4px; }
+  .rec .action { margin: 4px 0; }
+  .rec .ev { color: var(--muted); font-size: 13px; }
+  .rec .ev::before { content: "Данные: "; color: var(--muted); }
+  .bars { display: flex; align-items: flex-end; gap: 4px; height: 130px; margin: 10px 0 4px; }
+  .bar-col { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; min-width: 0; }
+  .bar { width: 100%; background: var(--accent); border-radius: 3px 3px 0 0; min-height: 2px; opacity: .85; }
+  .bar.opp { background: var(--p2); }
+  .bar-lbl { font-size: 10px; color: var(--muted); margin-top: 4px; writing-mode: vertical-rl; transform: rotate(180deg); height: 46px; }
+  .bar-cnt { font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+  details { margin: 10px 0; }
+  summary { cursor: pointer; color: var(--accent); font-size: 14px; }
+  .muted { color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+  .small { font-size: 13px; }
+  .nowrap { white-space: nowrap; }
+  .btn {
+    display: inline-block; padding: 9px 16px; border-radius: 8px;
+    background: var(--accent); color: #0f1117; font-weight: 600; font-size: 14px;
+    border: none; cursor: pointer;
+  }
+  .btn:hover { filter: brightness(1.1); text-decoration: none; }
+  .up-price { color: var(--ok); font-weight: 600; }
+  .down-price { color: var(--p0); font-weight: 600; }
+  .hero { background: linear-gradient(135deg, rgba(108,140,255,.12), rgba(75,196,160,.07)); }
+  footer { margin-top: 50px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Анализ рынка FunPay: VibeTokens</h1>
+  <div class="sub">
+    Продавец <a href="https://funpay.com/users/4233111/">POLICEA</a> (id 4233111) ·
+    данные на <span id="data-date">02.01.2027 13:01</span>
+      · <a href="https://github.com/xyesos6567/funpay-market-analyzer/actions/workflows/analyze.yml" target="_blank" rel="noopener">Открыть запуск на GitHub</a>
+  </div>
+
+  <div class="panel" id="refresh-box" style="margin-top:14px">
+    <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap">
+      <button class="btn" id="refresh-btn" type="button">↻ Обновить сейчас</button>
+      <span id="refresh-status" class="small muted"></span>
+    </div>
+
+    <div id="token-block" hidden style="margin-top:12px">
+      <div class="small" style="margin-bottom:8px">
+        Для запуска сбора нужен токен GitHub. Он хранится <b>только в вашем браузере</b>
+        и даёт доступ лишь к запуску этой автоматизации.
+      </div>
+      <ol class="small muted" style="margin:8px 0 10px 18px; padding:0">
+        <li>Откройте <a id="token-create-link" href="#" target="_blank" rel="noopener">страницу создания токена</a></li>
+        <li>Repository access → <b>Only select repositories</b> → выберите этот репозиторий</li>
+        <li>Permissions → Repository permissions → <b>Actions: Read and write</b> (больше ничего не нужно)</li>
+        <li>Generate token, скопируйте значение и вставьте сюда</li>
+      </ol>
+      <div style="display:flex; gap:8px; flex-wrap:wrap">
+        <input id="token-input" type="password" placeholder="github_pat_..."
+               style="flex:1; min-width:260px; padding:8px 10px; border-radius:8px;
+                      border:1px solid var(--line); background:var(--panel2); color:var(--text)">
+        <button class="btn" id="token-save" type="button">Сохранить</button>
+        <button class="btn" id="token-clear" type="button"
+                style="background:transparent; color:var(--muted); border:1px solid var(--line)">Забыть</button>
+      </div>
+      <div class="small muted" id="token-hint" style="margin-top:8px">
+        Токен можно отозвать в любой момент на той же странице GitHub.
+      </div>
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="card"><div class="num">12</div><div class="lbl">категорий проанализировано</div></div>
+    <div class="card"><div class="num">18 840</div><div class="lbl">лотов конкурентов</div></div>
+    <div class="card"><div class="num">1 021</div><div class="lbl">продавцов</div></div>
+    <div class="card"><div class="num" style="color:var(--p0)">10</div><div class="lbl">задач P0 — критично</div></div>
+    <div class="card"><div class="num" style="color:var(--p1)">23</div><div class="lbl">задач P1</div></div>
+    <div class="card"><div class="num" style="color:var(--p2)">53</div><div class="lbl">задач P2</div></div>
+  </div>
+
+  <div class="panel small">
+    <b>Автопоиск:</b> просканировано 917 игр в каталоге,
+    найдено 12 ИИ-сервисов, категорий в анализе — 12.
+    <details>
+      <summary>Показать найденные ИИ-сервисы</summary>
+      <div class="muted" style="margin-top:8px">ChatGPT, Claude, Cursor AI, DeepSeek, Gemini, GitHub Copilot, GLM, Grok, Kimi, Midjourney, Perplexity, QwenCloud</div>
+    </details>
+  </div>
+
+  <h2>Цены: что поднять, а что опустить</h2>
+  <div class="panel hero">
+    <div class="small muted" style="margin-bottom:4px">
+      Сравнение идёт только с лотами сопоставимого объёма — иначе это были бы разные продукты.
+      Сортировка по сумме денег на кону: сверху то, что даёт наибольший эффект.
+    </div>
+    <div style="margin-top:10px">
+      <span class="badge ok">поднять: 13</span>
+      <span class="muted small">потенциал +38 088 ₽</span>
+      &nbsp;&nbsp;
+      <span class="badge no">опустить: 2</span>
+      <span class="muted small">риск −197 ₽</span>
+    </div>
+  </div>
+
+  <h3 class="up-price">▲ Поднять цену</h3>
+  <table>
+    <tr>
+      <th>Лот</th><th>Объём</th><th class="num-col">Сейчас</th><th class="num-col">Предлагается</th>
+      <th class="num-col">₽/1M сейчас → цель</th><th class="num-col">Δ</th>
+      <th class="num-col">Аналогов</th><th>Категория</th>
+    </tr>
+    <tr>
+      <td>⚡ GLM-5.3 Flash Uncensored · Claude Opus 5.6 / DeepSeek 1017…</td>
+      <td class="nowrap">25B</td>
+      <td class="num-col nowrap">2 990 ₽</td>
+      <td class="num-col nowrap up-price">23 472 ₽</td>
+      <td class="num-col nowrap">0.1196 ₽/1M → 0.9389 ₽/1M</td>
+      <td class="num-col nowrap up-price">-87%</td>
+      <td class="num-col">4</td>
+      <td class="small">GLM — Токены GLM</td>
+    </tr>
+    <tr>
+      <td>⚡ GLM-5.3 Flash Uncensored · Claude Opus 5.6 / DeepSeek 1017…</td>
+      <td class="nowrap">10B</td>
+      <td class="num-col nowrap">1 459 ₽</td>
+      <td class="num-col nowrap up-price">9 490 ₽</td>
+      <td class="num-col nowrap">0.1459 ₽/1M → 0.9490 ₽/1M</td>
+      <td class="num-col nowrap up-price">-85%</td>
+      <td class="num-col">5</td>
+      <td class="small">GLM — Токены GLM</td>
+    </tr>
+    <tr>
+      <td>⚡ GLM-5.3 Flash Uncensored · Claude Opus 5.6 / DeepSeek 1017…</td>
+      <td class="nowrap">5B</td>
+      <td class="num-col nowrap">745 ₽</td>
+      <td class="num-col nowrap up-price">4 969 ₽</td>
+      <td class="num-col nowrap">0.1490 ₽/1M → 0.9938 ₽/1M</td>
+      <td class="num-col nowrap up-price">-85%</td>
+      <td class="num-col">3</td>
+      <td class="small">GLM — Токены GLM</td>
+    </tr>
+    <tr>
+      <td>⚡ GLM-5.3 Flash Uncensored · Claude Opus 5.6 / DeepSeek 1017…</td>
+      <td class="nowrap">500M</td>
+      <td class="num-col nowrap">86.49 ₽</td>
+      <td class="num-col nowrap up-price">1 634 ₽</td>
+      <td class="num-col nowrap">0.1730 ₽/1M → 3.27 ₽/1M</td>
+      <td class="num-col nowrap up-price">-95%</td>
+      <td class="num-col">14</td>
+      <td class="small">GLM — Токены GLM</td>
+    </tr>
+    <tr>
+      <td>⚡ GLM-5.3 Flash Uncensored · Claude Opus 5.6 / DeepSeek 1017…</td>
+      <td class="nowrap">3B</td>
+      <td class="num-col nowrap">457 ₽</td>
+      <td class="num-col nowrap up-price">1 726 ₽</td>
+      <td class="num-col nowrap">0.1523 ₽/1M → 0.5754 ₽/1M</td>
+      <td class="num-col nowrap up-price">-74%</td>
+      <td class="num-col">4</td>
+      <td class="small">GLM — Токены GLM</td>
+    </tr>
+    <tr>
+      <td>⚡ GLM-5.3 Flash Uncensored · Claude Opus 5.6 / DeepSeek 1017…</td>
+      <td class="nowrap">300M</td>
+      <td class="num-col nowrap">53.99 ₽</td>
+      <td class="num-col nowrap up-price">687 ₽</td>
+      <td class="num-col nowrap">0.1800 ₽/1M → 2.29 ₽/1M</td>
+      <td class="num-col nowrap up-price">-92%</td>
+      <td class="num-col">19</td>
+      <td class="small">GLM — Токены GLM</td>
+    </tr>
+    <tr>
+      <td>⚡ Claude Opus 5.6 · Claude Sonnet 5.6 / DeepSeek 1017 ┃ NEXU…</td>
+      <td class="nowrap">2B</td>
+      <td class="num-col nowrap">314 ₽</td>
+      <td class="num-col nowrap up-price">841 ₽</td>
+      <td class="num-col nowrap">0.1570 ₽/1M → 0.4207 ₽/1M</td>
+      <td class="num-col nowrap up-price">-63%</td>
+      <td class="num-col">6</td>
+      <td class="small">Claude — Токены</td>
+    </tr>
+    <tr>
+      <td>⚡ Claude Opus 5.6 · Claude Sonnet 5.6 / DeepSeek 1017 ┃ NEXU…</td>
+      <td class="nowrap">500M</td>
+      <td class="num-col nowrap">86.48 ₽</td>
+      <td class="num-col nowrap up-price">586 ₽</td>
+      <td class="num-col nowrap">0.1730 ₽/1M → 1.17 ₽/1M</td>
+      <td class="num-col nowrap up-price">-85%</td>
+      <td class="num-col">7</td>
+      <td class="small">Claude — Токены</td>
+    </tr>
+    <tr>
+      <td>⚡ Claude Opus 5.6 · Claude Sonnet 5.6 / DeepSeek 1017 ┃ NEXU…</td>
+      <td class="nowrap">1B</td>
+      <td class="num-col nowrap">164 ₽</td>
+      <td class="num-col nowrap up-price">599 ₽</td>
+      <td class="num-col nowrap">0.1645 ₽/1M → 0.5990 ₽/1M</td>
+      <td class="num-col nowrap up-price">-72%</td>
+      <td class="num-col">3</td>
+      <td class="small">Claude — Токены</td>
+    </tr>
+    <tr>
+      <td>⚡ Claude Opus 5.6 · Claude Sonnet 5.6 / DeepSeek 1017 ┃ NEXU…</td>
+      <td class="nowrap">300M</td>
+      <td class="num-col nowrap">53.99 ₽</td>
+      <td class="num-col nowrap up-price">287 ₽</td>
+      <td class="num-col nowrap">0.1800 ₽/1M → 0.9581 ₽/1M</td>
+      <td class="num-col nowrap up-price">-81%</td>
+      <td class="num-col">12</td>
+      <td class="small">Claude — Токены</td>
+    </tr>
+    <tr>
+      <td>⚡ GLM-5.3 Flash Uncensored · Claude Opus 5.6 / DeepSeek 1017…</td>
+      <td class="nowrap">100M</td>
+      <td class="num-col nowrap">18.99 ₽</td>
+      <td class="num-col nowrap up-price">193 ₽</td>
+      <td class="num-col nowrap">0.1899 ₽/1M → 1.93 ₽/1M</td>
+      <td class="num-col nowrap up-price">-90%</td>
+      <td class="num-col">17</td>
+      <td class="small">GLM — Токены GLM</td>
+    </tr>
+    <tr>
+      <td>⚡ GLM-5.3 Flash Uncensored · Claude Opus 5.6 / DeepSeek 1017…</td>
+      <td class="nowrap">10M</td>
+      <td class="num-col nowrap">3.85 ₽</td>
+      <td class="num-col nowrap up-price">19.93 ₽</td>
+      <td class="num-col nowrap">0.3850 ₽/1M → 1.99 ₽/1M</td>
+      <td class="num-col nowrap up-price">-81%</td>
+      <td class="num-col">14</td>
+      <td class="small">GLM — Токены GLM</td>
+    </tr>
+    <tr>
+      <td>⚡ Claude Opus 5.6 · Claude Sonnet 5.6 / DeepSeek 1017 ┃ NEXU…</td>
+      <td class="nowrap">10M</td>
+      <td class="num-col nowrap">3.85 ₽</td>
+      <td class="num-col nowrap up-price">19.91 ₽</td>
+      <td class="num-col nowrap">0.3850 ₽/1M → 1.99 ₽/1M</td>
+      <td class="num-col nowrap up-price">-81%</td>
+      <td class="num-col">15</td>
+      <td class="small">Claude — Токены</td>
+    </tr>
+  </table>
+
+  <h3 class="down-price">▼ Опустить цену</h3>
+  <table>
+    <tr>
+      <th>Лот</th><th>Объём</th><th class="num-col">Сейчас</th><th class="num-col">Предлагается</th>
+      <th class="num-col">₽/1M сейчас → цель</th><th class="num-col">Δ</th>
+      <th class="num-col">Аналогов</th><th>Категория</th>
+    </tr>
+    <tr>
+      <td>⚡ GLM-5.3 Flash Uncensored · Claude Opus 5.6 / DeepSeek 1017…</td>
+      <td class="nowrap">1B</td>
+      <td class="num-col nowrap">164 ₽</td>
+      <td class="num-col nowrap down-price">53.50 ₽</td>
+      <td class="num-col nowrap">0.1645 ₽/1M → 0.0535 ₽/1M</td>
+      <td class="num-col nowrap down-price">+208%</td>
+      <td class="num-col">8</td>
+      <td class="small">GLM — Токены GLM</td>
+    </tr>
+    <tr>
+      <td>⚡ GLM-5.3 Flash Uncensored · Claude Opus 5.6 / DeepSeek 1017…</td>
+      <td class="nowrap">2B</td>
+      <td class="num-col nowrap">314 ₽</td>
+      <td class="num-col nowrap down-price">228 ₽</td>
+      <td class="num-col nowrap">0.1570 ₽/1M → 0.1140 ₽/1M</td>
+      <td class="num-col nowrap down-price">+38%</td>
+      <td class="num-col">12</td>
+      <td class="small">GLM — Токены GLM</td>
+    </tr>
+  </table>
+
+  <h2>Что делать в первую очередь</h2>
+    <div class="rec p0">
+      <div class="title">
+        <span class="badge p0">P0</span>
+        <span class="badge rule">R4</span>
+        В описаниях нет аргументов, которые используют лидеры
+        <span class="muted small">· DeepSeek — API-ключ DeepSeek</span>
+      </div>
+      <div class="action">Добавить в описания лотов: авто, без vpn, мгновенн, без vpn, авто. Формулировать как факт, например «автовыдача 24/7», «гарантия и замена ключа».</div>
+      <div class="ev">эти слова встречаются у 83 лотов конкурентов сверху, но отсутствуют во всех ваших описаниях в категории</div>
+    </div>
+    <div class="rec p0">
+      <div class="title">
+        <span class="badge p0">P0</span>
+        <span class="badge rule">R5</span>
+        Нет автовыдачи у 9 из 9 лотов
+        <span class="muted small">· DeepSeek — API-ключ DeepSeek</span>
+      </div>
+      <div class="action">Включить автовыдачу на всех лотах категории: покупатель уходит к тому, кто выдаёт сразу, без ожидания ответа продавца.</div>
+      <div class="ev">у конкурентов сверху автовыдача у 99% лотов, у вас — у 0%</div>
+    </div>
+    <div class="rec p0">
+      <div class="title">
+        <span class="badge p0">P0</span>
+        <span class="badge rule">R4</span>
+        В описаниях нет аргументов, которые используют лидеры
+        <span class="muted small">· Claude — Токены</span>
+      </div>
+      <div class="action">Добавить в описания лотов: авто, без vpn, мгновенн, без vpn, авто. Формулировать как факт, например «автовыдача 24/7», «гарантия и замена ключа».</div>
+      <div class="ev">эти слова встречаются у 109 лотов конкурентов сверху, но отсутствуют во всех ваших описаниях в категории</div>
+    </div>
+    <div class="rec p0">
+      <div class="title">
+        <span class="badge p0">P0</span>
+        <span class="badge rule">R4</span>
+        В описаниях нет аргументов, которые используют лидеры
+        <span class="muted small">· Kimi — Токены</span>
+      </div>
+      <div class="action">Добавить в описания лотов: авто, авто. Формулировать как факт, например «автовыдача 24/7», «гарантия и замена ключа».</div>
+      <div class="ev">эти слова встречаются у 75 лотов конкурентов сверху, но отсутствуют во всех ваших описаниях в категории</div>
+    </div>
+    <div class="rec p0">
+      <div class="title">
+        <span class="badge p0">P0</span>
+        <span class="badge rule">R5</span>
+        Нет автовыдачи у 5 из 5 лотов
+        <span class="muted small">· Claude — Токены</span>
+      </div>
+      <div class="action">Включить автовыдачу на всех лотах категории: покупатель уходит к тому, кто выдаёт сразу, без ожидания ответа продавца.</div>
+      <div class="ev">у конкурентов сверху автовыдача у 100% лотов, у вас — у 0%</div>
+    </div>
+    <div class="rec p0">
+      <div class="title">
+        <span class="badge p0">P0</span>
+        <span class="badge rule">R5</span>
+        Нет автовыдачи у 10 из 10 лотов
+        <span class="muted small">· Kimi — Токены</span>
+      </div>
+      <div class="action">Включить автовыдачу на всех лотах категории: покупатель уходит к тому, кто выдаёт сразу, без ожидания ответа продавца.</div>
+      <div class="ev">у конкурентов сверху автовыдача у 100% лотов, у вас — у 0%</div>
+    </div>
+    <div class="rec p0">
+      <div class="title">
+        <span class="badge p0">P0</span>
+        <span class="badge rule">R2</span>
+        Дороже аналогов на 208%: ⚡ GLM-5.3 Flash Uncensored · Claude Opus 5.6 / DeepSeek 1017…
+        <span class="muted small">· GLM — Токены GLM</span>
+      </div>
+      <div class="action">Снизить цену до 0.0535 ₽/1M за 1M токенов, то есть примерно до 53.50 ₽ за текущий объём.</div>
+      <div class="ev">лот 0.1645 ₽/1M против медианы 0.0535 ₽/1M у 8 похожих лотов; аналоги по объёму: 0.6×–1.7× от вашего объёма</div>
+    </div>
+    <div class="rec p0">
+      <div class="title">
+        <span class="badge p0">P0</span>
+        <span class="badge rule">R2</span>
+        Дороже аналогов на 38%: ⚡ GLM-5.3 Flash Uncensored · Claude Opus 5.6 / DeepSeek 1017…
+        <span class="muted small">· GLM — Токены GLM</span>
+      </div>
+      <div class="action">Снизить цену до 0.1140 ₽/1M за 1M токенов, то есть примерно до 228 ₽ за текущий объём.</div>
+      <div class="ev">лот 0.1570 ₽/1M против медианы 0.1140 ₽/1M у 12 похожих лотов; аналоги по объёму: 0.4×–2.5× от вашего объёма</div>
+    </div>
+
+  <h2>Разбор по категориям</h2>
+  <details open>
+    <summary>
+      <b>API-ключ DeepSeek</b> <span class="muted">· DeepSeek</span>      — 2000 лотов, 185 продавцов
+· задач: 16<span class="badge ok">вы есть</span>    </summary>
+
+    <div class="grid2" style="margin-top:14px">
+      <div class="panel">
+        <h3 style="margin-top:0">Рынок</h3>
+        <table>
+          <tr><th>Метрика</th><th class="num-col">Значение</th></tr>
+          <tr><td>Лотов / продавцов</td><td class="num-col">2000 / 185</td></tr>
+          <tr><td>Цена лота, медиана</td><td class="num-col">135 ₽</td></tr>
+          <tr><td>Цена лота, p25–p75</td><td class="num-col">28.51 ₽ – 570 ₽</td></tr>
+          <tr><td>Цена за 1M токенов, медиана</td><td class="num-col">1.09</td></tr>
+          <tr><td>Лотов с распознанным объёмом</td><td class="num-col">1611 из 2000</td></tr>
+          <tr><td>Автовыдача в категории</td><td class="num-col">39%</td></tr>
+          <tr><td>Продавцов онлайн</td><td class="num-col">99%</td></tr>
+          <tr><td>Лотов с промо</td><td class="num-col">0.1%</td></tr>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin-top:0">Распределение цен за 1M токенов</h3>
+        <div class="bars">
+          <div class="bar-col">
+            <div class="bar-cnt">10</div>
+            <div class="bar " style="height: 1.5%"></div>
+            <div class="bar-lbl">0.03–0.1</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">96</div>
+            <div class="bar " style="height: 14.4%"></div>
+            <div class="bar-lbl">0.1–0.3</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">667</div>
+            <div class="bar " style="height: 100.0%"></div>
+            <div class="bar-lbl">0.3–1</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">413</div>
+            <div class="bar " style="height: 61.9%"></div>
+            <div class="bar-lbl">1–3</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">297</div>
+            <div class="bar " style="height: 44.5%"></div>
+            <div class="bar-lbl">3–10</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">77</div>
+            <div class="bar opp" style="height: 11.5%"></div>
+            <div class="bar-lbl">10–30</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">48</div>
+            <div class="bar " style="height: 7.2%"></div>
+            <div class="bar-lbl">30–100</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">2</div>
+            <div class="bar " style="height: 0.3%"></div>
+            <div class="bar-lbl">100–300</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">1</div>
+            <div class="bar opp" style="height: 0.1%"></div>
+            <div class="bar-lbl">>1 000</div>
+          </div>
+        </div>
+        <div class="small muted">Зелёным — зоны, где спрос выше среднего, а предложения меньше.</div>
+      </div>
+    </div>
+
+    <h3>Ваши лоты против рынка</h3>
+    <table>
+      <tr>
+        <th>Лот</th><th>Объём</th><th class="num-col">Цена</th><th class="num-col">₽/1M</th>
+        <th class="num-col">Медиана аналогов ₽/1M</th><th class="num-col">Отклонение</th>
+        <th class="num-col">Аналогов</th><th>Авто</th>
+      </tr>
+      <tr>
+        <td>⚡ DeepSeek 1214 / Claude Opus 5.6 · DeepSeek 1017 ┃ NEXUS API ┃ 100 мл…</td>
+        <td class="nowrap">—</td>
+        <td class="num-col nowrap">18.99 ₽</td>
+        <td class="num-col nowrap">—</td>
+        <td class="num-col nowrap">1.09</td>
+        <td class="num-col nowrap">
+<span class="muted">—</span>        </td>
+        <td class="num-col">1452</td>
+        <td><span class="badge no">нет</span></td>
+      </tr>
+      <tr>
+        <td>⚡ DeepSeek 1214 / Claude Opus 5.6 · DeepSeek 1017 ┃ NEXUS API ┃ 300 мл…</td>
+        <td class="nowrap">—</td>
+        <td class="num-col nowrap">53.99 ₽</td>
+        <td class="num-col nowrap">—</td>
+        <td class="num-col nowrap">1.09</td>
+        <td class="num-col nowrap">
+<span class="muted">—</span>        </td>
+        <td class="num-col">1452</td>
+        <td><span class="badge no">нет</span></td>
+      </tr>
+      <tr>
+        <td>⚡ DeepSeek 1214 / Claude Opus 5.6 · DeepSeek 1017 ┃ NEXUS API ┃ 500 мл…</td>
+        <td class="nowrap">—</td>
+        <td class="num-col nowrap">86.49 ₽</td>
+        <td class="num-col nowrap">—</td>
+        <td class="num-col nowrap">1.09</td>
+        <td class="num-col nowrap">
+<span class="muted">—</span>        </td>
+        <td class="num-col">1452</td>
+        <td><span class="badge no">нет</span></td>
+      </tr>
+      <tr>
+        <td>⚡ DeepSeek 1214 / Claude Opus 5.6 · DeepSeek 1017 ┃ NEXUS API ┃ 1 млрд…</td>
+        <td class="nowrap">—</td>
+        <td class="num-col nowrap">164 ₽</td>
+        <td class="num-col nowrap">—</td>
+        <td class="num-col nowrap">1.09</td>
+        <td class="num-col nowrap">
+<span class="muted">—</span>        </td>
+        <td class="num-col">1452</td>
+        <td><span class="badge no">нет</span></td>
+      </tr>
+      <tr>
+        <td>⚡ DeepSeek 1214 / Claude Opus 5.6 · DeepSeek 1017 ┃ NEXUS API ┃ 2 млрд…</td>
+        <td class="nowrap">—</td>
+        <td class="num-col nowrap">314 ₽</td>
+        <td class="num-col nowrap">—</td>
+        <td class="num-col nowrap">1.09</td>
+        <td class="num-col nowrap">
+<span class="muted">—</span>        </td>
+        <td class="num-col">1452</td>
+        <td><span class="badge no">нет</span></td>
+      </tr>
+      <tr>
+        <td>⚡ DeepSeek 1214 / Claude Opus 5.6 · DeepSeek 1017 ┃ NEXUS API ┃ 3 млрд…</td>
+        <td class="nowrap">—</td>
+        <td class="num-col nowrap">457 ₽</td>
+        <td class="num-col nowrap">—</td>
+        <td class="num-col nowrap">1.09</td>
+        <td class="num-col nowrap">
+<span class="muted">—</span>        </td>
+        <td class="num-col">1452</td>
+        <td><span class="badge no">нет</span></td>
+      </tr>
+      <tr>
+        <td>⚡ DeepSeek 1214 / Claude Opus 5.6 · DeepSeek 1017 ┃ NEXUS API ┃ 5 млрд…</td>
+        <td class="nowrap">—</td>
+        <td class="num-col nowrap">745 ₽</td>
+        <td class="num-col nowrap">—</td>
+        <td class="num-col nowrap">1.09</td>
+        <td class="num-col nowrap">
+<span class="muted">—</span>        </td>
+        <td class="num-col">1452</td>
+        <td><span class="badge no">нет</span></td>
+      </tr>
+      <tr>
+        <td>⚡ DeepSeek 1214 / Claude Opus 5.6 · DeepSeek 1017 ┃ NEXUS API ┃ 10 млр…</td>
+        <td class="nowrap">—</td>
+        <td class="num-col nowrap">1 459 ₽</td>
+        <td class="num-col nowrap">—</td>
+        <td class="num-col nowrap">1.09</td>
+        <td class="num-col nowrap">
+<span class="muted">—</span>        </td>
+        <td class="num-col">1452</td>
+        <td><span class="badge no">нет</span></td>
+      </tr>
+      <tr>
+        <td>⚡ DeepSeek 1214 / Claude Opus 5.6 · DeepSeek 1017 ┃ NEXUS API ┃ 25 млр…</td>
+        <td class="nowrap">—</td>
+        <td class="num-col nowrap">2 990 ₽</td>
+        <td class="num-col nowrap">—</td>
+        <td class="num-col nowrap">1.09</td>
+        <td class="num-col nowrap">
+<span class="muted">—</span>        </td>
+        <td class="num-col">1452</td>
+        <td><span class="badge no">нет</span></td>
+      </tr>
+    </table>
+
+    <h3>Свободные зоны</h3>
+    <table>
+      <tr><th>Диапазон ₽/1M</th><th class="num-col">Лотов</th><th class="num-col">Отзывов на лот</th></tr>
+      <tr><td>10–30</td><td class="num-col">77</td><td class="num-col">1267.4</td></tr>
+      <tr><td>>1 000</td><td class="num-col">1</td><td class="num-col">3587.0</td></tr>
+    </table>
+
+    <h3>Конкуренты сверху</h3>
+    <table>
+      <tr>
+        <th>Продавец</th><th class="num-col">Балл</th><th class="num-col">Отзывы</th>
+        <th class="num-col">Рейтинг</th><th>Онлайн</th><th class="num-col">Авто</th>
+        <th class="num-col">Лотов</th><th>Цены</th><th>Модели</th>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/6083771/">StasikD</a></td>
+        <td class="num-col">89.5</td>
+        <td class="num-col">12227</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">20</td>
+        <td class="nowrap small">1.99 ₽ – 11 398 ₽</td>
+        <td class="small">DeepSeek</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/16684543/">Latinsco</a></td>
+        <td class="num-col">85.7</td>
+        <td class="num-col">5011</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">4</td>
+        <td class="nowrap small">25.09 ₽ – 43.34 ₽</td>
+        <td class="small">DeepSeek</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/15632176/">dreamFN</a></td>
+        <td class="num-col">85.3</td>
+        <td class="num-col">4518</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">19</td>
+        <td class="nowrap small">2.27 ₽ – 4 533 ₽</td>
+        <td class="small">DeepSeek</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/15857327/">theblesswield</a></td>
+        <td class="num-col">85.2</td>
+        <td class="num-col">5330</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">95%</td>
+        <td class="num-col">20</td>
+        <td class="nowrap small">1.14 ₽ – 1 660 ₽</td>
+        <td class="small">DeepSeek</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/5212996/">Semeeg</a></td>
+        <td class="num-col">84.8</td>
+        <td class="num-col">3587</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">20</td>
+        <td class="nowrap small">2.50 ₽ – 20 073 ₽</td>
+        <td class="small">DeepSeek</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/17841025/">GefiStore</a></td>
+        <td class="num-col">82.9</td>
+        <td class="num-col">2569</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">4</td>
+        <td class="nowrap small">9.99 ₽ – 14.99 ₽</td>
+        <td class="small">DeepSeek, Kimi, GLM, Qwen</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/8423976/">timurka075</a></td>
+        <td class="num-col">82.8</td>
+        <td class="num-col">6604</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">73%</td>
+        <td class="num-col">11</td>
+        <td class="nowrap small">2.99 ₽ – 4 999 ₽</td>
+        <td class="small">DeepSeek</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/3427434/">Deadyyyy</a></td>
+        <td class="num-col">80.2</td>
+        <td class="num-col">3523</td>
+        <td class="num-col">4.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">20</td>
+        <td class="nowrap small">30.55 ₽ – 79 927 ₽</td>
+        <td class="small">DeepSeek</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/4148868/">vangs</a></td>
+        <td class="num-col">80.2</td>
+        <td class="num-col">3486</td>
+        <td class="num-col">4.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">5</td>
+        <td class="nowrap small">1.14 ₽ – 25.09 ₽</td>
+        <td class="small">DeepSeek</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/15107057/">WSkup</a></td>
+        <td class="num-col">78.9</td>
+        <td class="num-col">993</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">20</td>
+        <td class="nowrap small">57.03 ₽ – 6 499 ₽</td>
+        <td class="small">DeepSeek</td>
+      </tr>
+    </table>
+
+    <details>
+      <summary>Какие модели продают в категории</summary>
+      <div class="small muted" style="margin-top:8px">
+<span class="badge rule">DeepSeek V4 Flash · 1292</span> <span class="badge rule">DeepSeek V4 Pro · 947</span> <span class="badge rule">DeepSeek V4.1 · 947</span> <span class="badge rule">Claude Opus · 199</span> <span class="badge rule">GPT-6 · 161</span> <span class="badge rule">Claude · 146</span> <span class="badge rule">Grok · 105</span> <span class="badge rule">GLM · 100</span> <span class="badge rule">Gemini · 82</span> <span class="badge rule">Codex · 82</span> <span class="badge rule">Kimi · 81</span> <span class="badge rule">DeepSeek · 68</span>       </div>
+    </details>
+
+    <h3>Рекомендации по категории</h3>
+    <div class="rec p0">
+      <div class="title">
+        <span class="badge p0">P0</span>
+        <span class="badge rule">R4</span>
+        В описаниях нет аргументов, которые используют лидеры
+      </div>
+      <div class="action">Добавить в описания лотов: авто, без vpn, мгновенн, без vpn, авто. Формулировать как факт, например «автовыдача 24/7», «гарантия и замена ключа».</div>
+      <div class="ev">эти слова встречаются у 83 лотов конкурентов сверху, но отсутствуют во всех ваших описаниях в категории</div>
+    </div>
+    <div class="rec p0">
+      <div class="title">
+        <span class="badge p0">P0</span>
+        <span class="badge rule">R5</span>
+        Нет автовыдачи у 9 из 9 лотов
+      </div>
+      <div class="action">Включить автовыдачу на всех лотах категории: покупатель уходит к тому, кто выдаёт сразу, без ожидания ответа продавца.</div>
+      <div class="ev">у конкурентов сверху автовыдача у 99% лотов, у вас — у 0%</div>
+    </div>
+    <div class="rec p1">
+      <div class="title">
+        <span class="badge p1">P1</span>
+        <span class="badge rule">R7</span>
+        Не покрыты модели, которые продают лидеры
+      </div>
+      <div class="action">Добавить лоты по этим моделям: DeepSeek V4 Pro (62 лотов), DeepSeek V4.1 (19 лотов)</div>
+      <div class="ev">модели встречаются у конкурентов сверху, у вас их нет ни в одном лоте</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R2</span>
+        Нет прямых аналогов по объёму: ⚡ DeepSeek 1214 / Claude Opus 5.6 · DeepSeek 1017 ┃ NEXUS AP…
+      </div>
+      <div class="action">Сравнивать цену не с чем. Это либо ваше преимущество (никто не предлагает такой объём), либо спрос на такой объём не сформирован — проверить по заказам.</div>
+      <div class="ev">объём не определён; сравнение по модели DeepSeek даёт 1452 лотов и 1.09 ₽/1M, но объёмы у них другие</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R2</span>
+        Нет прямых аналогов по объёму: ⚡ DeepSeek 1214 / Claude Opus 5.6 · DeepSeek 1017 ┃ NEXUS AP…
+      </div>
+      <div class="action">Сравнивать цену не с чем. Это либо ваше преимущество (никто не предлагает такой объём), либо спрос на такой объём не сформирован — проверить по заказам.</div>
+      <div class="ev">объём не определён; сравнение по модели DeepSeek даёт 1452 лотов и 1.09 ₽/1M, но объёмы у них другие</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R2</span>
+        Нет прямых аналогов по объёму: ⚡ DeepSeek 1214 / Claude Opus 5.6 · DeepSeek 1017 ┃ NEXUS AP…
+      </div>
+      <div class="action">Сравнивать цену не с чем. Это либо ваше преимущество (никто не предлагает такой объём), либо спрос на такой объём не сформирован — проверить по заказам.</div>
+      <div class="ev">объём не определён; сравнение по модели DeepSeek даёт 1452 лотов и 1.09 ₽/1M, но объёмы у них другие</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R2</span>
+        Нет прямых аналогов по объёму: ⚡ DeepSeek 1214 / Claude Opus 5.6 · DeepSeek 1017 ┃ NEXUS AP…
+      </div>
+      <div class="action">Сравнивать цену не с чем. Это либо ваше преимущество (никто не предлагает такой объём), либо спрос на такой объём не сформирован — проверить по заказам.</div>
+      <div class="ev">объём не определён; сравнение по модели DeepSeek даёт 1452 лотов и 1.09 ₽/1M, но объёмы у них другие</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R2</span>
+        Нет прямых аналогов по объёму: ⚡ DeepSeek 1214 / Claude Opus 5.6 · DeepSeek 1017 ┃ NEXUS AP…
+      </div>
+      <div class="action">Сравнивать цену не с чем. Это либо ваше преимущество (никто не предлагает такой объём), либо спрос на такой объём не сформирован — проверить по заказам.</div>
+      <div class="ev">объём не определён; сравнение по модели DeepSeek даёт 1452 лотов и 1.09 ₽/1M, но объёмы у них другие</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R2</span>
+        Нет прямых аналогов по объёму: ⚡ DeepSeek 1214 / Claude Opus 5.6 · DeepSeek 1017 ┃ NEXUS AP…
+      </div>
+      <div class="action">Сравнивать цену не с чем. Это либо ваше преимущество (никто не предлагает такой объём), либо спрос на такой объём не сформирован — проверить по заказам.</div>
+      <div class="ev">объём не определён; сравнение по модели DeepSeek даёт 1452 лотов и 1.09 ₽/1M, но объёмы у них другие</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R2</span>
+        Нет прямых аналогов по объёму: ⚡ DeepSeek 1214 / Claude Opus 5.6 · DeepSeek 1017 ┃ NEXUS AP…
+      </div>
+      <div class="action">Сравнивать цену не с чем. Это либо ваше преимущество (никто не предлагает такой объём), либо спрос на такой объём не сформирован — проверить по заказам.</div>
+      <div class="ev">объём не определён; сравнение по модели DeepSeek даёт 1452 лотов и 1.09 ₽/1M, но объёмы у них другие</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R2</span>
+        Нет прямых аналогов по объёму: ⚡ DeepSeek 1214 / Claude Opus 5.6 · DeepSeek 1017 ┃ NEXUS AP…
+      </div>
+      <div class="action">Сравнивать цену не с чем. Это либо ваше преимущество (никто не предлагает такой объём), либо спрос на такой объём не сформирован — проверить по заказам.</div>
+      <div class="ev">объём не определён; сравнение по модели DeepSeek даёт 1452 лотов и 1.09 ₽/1M, но объёмы у них другие</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R2</span>
+        Нет прямых аналогов по объёму: ⚡ DeepSeek 1214 / Claude Opus 5.6 · DeepSeek 1017 ┃ NEXUS AP…
+      </div>
+      <div class="action">Сравнивать цену не с чем. Это либо ваше преимущество (никто не предлагает такой объём), либо спрос на такой объём не сформирован — проверить по заказам.</div>
+      <div class="ev">объём не определён; сравнение по модели DeepSeek даёт 1452 лотов и 1.09 ₽/1M, но объёмы у них другие</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R6</span>
+        Конкуренты сверху используют промо, вы — нет
+      </div>
+      <div class="action">Протестировать промо на 1–2 самых маржинальных лотах и сравнить поток заказов.</div>
+      <div class="ev">промо у 0.1% лотов категории, в том числе 1 у конкурентов сверху</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R8</span>
+        Свободная зона 10–30 за 1M токенов
+      </div>
+      <div class="action">Проверить лот с ценой в диапазоне 10–30 за 1M токенов: предложения мало, а спрос выше среднего.</div>
+      <div class="ev">в зоне 77 лотов при среднем 1267.4 отзывов на лот у их продавцов против 1100.0 в среднем по категории</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R8</span>
+        Свободная зона >1 000 за 1M токенов
+      </div>
+      <div class="action">Проверить лот с ценой в диапазоне >1 000 за 1M токенов: предложения мало, а спрос выше среднего.</div>
+      <div class="ev">в зоне 1 лотов при среднем 3587.0 отзывов на лот у их продавцов против 1100.0 в среднем по категории</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R9</span>
+        Сверхдешёвые лоты-якоря: 1 шт.
+      </div>
+      <div class="action">Оставить один пробник для входа, а остальные дешёвые лоты объединить или поднять: обилие цен в 5–15 ₽ снижает средний чек.</div>
+      <div class="ev">цены: 18.99 ₽</div>
+    </div>
+
+  </details>
+  <details open>
+    <summary>
+      <b>Подписка</b> <span class="muted">· ChatGPT</span>      — 1391 лотов, 183 продавцов
+· задач: 1<span class="badge no">вас нет</span>    </summary>
+
+    <div class="grid2" style="margin-top:14px">
+      <div class="panel">
+        <h3 style="margin-top:0">Рынок</h3>
+        <table>
+          <tr><th>Метрика</th><th class="num-col">Значение</th></tr>
+          <tr><td>Лотов / продавцов</td><td class="num-col">1391 / 183</td></tr>
+          <tr><td>Цена лота, медиана</td><td class="num-col">2 632 ₽</td></tr>
+          <tr><td>Цена лота, p25–p75</td><td class="num-col">1 746 ₽ – 12 632 ₽</td></tr>
+          <tr><td>Цена за 1M токенов, медиана</td><td class="num-col">—</td></tr>
+          <tr><td>Лотов с распознанным объёмом</td><td class="num-col">0 из 1391</td></tr>
+          <tr><td>Автовыдача в категории</td><td class="num-col">0%</td></tr>
+          <tr><td>Продавцов онлайн</td><td class="num-col">94%</td></tr>
+          <tr><td>Лотов с промо</td><td class="num-col">0.1%</td></tr>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin-top:0">Распределение цен за 1M токенов</h3>
+        <div class="muted">Объём токенов не распознан ни в одном лоте категории.</div>
+      </div>
+    </div>
+
+
+
+    <h3>Конкуренты сверху</h3>
+    <table>
+      <tr>
+        <th>Продавец</th><th class="num-col">Балл</th><th class="num-col">Отзывы</th>
+        <th class="num-col">Рейтинг</th><th>Онлайн</th><th class="num-col">Авто</th>
+        <th class="num-col">Лотов</th><th>Цены</th><th>Модели</th>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/2091316/">Killerok1</a></td>
+        <td class="num-col">75.0</td>
+        <td class="num-col">213760</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">20</td>
+        <td class="nowrap small">798 ₽ – 56 111 ₽</td>
+        <td class="small">ChatGPT</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/5657573/">Mondaymorning7</a></td>
+        <td class="num-col">73.9</td>
+        <td class="num-col">153906</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">11</td>
+        <td class="nowrap small">405 ₽ – 53 531 ₽</td>
+        <td class="small">Codex</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/241092/">Fludy</a></td>
+        <td class="num-col">73.1</td>
+        <td class="num-col">121147</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">7</td>
+        <td class="nowrap small">429 ₽ – 18 624 ₽</td>
+        <td class="small">ChatGPT, GPT-6</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/2731850/">Shop4U</a></td>
+        <td class="num-col">73.1</td>
+        <td class="num-col">120275</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">16</td>
+        <td class="nowrap small">435 ₽ – 16 519 ₽</td>
+        <td class="small">ChatGPT</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/2310909/">DartSota</a></td>
+        <td class="num-col">72.8</td>
+        <td class="num-col">108844</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">7</td>
+        <td class="nowrap small">446 ₽ – 17 032 ₽</td>
+        <td class="small">ChatGPT</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/1804150/">Roymi</a></td>
+        <td class="num-col">72.5</td>
+        <td class="num-col">100020</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">12</td>
+        <td class="nowrap small">1 000 ₽ – 63 159 ₽</td>
+        <td class="small">ChatGPT, GPT-6, GPT-5</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/924503/">pokupatel21</a></td>
+        <td class="num-col">72.3</td>
+        <td class="num-col">93452</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">6</td>
+        <td class="nowrap small">405 ₽ – 9 805 ₽</td>
+        <td class="small">ChatGPT, GPT-6</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/6027038/">dadaenq</a></td>
+        <td class="num-col">71.5</td>
+        <td class="num-col">72742</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">11</td>
+        <td class="nowrap small">440 ₽ – 20 748 ₽</td>
+        <td class="small">ChatGPT</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/110756/">gromoboy21</a></td>
+        <td class="num-col">71.4</td>
+        <td class="num-col">70772</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">1</td>
+        <td class="nowrap small">2 283 ₽ – 2 283 ₽</td>
+        <td class="small">ChatGPT</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/2123742/">HelloKitty00</a></td>
+        <td class="num-col">70.3</td>
+        <td class="num-col">50681</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">10</td>
+        <td class="nowrap small">578 ₽ – 14 020 ₽</td>
+        <td class="small">ChatGPT</td>
+      </tr>
+    </table>
+
+    <details>
+      <summary>Какие модели продают в категории</summary>
+      <div class="small muted" style="margin-top:8px">
+<span class="badge rule">ChatGPT · 1161</span> <span class="badge rule">GPT-6 · 359</span> <span class="badge rule">Codex · 166</span> <span class="badge rule">GPT-5 · 157</span> <span class="badge rule">GPT-4 · 15</span> <span class="badge rule">Sora · 6</span>       </div>
+    </details>
+
+    <h3>Рекомендации по категории</h3>
+    <div class="rec p1">
+      <div class="title">
+        <span class="badge p1">P1</span>
+        <span class="badge rule">R12</span>
+        Вас нет в категории, где идёт торговля
+      </div>
+      <div class="action">Проверить запуск лотов здесь: медиана цены 2 632 ₽, цена за 1M токенов около —.</div>
+      <div class="ev">1391 лотов от 183 продавцов, суммарно 29108174 отзывов</div>
+    </div>
+
+  </details>
+  <details open>
+    <summary>
+      <b>Подписка</b> <span class="muted">· Claude</span>      — 270 лотов, 68 продавцов
+· задач: 1<span class="badge no">вас нет</span>    </summary>
+
+    <div class="grid2" style="margin-top:14px">
+      <div class="panel">
+        <h3 style="margin-top:0">Рынок</h3>
+        <table>
+          <tr><th>Метрика</th><th class="num-col">Значение</th></tr>
+          <tr><td>Лотов / продавцов</td><td class="num-col">270 / 68</td></tr>
+          <tr><td>Цена лота, медиана</td><td class="num-col">16 422 ₽</td></tr>
+          <tr><td>Цена лота, p25–p75</td><td class="num-col">4 616 ₽ – 28 926 ₽</td></tr>
+          <tr><td>Цена за 1M токенов, медиана</td><td class="num-col">—</td></tr>
+          <tr><td>Лотов с распознанным объёмом</td><td class="num-col">0 из 270</td></tr>
+          <tr><td>Автовыдача в категории</td><td class="num-col">0%</td></tr>
+          <tr><td>Продавцов онлайн</td><td class="num-col">97%</td></tr>
+          <tr><td>Лотов с промо</td><td class="num-col">0.4%</td></tr>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin-top:0">Распределение цен за 1M токенов</h3>
+        <div class="muted">Объём токенов не распознан ни в одном лоте категории.</div>
+      </div>
+    </div>
+
+
+
+    <h3>Конкуренты сверху</h3>
+    <table>
+      <tr>
+        <th>Продавец</th><th class="num-col">Балл</th><th class="num-col">Отзывы</th>
+        <th class="num-col">Рейтинг</th><th>Онлайн</th><th class="num-col">Авто</th>
+        <th class="num-col">Лотов</th><th>Цены</th><th>Модели</th>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/2091316/">Killerok1</a></td>
+        <td class="num-col">75.0</td>
+        <td class="num-col">213760</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">2</td>
+        <td class="nowrap small">3 162 ₽ – 24 019 ₽</td>
+        <td class="small">Claude</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/110756/">gromoboy21</a></td>
+        <td class="num-col">71.4</td>
+        <td class="num-col">70772</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">3</td>
+        <td class="nowrap small">2 693 ₽ – 28 926 ₽</td>
+        <td class="small">Claude</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/11962916/">Qbk666</a></td>
+        <td class="num-col">70.6</td>
+        <td class="num-col">6542</td>
+        <td class="num-col">3.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">1</td>
+        <td class="nowrap small">15 264 ₽ – 15 264 ₽</td>
+        <td class="small">Claude</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/2591951/">OtetsVitaliySvyatoy</a></td>
+        <td class="num-col">70.3</td>
+        <td class="num-col">50413</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">1</td>
+        <td class="nowrap small">4 104 ₽ – 4 104 ₽</td>
+        <td class="small">Claude</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/3194633/">RusyaSmile</a></td>
+        <td class="num-col">69.8</td>
+        <td class="num-col">43332</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">2</td>
+        <td class="nowrap small">2 600 ₽ – 2 600 ₽</td>
+        <td class="small">Claude</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/6215714/">Valerian96</a></td>
+        <td class="num-col">68.6</td>
+        <td class="num-col">30397</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">3</td>
+        <td class="nowrap small">2 667 ₽ – 29 751 ₽</td>
+        <td class="small">Claude</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/1804150/">Roymi</a></td>
+        <td class="num-col">68.5</td>
+        <td class="num-col">100020</td>
+        <td class="num-col">4.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">5</td>
+        <td class="nowrap small">2 821 ₽ – 41 035 ₽</td>
+        <td class="small">Claude</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/908028/">Mordekaiser</a></td>
+        <td class="num-col">68.3</td>
+        <td class="num-col">27004</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">3</td>
+        <td class="nowrap small">2 667 ₽ – 29 751 ₽</td>
+        <td class="small">Claude</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/5351742/">bleKlok</a></td>
+        <td class="num-col">67.9</td>
+        <td class="num-col">24497</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">3</td>
+        <td class="nowrap small">3 385 ₽ – 27 186 ₽</td>
+        <td class="small">Claude</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/7291344/">annstasia</a></td>
+        <td class="num-col">67.8</td>
+        <td class="num-col">23459</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">5</td>
+        <td class="nowrap small">2 821 ₽ – 41 035 ₽</td>
+        <td class="small">Claude</td>
+      </tr>
+    </table>
+
+    <details>
+      <summary>Какие модели продают в категории</summary>
+      <div class="small muted" style="margin-top:8px">
+<span class="badge rule">Claude · 222</span>       </div>
+    </details>
+
+    <h3>Рекомендации по категории</h3>
+    <div class="rec p1">
+      <div class="title">
+        <span class="badge p1">P1</span>
+        <span class="badge rule">R12</span>
+        Вас нет в категории, где идёт торговля
+      </div>
+      <div class="action">Проверить запуск лотов здесь: медиана цены 16 422 ₽, цена за 1M токенов около —.</div>
+      <div class="ev">270 лотов от 68 продавцов, суммарно 4305522 отзывов</div>
+    </div>
+
+  </details>
+  <details open>
+    <summary>
+      <b>Пополнение баланса API</b> <span class="muted">· DeepSeek</span>      — 1169 лотов, 166 продавцов
+· задач: 3<span class="badge no">вас нет</span>    </summary>
+
+    <div class="grid2" style="margin-top:14px">
+      <div class="panel">
+        <h3 style="margin-top:0">Рынок</h3>
+        <table>
+          <tr><th>Метрика</th><th class="num-col">Значение</th></tr>
+          <tr><td>Лотов / продавцов</td><td class="num-col">1169 / 166</td></tr>
+          <tr><td>Цена лота, медиана</td><td class="num-col">938 ₽</td></tr>
+          <tr><td>Цена лота, p25–p75</td><td class="num-col">142 ₽ – 3 490 ₽</td></tr>
+          <tr><td>Цена за 1M токенов, медиана</td><td class="num-col">1.81</td></tr>
+          <tr><td>Лотов с распознанным объёмом</td><td class="num-col">374 из 1169</td></tr>
+          <tr><td>Автовыдача в категории</td><td class="num-col">0%</td></tr>
+          <tr><td>Продавцов онлайн</td><td class="num-col">89%</td></tr>
+          <tr><td>Лотов с промо</td><td class="num-col">0.1%</td></tr>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin-top:0">Распределение цен за 1M токенов</h3>
+        <div class="bars">
+          <div class="bar-col">
+            <div class="bar-cnt">2</div>
+            <div class="bar opp" style="height: 1.4%"></div>
+            <div class="bar-lbl">0.1–0.3</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">75</div>
+            <div class="bar " style="height: 51.4%"></div>
+            <div class="bar-lbl">0.3–1</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">146</div>
+            <div class="bar " style="height: 100.0%"></div>
+            <div class="bar-lbl">1–3</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">45</div>
+            <div class="bar " style="height: 30.8%"></div>
+            <div class="bar-lbl">3–10</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">48</div>
+            <div class="bar opp" style="height: 32.9%"></div>
+            <div class="bar-lbl">10–30</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">57</div>
+            <div class="bar " style="height: 39.0%"></div>
+            <div class="bar-lbl">30–100</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">1</div>
+            <div class="bar " style="height: 0.7%"></div>
+            <div class="bar-lbl">100–300</div>
+          </div>
+        </div>
+        <div class="small muted">Зелёным — зоны, где спрос выше среднего, а предложения меньше.</div>
+      </div>
+    </div>
+
+
+    <h3>Свободные зоны</h3>
+    <table>
+      <tr><th>Диапазон ₽/1M</th><th class="num-col">Лотов</th><th class="num-col">Отзывов на лот</th></tr>
+      <tr><td>0.1–0.3</td><td class="num-col">2</td><td class="num-col">771.0</td></tr>
+      <tr><td>10–30</td><td class="num-col">48</td><td class="num-col">773.0</td></tr>
+    </table>
+
+    <h3>Конкуренты сверху</h3>
+    <table>
+      <tr>
+        <th>Продавец</th><th class="num-col">Балл</th><th class="num-col">Отзывы</th>
+        <th class="num-col">Рейтинг</th><th>Онлайн</th><th class="num-col">Авто</th>
+        <th class="num-col">Лотов</th><th>Цены</th><th>Модели</th>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/1804150/">Roymi</a></td>
+        <td class="num-col">75.0</td>
+        <td class="num-col">100020</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">1</td>
+        <td class="nowrap small">139 ₽ – 139 ₽</td>
+        <td class="small">DeepSeek</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/2591951/">OtetsVitaliySvyatoy</a></td>
+        <td class="num-col">72.6</td>
+        <td class="num-col">50413</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">6</td>
+        <td class="nowrap small">175 ₽ – 3 270 ₽</td>
+        <td class="small">DeepSeek</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/7270081/">Acclair</a></td>
+        <td class="num-col">72.6</td>
+        <td class="num-col">49670</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">19</td>
+        <td class="nowrap small">158 ₽ – 57 968 ₽</td>
+        <td class="small">DeepSeek</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/7208528/">DeIirium</a></td>
+        <td class="num-col">70.7</td>
+        <td class="num-col">28755</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">1</td>
+        <td class="nowrap small">121 ₽ – 121 ₽</td>
+        <td class="small">DeepSeek</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/1662603/">GoldBroPro</a></td>
+        <td class="num-col">70.1</td>
+        <td class="num-col">24265</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">1</td>
+        <td class="nowrap small">1 399 ₽ – 1 399 ₽</td>
+        <td class="small"></td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/7291344/">annstasia</a></td>
+        <td class="num-col">70.0</td>
+        <td class="num-col">23458</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">1</td>
+        <td class="nowrap small">139 ₽ – 139 ₽</td>
+        <td class="small">DeepSeek</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/9631813/">Doktorspiele</a></td>
+        <td class="num-col">69.1</td>
+        <td class="num-col">18482</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">4</td>
+        <td class="nowrap small">612 ₽ – 5 635 ₽</td>
+        <td class="small">DeepSeek</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/3845199/">mony030201</a></td>
+        <td class="num-col">69.0</td>
+        <td class="num-col">17810</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">1</td>
+        <td class="nowrap small">130 ₽ – 130 ₽</td>
+        <td class="small">DeepSeek</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/5684627/">Darz1X</a></td>
+        <td class="num-col">68.8</td>
+        <td class="num-col">16683</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">6</td>
+        <td class="nowrap small">175 ₽ – 3 270 ₽</td>
+        <td class="small">DeepSeek</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/2378310/">Karakasartas</a></td>
+        <td class="num-col">68.7</td>
+        <td class="num-col">16489</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">1</td>
+        <td class="nowrap small">125 ₽ – 125 ₽</td>
+        <td class="small">DeepSeek</td>
+      </tr>
+    </table>
+
+    <details>
+      <summary>Какие модели продают в категории</summary>
+      <div class="small muted" style="margin-top:8px">
+<span class="badge rule">DeepSeek · 664</span> <span class="badge rule">DeepSeek V4.1 · 330</span> <span class="badge rule">DeepSeek V4 Flash · 312</span> <span class="badge rule">DeepSeek V4 Pro · 244</span> <span class="badge rule">GPT-6 · 75</span> <span class="badge rule">Claude Opus · 37</span> <span class="badge rule">Kimi · 36</span> <span class="badge rule">GLM · 31</span> <span class="badge rule">Grok · 25</span> <span class="badge rule">Claude · 22</span> <span class="badge rule">Gemini · 20</span> <span class="badge rule">Claude Sonnet · 9</span>       </div>
+    </details>
+
+    <h3>Рекомендации по категории</h3>
+    <div class="rec p1">
+      <div class="title">
+        <span class="badge p1">P1</span>
+        <span class="badge rule">R12</span>
+        Вас нет в категории, где идёт торговля
+      </div>
+      <div class="action">Проверить запуск лотов здесь: медиана цены 938 ₽, цена за 1M токенов около 1.81 ₽/1M.</div>
+      <div class="ev">1169 лотов от 166 продавцов, суммарно 3395322 отзывов</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R8</span>
+        Свободная зона 0.1–0.3 за 1M токенов
+      </div>
+      <div class="action">Проверить лот с ценой в диапазоне 0.1–0.3 за 1M токенов: предложения мало, а спрос выше среднего.</div>
+      <div class="ev">в зоне 2 лотов при среднем 771.0 отзывов на лот у их продавцов против 418.2 в среднем по категории</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R8</span>
+        Свободная зона 10–30 за 1M токенов
+      </div>
+      <div class="action">Проверить лот с ценой в диапазоне 10–30 за 1M токенов: предложения мало, а спрос выше среднего.</div>
+      <div class="ev">в зоне 48 лотов при среднем 773.0 отзывов на лот у их продавцов против 418.2 в среднем по категории</div>
+    </div>
+
+  </details>
+  <details open>
+    <summary>
+      <b>Токены</b> <span class="muted">· ChatGPT</span>      — 2000 лотов, 176 продавцов
+· задач: 2<span class="badge no">вас нет</span>    </summary>
+
+    <div class="grid2" style="margin-top:14px">
+      <div class="panel">
+        <h3 style="margin-top:0">Рынок</h3>
+        <table>
+          <tr><th>Метрика</th><th class="num-col">Значение</th></tr>
+          <tr><td>Лотов / продавцов</td><td class="num-col">2000 / 176</td></tr>
+          <tr><td>Цена лота, медиана</td><td class="num-col">202 ₽</td></tr>
+          <tr><td>Цена лота, p25–p75</td><td class="num-col">42.99 ₽ – 949 ₽</td></tr>
+          <tr><td>Цена за 1M токенов, медиана</td><td class="num-col">2.79</td></tr>
+          <tr><td>Лотов с распознанным объёмом</td><td class="num-col">1671 из 2000</td></tr>
+          <tr><td>Автовыдача в категории</td><td class="num-col">38%</td></tr>
+          <tr><td>Продавцов онлайн</td><td class="num-col">98%</td></tr>
+          <tr><td>Лотов с промо</td><td class="num-col">0.1%</td></tr>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin-top:0">Распределение цен за 1M токенов</h3>
+        <div class="bars">
+          <div class="bar-col">
+            <div class="bar-cnt">12</div>
+            <div class="bar " style="height: 2.4%"></div>
+            <div class="bar-lbl">0.03–0.1</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">136</div>
+            <div class="bar " style="height: 27.4%"></div>
+            <div class="bar-lbl">0.1–0.3</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">337</div>
+            <div class="bar " style="height: 67.8%"></div>
+            <div class="bar-lbl">0.3–1</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">467</div>
+            <div class="bar " style="height: 94.0%"></div>
+            <div class="bar-lbl">1–3</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">497</div>
+            <div class="bar " style="height: 100.0%"></div>
+            <div class="bar-lbl">3–10</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">150</div>
+            <div class="bar opp" style="height: 30.2%"></div>
+            <div class="bar-lbl">10–30</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">70</div>
+            <div class="bar " style="height: 14.1%"></div>
+            <div class="bar-lbl">30–100</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">1</div>
+            <div class="bar " style="height: 0.2%"></div>
+            <div class="bar-lbl">100–300</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">1</div>
+            <div class="bar " style="height: 0.2%"></div>
+            <div class="bar-lbl">300–1 000</div>
+          </div>
+        </div>
+        <div class="small muted">Зелёным — зоны, где спрос выше среднего, а предложения меньше.</div>
+      </div>
+    </div>
+
+
+    <h3>Свободные зоны</h3>
+    <table>
+      <tr><th>Диапазон ₽/1M</th><th class="num-col">Лотов</th><th class="num-col">Отзывов на лот</th></tr>
+      <tr><td>10–30</td><td class="num-col">150</td><td class="num-col">1636.6</td></tr>
+    </table>
+
+    <h3>Конкуренты сверху</h3>
+    <table>
+      <tr>
+        <th>Продавец</th><th class="num-col">Балл</th><th class="num-col">Отзывы</th>
+        <th class="num-col">Рейтинг</th><th>Онлайн</th><th class="num-col">Авто</th>
+        <th class="num-col">Лотов</th><th>Цены</th><th>Модели</th>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/15857327/">theblesswield</a></td>
+        <td class="num-col">85.2</td>
+        <td class="num-col">5330</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">29</td>
+        <td class="nowrap small">1.17 ₽ – 25 500 ₽</td>
+        <td class="small">GPT-6, Codex</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/2729142/">flatt5631623</a></td>
+        <td class="num-col">84.9</td>
+        <td class="num-col">4936</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">14</td>
+        <td class="nowrap small">19.91 ₽ – 398 ₽</td>
+        <td class="small">GPT-6</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/15632176/">dreamFN</a></td>
+        <td class="num-col">84.5</td>
+        <td class="num-col">4518</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">29</td>
+        <td class="nowrap small">1.17 ₽ – 4 654 ₽</td>
+        <td class="small">GPT-6, Claude</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/9732482/">brawlbuy312</a></td>
+        <td class="num-col">84.5</td>
+        <td class="num-col">4512</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">4</td>
+        <td class="nowrap small">316 ₽ – 4 995 ₽</td>
+        <td class="small">GPT-6, Codex</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/3937075/">Kubansss</a></td>
+        <td class="num-col">84.3</td>
+        <td class="num-col">4346</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">11</td>
+        <td class="nowrap small">46.84 ₽ – 19 160 ₽</td>
+        <td class="small">GPT-6, GPT-5, ChatGPT, Codex</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/5212996/">Semeeg</a></td>
+        <td class="num-col">83.5</td>
+        <td class="num-col">3587</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">30</td>
+        <td class="nowrap small">1.51 ₽ – 25 178 ₽</td>
+        <td class="small">Claude</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/4604999/">natpush</a></td>
+        <td class="num-col">82.2</td>
+        <td class="num-col">2605</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">21</td>
+        <td class="nowrap small">1.03 ₽ – 11 439 ₽</td>
+        <td class="small">GPT-6</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/4430731/">Lakioil</a></td>
+        <td class="num-col">81.9</td>
+        <td class="num-col">2396</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">1</td>
+        <td class="nowrap small">12 000 ₽ – 12 000 ₽</td>
+        <td class="small">ChatGPT</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/3584934/">TRIKLZ27</a></td>
+        <td class="num-col">80.3</td>
+        <td class="num-col">4328</td>
+        <td class="num-col">4.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">15</td>
+        <td class="nowrap small">4.11 ₽ – 19 598 ₽</td>
+        <td class="small">GPT-6</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/4709829/">Fxyy</a></td>
+        <td class="num-col">80.1</td>
+        <td class="num-col">4268</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">72%</td>
+        <td class="num-col">18</td>
+        <td class="nowrap small">10.26 ₽ – 25 647 ₽</td>
+        <td class="small">GPT-6, ChatGPT</td>
+      </tr>
+    </table>
+
+    <details>
+      <summary>Какие модели продают в категории</summary>
+      <div class="small muted" style="margin-top:8px">
+<span class="badge rule">GPT-6 · 1414</span> <span class="badge rule">Codex · 349</span> <span class="badge rule">Claude Opus · 288</span> <span class="badge rule">ChatGPT · 258</span> <span class="badge rule">Claude · 165</span> <span class="badge rule">Gemini · 78</span> <span class="badge rule">GLM · 75</span> <span class="badge rule">GPT-5 · 68</span> <span class="badge rule">DeepSeek · 59</span> <span class="badge rule">Kimi · 40</span> <span class="badge rule">Grok · 37</span> <span class="badge rule">DeepSeek V4.1 · 35</span>       </div>
+    </details>
+
+    <h3>Рекомендации по категории</h3>
+    <div class="rec p1">
+      <div class="title">
+        <span class="badge p1">P1</span>
+        <span class="badge rule">R12</span>
+        Вас нет в категории, где идёт торговля
+      </div>
+      <div class="action">Проверить запуск лотов здесь: медиана цены 202 ₽, цена за 1M токенов около 2.79 ₽/1M.</div>
+      <div class="ev">2000 лотов от 176 продавцов, суммарно 2257751 отзывов</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R8</span>
+        Свободная зона 10–30 за 1M токенов
+      </div>
+      <div class="action">Проверить лот с ценой в диапазоне 10–30 за 1M токенов: предложения мало, а спрос выше среднего.</div>
+      <div class="ev">в зоне 150 лотов при среднем 1636.6 отзывов на лот у их продавцов против 765.7 в среднем по категории</div>
+    </div>
+
+  </details>
+  <details open>
+    <summary>
+      <b>Токены</b> <span class="muted">· Claude</span>      — 2000 лотов, 217 продавцов
+· задач: 12<span class="badge ok">вы есть</span>    </summary>
+
+    <div class="grid2" style="margin-top:14px">
+      <div class="panel">
+        <h3 style="margin-top:0">Рынок</h3>
+        <table>
+          <tr><th>Метрика</th><th class="num-col">Значение</th></tr>
+          <tr><td>Лотов / продавцов</td><td class="num-col">2000 / 217</td></tr>
+          <tr><td>Цена лота, медиана</td><td class="num-col">110 ₽</td></tr>
+          <tr><td>Цена лота, p25–p75</td><td class="num-col">18.54 ₽ – 574 ₽</td></tr>
+          <tr><td>Цена за 1M токенов, медиана</td><td class="num-col">1.49</td></tr>
+          <tr><td>Лотов с распознанным объёмом</td><td class="num-col">2000 из 2000</td></tr>
+          <tr><td>Автовыдача в категории</td><td class="num-col">40%</td></tr>
+          <tr><td>Продавцов онлайн</td><td class="num-col">99%</td></tr>
+          <tr><td>Лотов с промо</td><td class="num-col">0.1%</td></tr>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin-top:0">Распределение цен за 1M токенов</h3>
+        <div class="bars">
+          <div class="bar-col">
+            <div class="bar-cnt">306</div>
+            <div class="bar " style="height: 59.8%"></div>
+            <div class="bar-lbl"><0.001</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">1</div>
+            <div class="bar " style="height: 0.2%"></div>
+            <div class="bar-lbl">0.001–0.003</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">1</div>
+            <div class="bar " style="height: 0.2%"></div>
+            <div class="bar-lbl">0.003–0.01</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">9</div>
+            <div class="bar " style="height: 1.8%"></div>
+            <div class="bar-lbl">0.03–0.1</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">208</div>
+            <div class="bar " style="height: 40.6%"></div>
+            <div class="bar-lbl">0.1–0.3</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">301</div>
+            <div class="bar " style="height: 58.8%"></div>
+            <div class="bar-lbl">0.3–1</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">512</div>
+            <div class="bar " style="height: 100.0%"></div>
+            <div class="bar-lbl">1–3</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">407</div>
+            <div class="bar " style="height: 79.5%"></div>
+            <div class="bar-lbl">3–10</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">124</div>
+            <div class="bar opp" style="height: 24.2%"></div>
+            <div class="bar-lbl">10–30</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">71</div>
+            <div class="bar " style="height: 13.9%"></div>
+            <div class="bar-lbl">30–100</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">42</div>
+            <div class="bar opp" style="height: 8.2%"></div>
+            <div class="bar-lbl">100–300</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">8</div>
+            <div class="bar " style="height: 1.6%"></div>
+            <div class="bar-lbl">300–1 000</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">10</div>
+            <div class="bar " style="height: 2.0%"></div>
+            <div class="bar-lbl">>1 000</div>
+          </div>
+        </div>
+        <div class="small muted">Зелёным — зоны, где спрос выше среднего, а предложения меньше.</div>
+      </div>
+    </div>
+
+    <h3>Ваши лоты против рынка</h3>
+    <table>
+      <tr>
+        <th>Лот</th><th>Объём</th><th class="num-col">Цена</th><th class="num-col">₽/1M</th>
+        <th class="num-col">Медиана аналогов ₽/1M</th><th class="num-col">Отклонение</th>
+        <th class="num-col">Аналогов</th><th>Авто</th>
+      </tr>
+      <tr>
+        <td>⚡ Claude Opus 5.6 · Claude Sonnet 5.6 / DeepSeek 1017 ┃ NEXUS API ┃ 10…</td>
+        <td class="nowrap">10M</td>
+        <td class="num-col nowrap">3.85 ₽</td>
+        <td class="num-col nowrap">0.3850</td>
+        <td class="num-col nowrap">1.99</td>
+        <td class="num-col nowrap">
+<span class="badge ok">-81%</span>
+        </td>
+        <td class="num-col">15</td>
+        <td><span class="badge no">нет</span></td>
+      </tr>
+      <tr>
+        <td>⚡ Claude Opus 5.6 · Claude Sonnet 5.6 / DeepSeek 1017 ┃ NEXUS API ┃ 30…</td>
+        <td class="nowrap">300M</td>
+        <td class="num-col nowrap">53.99 ₽</td>
+        <td class="num-col nowrap">0.1800</td>
+        <td class="num-col nowrap">0.9581</td>
+        <td class="num-col nowrap">
+<span class="badge ok">-81%</span>
+        </td>
+        <td class="num-col">12</td>
+        <td><span class="badge no">нет</span></td>
+      </tr>
+      <tr>
+        <td>⚡ Claude Opus 5.6 · Claude Sonnet 5.6 / DeepSeek 1017 ┃ NEXUS API ┃ 50…</td>
+        <td class="nowrap">500M</td>
+        <td class="num-col nowrap">86.48 ₽</td>
+        <td class="num-col nowrap">0.1730</td>
+        <td class="num-col nowrap">1.17</td>
+        <td class="num-col nowrap">
+<span class="badge ok">-85%</span>
+        </td>
+        <td class="num-col">7</td>
+        <td><span class="badge no">нет</span></td>
+      </tr>
+      <tr>
+        <td>⚡ Claude Opus 5.6 · Claude Sonnet 5.6 / DeepSeek 1017 ┃ NEXUS API ┃ 1 …</td>
+        <td class="nowrap">1B</td>
+        <td class="num-col nowrap">164 ₽</td>
+        <td class="num-col nowrap">0.1645</td>
+        <td class="num-col nowrap">0.5990</td>
+        <td class="num-col nowrap">
+<span class="badge ok">-72%</span>
+        </td>
+        <td class="num-col">3</td>
+        <td><span class="badge no">нет</span></td>
+      </tr>
+      <tr>
+        <td>⚡ Claude Opus 5.6 · Claude Sonnet 5.6 / DeepSeek 1017 ┃ NEXUS API ┃ 2 …</td>
+        <td class="nowrap">2B</td>
+        <td class="num-col nowrap">314 ₽</td>
+        <td class="num-col nowrap">0.1570</td>
+        <td class="num-col nowrap">0.4207</td>
+        <td class="num-col nowrap">
+<span class="badge ok">-63%</span>
+        </td>
+        <td class="num-col">6</td>
+        <td><span class="badge no">нет</span></td>
+      </tr>
+    </table>
+
+    <h3>Свободные зоны</h3>
+    <table>
+      <tr><th>Диапазон ₽/1M</th><th class="num-col">Лотов</th><th class="num-col">Отзывов на лот</th></tr>
+      <tr><td>10–30</td><td class="num-col">124</td><td class="num-col">712.4</td></tr>
+      <tr><td>100–300</td><td class="num-col">42</td><td class="num-col">902.0</td></tr>
+    </table>
+
+    <h3>Конкуренты сверху</h3>
+    <table>
+      <tr>
+        <th>Продавец</th><th class="num-col">Балл</th><th class="num-col">Отзывы</th>
+        <th class="num-col">Рейтинг</th><th>Онлайн</th><th class="num-col">Авто</th>
+        <th class="num-col">Лотов</th><th>Цены</th><th>Модели</th>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/6083771/">StasikD</a></td>
+        <td class="num-col">89.5</td>
+        <td class="num-col">12228</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">26</td>
+        <td class="nowrap small">1.17 ₽ – 39 342 ₽</td>
+        <td class="small">Claude</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/8423976/">timurka075</a></td>
+        <td class="num-col">86.9</td>
+        <td class="num-col">6604</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">12</td>
+        <td class="nowrap small">2.49 ₽ – 899 ₽</td>
+        <td class="small">Claude</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/15857327/">theblesswield</a></td>
+        <td class="num-col">86.0</td>
+        <td class="num-col">5330</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">26</td>
+        <td class="nowrap small">1.17 ₽ – 10 200 ₽</td>
+        <td class="small">Claude</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/2729142/">flatt5631623</a></td>
+        <td class="num-col">85.7</td>
+        <td class="num-col">4936</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">15</td>
+        <td class="nowrap small">35.13 ₽ – 691 ₽</td>
+        <td class="small">Claude</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/15632176/">dreamFN</a></td>
+        <td class="num-col">85.3</td>
+        <td class="num-col">4518</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">30</td>
+        <td class="nowrap small">1.17 ₽ – 4 654 ₽</td>
+        <td class="small">GPT-6, Claude</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/9732482/">brawlbuy312</a></td>
+        <td class="num-col">85.3</td>
+        <td class="num-col">4512</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">6</td>
+        <td class="nowrap small">316 ₽ – 4 995 ₽</td>
+        <td class="small">Claude</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/3937075/">Kubansss</a></td>
+        <td class="num-col">85.1</td>
+        <td class="num-col">4346</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">3</td>
+        <td class="nowrap small">35.13 ₽ – 697 ₽</td>
+        <td class="small">Claude</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/5212996/">Semeeg</a></td>
+        <td class="num-col">84.3</td>
+        <td class="num-col">3587</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">11</td>
+        <td class="nowrap small">2.75 ₽ – 2 453 ₽</td>
+        <td class="small">GPT-6, Claude</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/4604999/">natpush</a></td>
+        <td class="num-col">83.0</td>
+        <td class="num-col">2605</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">29</td>
+        <td class="nowrap small">1.03 ₽ – 26 450 ₽</td>
+        <td class="small">Claude</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/17841025/">GefiStore</a></td>
+        <td class="num-col">82.9</td>
+        <td class="num-col">2569</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">1</td>
+        <td class="nowrap small">12.31 ₽ – 12.31 ₽</td>
+        <td class="small">Claude</td>
+      </tr>
+    </table>
+
+    <details>
+      <summary>Какие модели продают в категории</summary>
+      <div class="small muted" style="margin-top:8px">
+<span class="badge rule">Claude Opus · 1525</span> <span class="badge rule">Claude Sonnet · 1051</span> <span class="badge rule">Claude · 302</span> <span class="badge rule">GPT-6 · 291</span> <span class="badge rule">Codex · 75</span> <span class="badge rule">Gemini · 68</span> <span class="badge rule">GLM · 49</span> <span class="badge rule">DeepSeek · 47</span> <span class="badge rule">Grok · 39</span> <span class="badge rule">Kimi · 36</span> <span class="badge rule">DeepSeek V4.1 · 30</span> <span class="badge rule">Cursor · 26</span>       </div>
+    </details>
+
+    <h3>Рекомендации по категории</h3>
+    <div class="rec p0">
+      <div class="title">
+        <span class="badge p0">P0</span>
+        <span class="badge rule">R4</span>
+        В описаниях нет аргументов, которые используют лидеры
+      </div>
+      <div class="action">Добавить в описания лотов: авто, без vpn, мгновенн, без vpn, авто. Формулировать как факт, например «автовыдача 24/7», «гарантия и замена ключа».</div>
+      <div class="ev">эти слова встречаются у 109 лотов конкурентов сверху, но отсутствуют во всех ваших описаниях в категории</div>
+    </div>
+    <div class="rec p0">
+      <div class="title">
+        <span class="badge p0">P0</span>
+        <span class="badge rule">R5</span>
+        Нет автовыдачи у 5 из 5 лотов
+      </div>
+      <div class="action">Включить автовыдачу на всех лотах категории: покупатель уходит к тому, кто выдаёт сразу, без ожидания ответа продавца.</div>
+      <div class="ev">у конкурентов сверху автовыдача у 100% лотов, у вас — у 0%</div>
+    </div>
+    <div class="rec p1">
+      <div class="title">
+        <span class="badge p1">P1</span>
+        <span class="badge rule">R2</span>
+        Дешевле аналогов на 81%: ⚡ Claude Opus 5.6 · Claude Sonnet 5.6 / DeepSeek 1017 ┃ NEXU…
+      </div>
+      <div class="action">Есть запас поднять цену до 1.99 ₽/1M за 1M токенов (≈19.91 ₽ за объём) без потери позиции.</div>
+      <div class="ev">лот 0.3850 ₽/1M против медианы 1.99 ₽/1M у 15 похожих лотов; аналоги по объёму: 0.6×–1.7× от вашего объёма</div>
+    </div>
+    <div class="rec p1">
+      <div class="title">
+        <span class="badge p1">P1</span>
+        <span class="badge rule">R2</span>
+        Дешевле аналогов на 81%: ⚡ Claude Opus 5.6 · Claude Sonnet 5.6 / DeepSeek 1017 ┃ NEXU…
+      </div>
+      <div class="action">Есть запас поднять цену до 0.9581 ₽/1M за 1M токенов (≈287 ₽ за объём) без потери позиции.</div>
+      <div class="ev">лот 0.1800 ₽/1M против медианы 0.9581 ₽/1M у 12 похожих лотов; аналоги по объёму: 0.6×–1.7× от вашего объёма</div>
+    </div>
+    <div class="rec p1">
+      <div class="title">
+        <span class="badge p1">P1</span>
+        <span class="badge rule">R2</span>
+        Дешевле аналогов на 85%: ⚡ Claude Opus 5.6 · Claude Sonnet 5.6 / DeepSeek 1017 ┃ NEXU…
+      </div>
+      <div class="action">Есть запас поднять цену до 1.17 ₽/1M за 1M токенов (≈586 ₽ за объём) без потери позиции.</div>
+      <div class="ev">лот 0.1730 ₽/1M против медианы 1.17 ₽/1M у 7 похожих лотов; аналоги по объёму: 0.6×–1.7× от вашего объёма</div>
+    </div>
+    <div class="rec p1">
+      <div class="title">
+        <span class="badge p1">P1</span>
+        <span class="badge rule">R2</span>
+        Дешевле аналогов на 72%: ⚡ Claude Opus 5.6 · Claude Sonnet 5.6 / DeepSeek 1017 ┃ NEXU…
+      </div>
+      <div class="action">Есть запас поднять цену до 0.5990 ₽/1M за 1M токенов (≈599 ₽ за объём) без потери позиции.</div>
+      <div class="ev">лот 0.1645 ₽/1M против медианы 0.5990 ₽/1M у 3 похожих лотов; аналоги по объёму: 0.6×–1.7× от вашего объёма; выборка маленькая, стоит перепроверить</div>
+    </div>
+    <div class="rec p1">
+      <div class="title">
+        <span class="badge p1">P1</span>
+        <span class="badge rule">R2</span>
+        Дешевле аналогов на 63%: ⚡ Claude Opus 5.6 · Claude Sonnet 5.6 / DeepSeek 1017 ┃ NEXU…
+      </div>
+      <div class="action">Есть запас поднять цену до 0.4207 ₽/1M за 1M токенов (≈841 ₽ за объём) без потери позиции.</div>
+      <div class="ev">лот 0.1570 ₽/1M против медианы 0.4207 ₽/1M у 6 похожих лотов; аналоги по объёму: 0.4×–2.5× от вашего объёма</div>
+    </div>
+    <div class="rec p1">
+      <div class="title">
+        <span class="badge p1">P1</span>
+        <span class="badge rule">R7</span>
+        Не покрыты модели, которые продают лидеры
+      </div>
+      <div class="action">Добавить лоты по этим моделям: GPT-6 (30 лотов)</div>
+      <div class="ev">модели встречаются у конкурентов сверху, у вас их нет ни в одном лоте</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R3</span>
+        Большие разрывы между паками
+      </div>
+      <div class="action">Добавить промежуточный пак, чтобы покупатель не прыгал сразу через порядок объёма.</div>
+      <div class="ev">10M → 300M (в 30 раз)</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R8</span>
+        Свободная зона 10–30 за 1M токенов
+      </div>
+      <div class="action">Проверить лот с ценой в диапазоне 10–30 за 1M токенов: предложения мало, а спрос выше среднего.</div>
+      <div class="ev">в зоне 124 лотов при среднем 712.4 отзывов на лот у их продавцов против 704.0 в среднем по категории</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R8</span>
+        Свободная зона 100–300 за 1M токенов
+      </div>
+      <div class="action">Проверить лот с ценой в диапазоне 100–300 за 1M токенов: предложения мало, а спрос выше среднего.</div>
+      <div class="ev">в зоне 42 лотов при среднем 902.0 отзывов на лот у их продавцов против 704.0 в среднем по категории</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R9</span>
+        Сверхдешёвые лоты-якоря: 1 шт.
+      </div>
+      <div class="action">Оставить один пробник для входа, а остальные дешёвые лоты объединить или поднять: обилие цен в 5–15 ₽ снижает средний чек.</div>
+      <div class="ev">цены: 3.85 ₽</div>
+    </div>
+
+  </details>
+  <details open>
+    <summary>
+      <b>Токены</b> <span class="muted">· Gemini</span>      — 2000 лотов, 183 продавцов
+· задач: 3<span class="badge no">вас нет</span>    </summary>
+
+    <div class="grid2" style="margin-top:14px">
+      <div class="panel">
+        <h3 style="margin-top:0">Рынок</h3>
+        <table>
+          <tr><th>Метрика</th><th class="num-col">Значение</th></tr>
+          <tr><td>Лотов / продавцов</td><td class="num-col">2000 / 183</td></tr>
+          <tr><td>Цена лота, медиана</td><td class="num-col">181 ₽</td></tr>
+          <tr><td>Цена лота, p25–p75</td><td class="num-col">35.37 ₽ – 690 ₽</td></tr>
+          <tr><td>Цена за 1M токенов, медиана</td><td class="num-col">4.00</td></tr>
+          <tr><td>Лотов с распознанным объёмом</td><td class="num-col">1479 из 2000</td></tr>
+          <tr><td>Автовыдача в категории</td><td class="num-col">42%</td></tr>
+          <tr><td>Продавцов онлайн</td><td class="num-col">99%</td></tr>
+          <tr><td>Лотов с промо</td><td class="num-col">0.1%</td></tr>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin-top:0">Распределение цен за 1M токенов</h3>
+        <div class="bars">
+          <div class="bar-col">
+            <div class="bar-cnt">15</div>
+            <div class="bar " style="height: 2.2%"></div>
+            <div class="bar-lbl">0.03–0.1</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">130</div>
+            <div class="bar " style="height: 19.3%"></div>
+            <div class="bar-lbl">0.1–0.3</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">257</div>
+            <div class="bar " style="height: 38.2%"></div>
+            <div class="bar-lbl">0.3–1</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">209</div>
+            <div class="bar " style="height: 31.1%"></div>
+            <div class="bar-lbl">1–3</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">672</div>
+            <div class="bar " style="height: 100.0%"></div>
+            <div class="bar-lbl">3–10</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">140</div>
+            <div class="bar opp" style="height: 20.8%"></div>
+            <div class="bar-lbl">10–30</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">50</div>
+            <div class="bar opp" style="height: 7.4%"></div>
+            <div class="bar-lbl">30–100</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">5</div>
+            <div class="bar " style="height: 0.7%"></div>
+            <div class="bar-lbl">100–300</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">1</div>
+            <div class="bar " style="height: 0.1%"></div>
+            <div class="bar-lbl">300–1 000</div>
+          </div>
+        </div>
+        <div class="small muted">Зелёным — зоны, где спрос выше среднего, а предложения меньше.</div>
+      </div>
+    </div>
+
+
+    <h3>Свободные зоны</h3>
+    <table>
+      <tr><th>Диапазон ₽/1M</th><th class="num-col">Лотов</th><th class="num-col">Отзывов на лот</th></tr>
+      <tr><td>10–30</td><td class="num-col">140</td><td class="num-col">1119.7</td></tr>
+      <tr><td>30–100</td><td class="num-col">50</td><td class="num-col">1068.8</td></tr>
+    </table>
+
+    <h3>Конкуренты сверху</h3>
+    <table>
+      <tr>
+        <th>Продавец</th><th class="num-col">Балл</th><th class="num-col">Отзывы</th>
+        <th class="num-col">Рейтинг</th><th>Онлайн</th><th class="num-col">Авто</th>
+        <th class="num-col">Лотов</th><th>Цены</th><th>Модели</th>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/6083771/">StasikD</a></td>
+        <td class="num-col">89.5</td>
+        <td class="num-col">12228</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">20</td>
+        <td class="nowrap small">1.14 ₽ – 3 420 ₽</td>
+        <td class="small">Gemini</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/6179130/">ZeVsiX11</a></td>
+        <td class="num-col">88.6</td>
+        <td class="num-col">9967</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">1</td>
+        <td class="nowrap small">1.31 ₽ – 1.31 ₽</td>
+        <td class="small">Gemini</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/15857327/">theblesswield</a></td>
+        <td class="num-col">86.0</td>
+        <td class="num-col">5330</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">20</td>
+        <td class="nowrap small">3.00 ₽ – 1 760 ₽</td>
+        <td class="small">Gemini</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/16684543/">Latinsco</a></td>
+        <td class="num-col">85.7</td>
+        <td class="num-col">5011</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">5</td>
+        <td class="nowrap small">23.95 ₽ – 46.76 ₽</td>
+        <td class="small">Gemini</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/2729142/">flatt5631623</a></td>
+        <td class="num-col">85.7</td>
+        <td class="num-col">4936</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">15</td>
+        <td class="nowrap small">34.22 ₽ – 673 ₽</td>
+        <td class="small">Gemini</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/15632176/">dreamFN</a></td>
+        <td class="num-col">85.3</td>
+        <td class="num-col">4518</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">5</td>
+        <td class="nowrap small">788 ₽ – 2 628 ₽</td>
+        <td class="small">Gemini</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/5212996/">Semeeg</a></td>
+        <td class="num-col">84.3</td>
+        <td class="num-col">3587</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">20</td>
+        <td class="nowrap small">1.43 ₽ – 19 047 ₽</td>
+        <td class="small">Gemini</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/4604999/">natpush</a></td>
+        <td class="num-col">83.0</td>
+        <td class="num-col">2605</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">20</td>
+        <td class="nowrap small">1.00 ₽ – 87 096 ₽</td>
+        <td class="small">Gemini</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/17841025/">GefiStore</a></td>
+        <td class="num-col">82.9</td>
+        <td class="num-col">2569</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">3</td>
+        <td class="nowrap small">19.98 ₽ – 99.91 ₽</td>
+        <td class="small">GPT-6, Claude, Gemini</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/7544237/">Cptncacaoboost</a></td>
+        <td class="num-col">81.2</td>
+        <td class="num-col">1688</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">1</td>
+        <td class="nowrap small">300 ₽ – 300 ₽</td>
+        <td class="small">Gemini</td>
+      </tr>
+    </table>
+
+    <details>
+      <summary>Какие модели продают в категории</summary>
+      <div class="small muted" style="margin-top:8px">
+<span class="badge rule">Gemini · 1547</span> <span class="badge rule">GPT-6 · 186</span> <span class="badge rule">Claude Opus · 162</span> <span class="badge rule">Grok · 116</span> <span class="badge rule">Claude · 104</span> <span class="badge rule">GLM · 67</span> <span class="badge rule">DeepSeek · 43</span> <span class="badge rule">Codex · 36</span> <span class="badge rule">Kimi · 27</span> <span class="badge rule">ChatGPT · 27</span> <span class="badge rule">Qwen · 16</span> <span class="badge rule">Claude Sonnet · 15</span>       </div>
+    </details>
+
+    <h3>Рекомендации по категории</h3>
+    <div class="rec p1">
+      <div class="title">
+        <span class="badge p1">P1</span>
+        <span class="badge rule">R12</span>
+        Вас нет в категории, где идёт торговля
+      </div>
+      <div class="action">Проверить запуск лотов здесь: медиана цены 181 ₽, цена за 1M токенов около 4.00 ₽/1M.</div>
+      <div class="ev">2000 лотов от 183 продавцов, суммарно 2217728 отзывов</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R8</span>
+        Свободная зона 10–30 за 1M токенов
+      </div>
+      <div class="action">Проверить лот с ценой в диапазоне 10–30 за 1M токенов: предложения мало, а спрос выше среднего.</div>
+      <div class="ev">в зоне 140 лотов при среднем 1119.7 отзывов на лот у их продавцов против 831.2 в среднем по категории</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R8</span>
+        Свободная зона 30–100 за 1M токенов
+      </div>
+      <div class="action">Проверить лот с ценой в диапазоне 30–100 за 1M токенов: предложения мало, а спрос выше среднего.</div>
+      <div class="ev">в зоне 50 лотов при среднем 1068.8 отзывов на лот у их продавцов против 831.2 в среднем по категории</div>
+    </div>
+
+  </details>
+  <details open>
+    <summary>
+      <b>Токены</b> <span class="muted">· Grok</span>      — 2000 лотов, 198 продавцов
+· задач: 2<span class="badge no">вас нет</span>    </summary>
+
+    <div class="grid2" style="margin-top:14px">
+      <div class="panel">
+        <h3 style="margin-top:0">Рынок</h3>
+        <table>
+          <tr><th>Метрика</th><th class="num-col">Значение</th></tr>
+          <tr><td>Лотов / продавцов</td><td class="num-col">2000 / 198</td></tr>
+          <tr><td>Цена лота, медиана</td><td class="num-col">183 ₽</td></tr>
+          <tr><td>Цена лота, p25–p75</td><td class="num-col">34.73 ₽ – 861 ₽</td></tr>
+          <tr><td>Цена за 1M токенов, медиана</td><td class="num-col">1.99</td></tr>
+          <tr><td>Лотов с распознанным объёмом</td><td class="num-col">1541 из 2000</td></tr>
+          <tr><td>Автовыдача в категории</td><td class="num-col">43%</td></tr>
+          <tr><td>Продавцов онлайн</td><td class="num-col">99%</td></tr>
+          <tr><td>Лотов с промо</td><td class="num-col">0.0%</td></tr>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin-top:0">Распределение цен за 1M токенов</h3>
+        <div class="bars">
+          <div class="bar-col">
+            <div class="bar-cnt">18</div>
+            <div class="bar " style="height: 3.0%"></div>
+            <div class="bar-lbl">0.03–0.1</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">88</div>
+            <div class="bar " style="height: 14.6%"></div>
+            <div class="bar-lbl">0.1–0.3</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">285</div>
+            <div class="bar " style="height: 47.2%"></div>
+            <div class="bar-lbl">0.3–1</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">604</div>
+            <div class="bar " style="height: 100.0%"></div>
+            <div class="bar-lbl">1–3</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">438</div>
+            <div class="bar " style="height: 72.5%"></div>
+            <div class="bar-lbl">3–10</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">90</div>
+            <div class="bar opp" style="height: 14.9%"></div>
+            <div class="bar-lbl">10–30</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">18</div>
+            <div class="bar " style="height: 3.0%"></div>
+            <div class="bar-lbl">30–100</div>
+          </div>
+        </div>
+        <div class="small muted">Зелёным — зоны, где спрос выше среднего, а предложения меньше.</div>
+      </div>
+    </div>
+
+
+    <h3>Свободные зоны</h3>
+    <table>
+      <tr><th>Диапазон ₽/1M</th><th class="num-col">Лотов</th><th class="num-col">Отзывов на лот</th></tr>
+      <tr><td>10–30</td><td class="num-col">90</td><td class="num-col">1328.3</td></tr>
+    </table>
+
+    <h3>Конкуренты сверху</h3>
+    <table>
+      <tr>
+        <th>Продавец</th><th class="num-col">Балл</th><th class="num-col">Отзывы</th>
+        <th class="num-col">Рейтинг</th><th>Онлайн</th><th class="num-col">Авто</th>
+        <th class="num-col">Лотов</th><th>Цены</th><th>Модели</th>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/6083771/">StasikD</a></td>
+        <td class="num-col">89.4</td>
+        <td class="num-col">12228</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">21</td>
+        <td class="nowrap small">1.12 ₽ – 3 300 ₽</td>
+        <td class="small">Grok</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/15857327/">theblesswield</a></td>
+        <td class="num-col">85.9</td>
+        <td class="num-col">5330</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">30</td>
+        <td class="nowrap small">1.12 ₽ – 17 000 ₽</td>
+        <td class="small">Grok</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/2729142/">flatt5631623</a></td>
+        <td class="num-col">85.6</td>
+        <td class="num-col">4936</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">15</td>
+        <td class="nowrap small">33.60 ₽ – 661 ₽</td>
+        <td class="small">Grok</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/5212996/">Semeeg</a></td>
+        <td class="num-col">84.3</td>
+        <td class="num-col">3587</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">20</td>
+        <td class="nowrap small">2.79 ₽ – 18 707 ₽</td>
+        <td class="small">Grok</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/10076343/">Morj666</a></td>
+        <td class="num-col">83.3</td>
+        <td class="num-col">2837</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">2</td>
+        <td class="nowrap small">5.00 ₽ – 100 ₽</td>
+        <td class="small">Claude, Codex</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/4604999/">natpush</a></td>
+        <td class="num-col">82.9</td>
+        <td class="num-col">2605</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">27</td>
+        <td class="nowrap small">0.9800 ₽ – 83 985 ₽</td>
+        <td class="small">Grok</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/3427434/">Deadyyyy</a></td>
+        <td class="num-col">80.2</td>
+        <td class="num-col">3523</td>
+        <td class="num-col">4.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">20</td>
+        <td class="nowrap small">30.00 ₽ – 78 500 ₽</td>
+        <td class="small">Grok</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/8423976/">timurka075</a></td>
+        <td class="num-col">79.9</td>
+        <td class="num-col">6604</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">54%</td>
+        <td class="num-col">13</td>
+        <td class="nowrap small">1.99 ₽ – 4 999 ₽</td>
+        <td class="small">Grok</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/18304367/">jimnord1922</a></td>
+        <td class="num-col">79.4</td>
+        <td class="num-col">1124</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">9</td>
+        <td class="nowrap small">30.00 ₽ – 680 ₽</td>
+        <td class="small">Grok</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/15107057/">WSkup</a></td>
+        <td class="num-col">78.9</td>
+        <td class="num-col">993</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">18</td>
+        <td class="nowrap small">56.01 ₽ – 6 499 ₽</td>
+        <td class="small">Grok</td>
+      </tr>
+    </table>
+
+    <details>
+      <summary>Какие модели продают в категории</summary>
+      <div class="small muted" style="margin-top:8px">
+<span class="badge rule">Grok · 1816</span> <span class="badge rule">GPT-6 · 193</span> <span class="badge rule">Claude Opus · 187</span> <span class="badge rule">Claude · 126</span> <span class="badge rule">Codex · 104</span> <span class="badge rule">Gemini · 88</span> <span class="badge rule">GLM · 52</span> <span class="badge rule">Kimi · 42</span> <span class="badge rule">DeepSeek · 41</span> <span class="badge rule">Claude Sonnet · 32</span> <span class="badge rule">DeepSeek V4.1 · 27</span> <span class="badge rule">ChatGPT · 19</span>       </div>
+    </details>
+
+    <h3>Рекомендации по категории</h3>
+    <div class="rec p1">
+      <div class="title">
+        <span class="badge p1">P1</span>
+        <span class="badge rule">R12</span>
+        Вас нет в категории, где идёт торговля
+      </div>
+      <div class="action">Проверить запуск лотов здесь: медиана цены 183 ₽, цена за 1M токенов около 1.99 ₽/1M.</div>
+      <div class="ev">2000 лотов от 198 продавцов, суммарно 2163776 отзывов</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R8</span>
+        Свободная зона 10–30 за 1M токенов
+      </div>
+      <div class="action">Проверить лот с ценой в диапазоне 10–30 за 1M токенов: предложения мало, а спрос выше среднего.</div>
+      <div class="ev">в зоне 90 лотов при среднем 1328.3 отзывов на лот у их продавцов против 929.8 в среднем по категории</div>
+    </div>
+
+  </details>
+  <details open>
+    <summary>
+      <b>Токены</b> <span class="muted">· Kimi</span>      — 2000 лотов, 167 продавцов
+· задач: 15<span class="badge ok">вы есть</span>    </summary>
+
+    <div class="grid2" style="margin-top:14px">
+      <div class="panel">
+        <h3 style="margin-top:0">Рынок</h3>
+        <table>
+          <tr><th>Метрика</th><th class="num-col">Значение</th></tr>
+          <tr><td>Лотов / продавцов</td><td class="num-col">2000 / 167</td></tr>
+          <tr><td>Цена лота, медиана</td><td class="num-col">231 ₽</td></tr>
+          <tr><td>Цена лота, p25–p75</td><td class="num-col">40.58 ₽ – 1 273 ₽</td></tr>
+          <tr><td>Цена за 1M токенов, медиана</td><td class="num-col">2.47</td></tr>
+          <tr><td>Лотов с распознанным объёмом</td><td class="num-col">1461 из 2000</td></tr>
+          <tr><td>Автовыдача в категории</td><td class="num-col">45%</td></tr>
+          <tr><td>Продавцов онлайн</td><td class="num-col">99%</td></tr>
+          <tr><td>Лотов с промо</td><td class="num-col">0.0%</td></tr>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin-top:0">Распределение цен за 1M токенов</h3>
+        <div class="bars">
+          <div class="bar-col">
+            <div class="bar-cnt">19</div>
+            <div class="bar " style="height: 4.0%"></div>
+            <div class="bar-lbl">0.03–0.1</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">106</div>
+            <div class="bar " style="height: 22.5%"></div>
+            <div class="bar-lbl">0.1–0.3</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">246</div>
+            <div class="bar " style="height: 52.2%"></div>
+            <div class="bar-lbl">0.3–1</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">471</div>
+            <div class="bar " style="height: 100.0%"></div>
+            <div class="bar-lbl">1–3</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">423</div>
+            <div class="bar " style="height: 89.8%"></div>
+            <div class="bar-lbl">3–10</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">111</div>
+            <div class="bar opp" style="height: 23.6%"></div>
+            <div class="bar-lbl">10–30</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">50</div>
+            <div class="bar opp" style="height: 10.6%"></div>
+            <div class="bar-lbl">30–100</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">22</div>
+            <div class="bar " style="height: 4.7%"></div>
+            <div class="bar-lbl">100–300</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">13</div>
+            <div class="bar " style="height: 2.8%"></div>
+            <div class="bar-lbl">300–1 000</div>
+          </div>
+        </div>
+        <div class="small muted">Зелёным — зоны, где спрос выше среднего, а предложения меньше.</div>
+      </div>
+    </div>
+
+    <h3>Ваши лоты против рынка</h3>
+    <table>
+      <tr>
+        <th>Лот</th><th>Объём</th><th class="num-col">Цена</th><th class="num-col">₽/1M</th>
+        <th class="num-col">Медиана аналогов ₽/1M</th><th class="num-col">Отклонение</th>
+        <th class="num-col">Аналогов</th><th>Авто</th>
+      </tr>
+      <tr>
+        <td>⚡ Kimi K3.2 Flash · Claude Opus 5.6 / DeepSeek 1017 ┃ NEXUS API ┃ 10 м…</td>
+        <td class="nowrap">—</td>
+        <td class="num-col nowrap">3.85 ₽</td>
+        <td class="num-col nowrap">—</td>
+        <td class="num-col nowrap">1.79</td>
+        <td class="num-col nowrap">
+<span class="muted">—</span>        </td>
+        <td class="num-col">79</td>
+        <td><span class="badge no">нет</span></td>
+      </tr>
+      <tr>
+        <td>⚡ Kimi K3.2 Flash · Claude Opus 5.6 / DeepSeek 1017 ┃ NEXUS API ┃ 100 …</td>
+        <td class="nowrap">—</td>
+        <td class="num-col nowrap">18.99 ₽</td>
+        <td class="num-col nowrap">—</td>
+        <td class="num-col nowrap">1.79</td>
+        <td class="num-col nowrap">
+<span class="muted">—</span>        </td>
+        <td class="num-col">79</td>
+        <td><span class="badge no">нет</span></td>
+      </tr>
+      <tr>
+        <td>⚡ Kimi K3.2 Flash · Claude Opus 5.6 / DeepSeek 1017 ┃ NEXUS API ┃ 300 …</td>
+        <td class="nowrap">—</td>
+        <td class="num-col nowrap">53.99 ₽</td>
+        <td class="num-col nowrap">—</td>
+        <td class="num-col nowrap">1.79</td>
+        <td class="num-col nowrap">
+<span class="muted">—</span>        </td>
+        <td class="num-col">79</td>
+        <td><span class="badge no">нет</span></td>
+      </tr>
+      <tr>
+        <td>⚡ Kimi K3.2 Flash · Claude Opus 5.6 / DeepSeek 1017 ┃ NEXUS API ┃ 500 …</td>
+        <td class="nowrap">—</td>
+        <td class="num-col nowrap">86.49 ₽</td>
+        <td class="num-col nowrap">—</td>
+        <td class="num-col nowrap">1.79</td>
+        <td class="num-col nowrap">
+<span class="muted">—</span>        </td>
+        <td class="num-col">79</td>
+        <td><span class="badge no">нет</span></td>
+      </tr>
+      <tr>
+        <td>⚡ Kimi K3.2 Flash · Claude Opus 5.6 / DeepSeek 1017 ┃ NEXUS API ┃ 1 мл…</td>
+        <td class="nowrap">—</td>
+        <td class="num-col nowrap">164 ₽</td>
+        <td class="num-col nowrap">—</td>
+        <td class="num-col nowrap">1.79</td>
+        <td class="num-col nowrap">
+<span class="muted">—</span>        </td>
+        <td class="num-col">79</td>
+        <td><span class="badge no">нет</span></td>
+      </tr>
+      <tr>
+        <td>⚡ Kimi K3.2 Flash · Claude Opus 5.6 / DeepSeek 1017 ┃ NEXUS API ┃ 2 мл…</td>
+        <td class="nowrap">—</td>
+        <td class="num-col nowrap">314 ₽</td>
+        <td class="num-col nowrap">—</td>
+        <td class="num-col nowrap">1.79</td>
+        <td class="num-col nowrap">
+<span class="muted">—</span>        </td>
+        <td class="num-col">79</td>
+        <td><span class="badge no">нет</span></td>
+      </tr>
+      <tr>
+        <td>⚡ Kimi K3.2 Flash · Claude Opus 5.6 / DeepSeek 1017 ┃ NEXUS API ┃ 3 мл…</td>
+        <td class="nowrap">—</td>
+        <td class="num-col nowrap">457 ₽</td>
+        <td class="num-col nowrap">—</td>
+        <td class="num-col nowrap">1.79</td>
+        <td class="num-col nowrap">
+<span class="muted">—</span>        </td>
+        <td class="num-col">79</td>
+        <td><span class="badge no">нет</span></td>
+      </tr>
+      <tr>
+        <td>⚡ Kimi K3.2 Flash · Claude Opus 5.6 / DeepSeek 1017 ┃ NEXUS API ┃ 5 мл…</td>
+        <td class="nowrap">—</td>
+        <td class="num-col nowrap">745 ₽</td>
+        <td class="num-col nowrap">—</td>
+        <td class="num-col nowrap">1.79</td>
+        <td class="num-col nowrap">
+<span class="muted">—</span>        </td>
+        <td class="num-col">79</td>
+        <td><span class="badge no">нет</span></td>
+      </tr>
+      <tr>
+        <td>⚡ Kimi K3.2 Flash · Claude Opus 5.6 / DeepSeek 1017 ┃ NEXUS API ┃ 10 м…</td>
+        <td class="nowrap">—</td>
+        <td class="num-col nowrap">1 459 ₽</td>
+        <td class="num-col nowrap">—</td>
+        <td class="num-col nowrap">1.79</td>
+        <td class="num-col nowrap">
+<span class="muted">—</span>        </td>
+        <td class="num-col">79</td>
+        <td><span class="badge no">нет</span></td>
+      </tr>
+      <tr>
+        <td>⚡ Kimi K3.2 Flash · Claude Opus 5.6 / DeepSeek 1017 ┃ NEXUS API ┃ 25 м…</td>
+        <td class="nowrap">—</td>
+        <td class="num-col nowrap">2 990 ₽</td>
+        <td class="num-col nowrap">—</td>
+        <td class="num-col nowrap">1.79</td>
+        <td class="num-col nowrap">
+<span class="muted">—</span>        </td>
+        <td class="num-col">79</td>
+        <td><span class="badge no">нет</span></td>
+      </tr>
+    </table>
+
+    <h3>Свободные зоны</h3>
+    <table>
+      <tr><th>Диапазон ₽/1M</th><th class="num-col">Лотов</th><th class="num-col">Отзывов на лот</th></tr>
+      <tr><td>10–30</td><td class="num-col">111</td><td class="num-col">1243.3</td></tr>
+      <tr><td>30–100</td><td class="num-col">50</td><td class="num-col">2354.3</td></tr>
+    </table>
+
+    <h3>Конкуренты сверху</h3>
+    <table>
+      <tr>
+        <th>Продавец</th><th class="num-col">Балл</th><th class="num-col">Отзывы</th>
+        <th class="num-col">Рейтинг</th><th>Онлайн</th><th class="num-col">Авто</th>
+        <th class="num-col">Лотов</th><th>Цены</th><th>Модели</th>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/6083771/">StasikD</a></td>
+        <td class="num-col">87.5</td>
+        <td class="num-col">12228</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">19</td>
+        <td class="nowrap small">1.10 ₽ – 2 699 ₽</td>
+        <td class="small">Kimi</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/16684543/">Latinsco</a></td>
+        <td class="num-col">83.9</td>
+        <td class="num-col">5011</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">1</td>
+        <td class="nowrap small">23.10 ₽ – 23.10 ₽</td>
+        <td class="small">Kimi</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/2729142/">flatt5631623</a></td>
+        <td class="num-col">83.9</td>
+        <td class="num-col">4936</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">15</td>
+        <td class="nowrap small">32.99 ₽ – 649 ₽</td>
+        <td class="small">Kimi</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/5212996/">Semeeg</a></td>
+        <td class="num-col">82.6</td>
+        <td class="num-col">3587</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">20</td>
+        <td class="nowrap small">1.37 ₽ – 16 387 ₽</td>
+        <td class="small">Kimi</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/4604999/">natpush</a></td>
+        <td class="num-col">81.3</td>
+        <td class="num-col">2605</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">20</td>
+        <td class="nowrap small">0.9600 ₽ – 83 985 ₽</td>
+        <td class="small">Kimi</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/8423976/">timurka075</a></td>
+        <td class="num-col">79.2</td>
+        <td class="num-col">6604</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">62%</td>
+        <td class="num-col">13</td>
+        <td class="nowrap small">2.99 ₽ – 5 398 ₽</td>
+        <td class="small">Kimi</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/3427434/">Deadyyyy</a></td>
+        <td class="num-col">78.5</td>
+        <td class="num-col">3523</td>
+        <td class="num-col">4.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">20</td>
+        <td class="nowrap small">30.00 ₽ – 78 500 ₽</td>
+        <td class="small">Kimi</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/18304367/">jimnord1922</a></td>
+        <td class="num-col">78.0</td>
+        <td class="num-col">1124</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">9</td>
+        <td class="nowrap small">30.00 ₽ – 680 ₽</td>
+        <td class="small">Kimi</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/10624518/">Pr0dav3ts</a></td>
+        <td class="num-col">77.6</td>
+        <td class="num-col">2831</td>
+        <td class="num-col">4.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">6</td>
+        <td class="nowrap small">11.30 ₽ – 363 ₽</td>
+        <td class="small">Claude, Kimi</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/15107057/">WSkup</a></td>
+        <td class="num-col">77.5</td>
+        <td class="num-col">993</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">20</td>
+        <td class="nowrap small">54.99 ₽ – 6 499 ₽</td>
+        <td class="small">Kimi</td>
+      </tr>
+    </table>
+
+    <details>
+      <summary>Какие модели продают в категории</summary>
+      <div class="small muted" style="margin-top:8px">
+<span class="badge rule">Kimi · 1755</span> <span class="badge rule">Claude Opus · 127</span> <span class="badge rule">Claude · 122</span> <span class="badge rule">GPT-6 · 116</span> <span class="badge rule">GLM · 82</span> <span class="badge rule">DeepSeek · 81</span> <span class="badge rule">Codex · 62</span> <span class="badge rule">Gemini · 55</span> <span class="badge rule">Grok · 40</span> <span class="badge rule">DeepSeek V4.1 · 34</span> <span class="badge rule">Cline · 26</span> <span class="badge rule">Qwen · 22</span>       </div>
+    </details>
+
+    <h3>Рекомендации по категории</h3>
+    <div class="rec p0">
+      <div class="title">
+        <span class="badge p0">P0</span>
+        <span class="badge rule">R4</span>
+        В описаниях нет аргументов, которые используют лидеры
+      </div>
+      <div class="action">Добавить в описания лотов: авто, авто. Формулировать как факт, например «автовыдача 24/7», «гарантия и замена ключа».</div>
+      <div class="ev">эти слова встречаются у 75 лотов конкурентов сверху, но отсутствуют во всех ваших описаниях в категории</div>
+    </div>
+    <div class="rec p0">
+      <div class="title">
+        <span class="badge p0">P0</span>
+        <span class="badge rule">R5</span>
+        Нет автовыдачи у 10 из 10 лотов
+      </div>
+      <div class="action">Включить автовыдачу на всех лотах категории: покупатель уходит к тому, кто выдаёт сразу, без ожидания ответа продавца.</div>
+      <div class="ev">у конкурентов сверху автовыдача у 100% лотов, у вас — у 0%</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R2</span>
+        Нет прямых аналогов по объёму: ⚡ Kimi K3.2 Flash · Claude Opus 5.6 / DeepSeek 1017 ┃ NEXUS …
+      </div>
+      <div class="action">Сравнивать цену не с чем. Это либо ваше преимущество (никто не предлагает такой объём), либо спрос на такой объём не сформирован — проверить по заказам.</div>
+      <div class="ev">объём не определён; сравнение по модели DeepSeek даёт 79 лотов и 1.79 ₽/1M, но объёмы у них другие</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R2</span>
+        Нет прямых аналогов по объёму: ⚡ Kimi K3.2 Flash · Claude Opus 5.6 / DeepSeek 1017 ┃ NEXUS …
+      </div>
+      <div class="action">Сравнивать цену не с чем. Это либо ваше преимущество (никто не предлагает такой объём), либо спрос на такой объём не сформирован — проверить по заказам.</div>
+      <div class="ev">объём не определён; сравнение по модели DeepSeek даёт 79 лотов и 1.79 ₽/1M, но объёмы у них другие</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R2</span>
+        Нет прямых аналогов по объёму: ⚡ Kimi K3.2 Flash · Claude Opus 5.6 / DeepSeek 1017 ┃ NEXUS …
+      </div>
+      <div class="action">Сравнивать цену не с чем. Это либо ваше преимущество (никто не предлагает такой объём), либо спрос на такой объём не сформирован — проверить по заказам.</div>
+      <div class="ev">объём не определён; сравнение по модели DeepSeek даёт 79 лотов и 1.79 ₽/1M, но объёмы у них другие</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R2</span>
+        Нет прямых аналогов по объёму: ⚡ Kimi K3.2 Flash · Claude Opus 5.6 / DeepSeek 1017 ┃ NEXUS …
+      </div>
+      <div class="action">Сравнивать цену не с чем. Это либо ваше преимущество (никто не предлагает такой объём), либо спрос на такой объём не сформирован — проверить по заказам.</div>
+      <div class="ev">объём не определён; сравнение по модели DeepSeek даёт 79 лотов и 1.79 ₽/1M, но объёмы у них другие</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R2</span>
+        Нет прямых аналогов по объёму: ⚡ Kimi K3.2 Flash · Claude Opus 5.6 / DeepSeek 1017 ┃ NEXUS …
+      </div>
+      <div class="action">Сравнивать цену не с чем. Это либо ваше преимущество (никто не предлагает такой объём), либо спрос на такой объём не сформирован — проверить по заказам.</div>
+      <div class="ev">объём не определён; сравнение по модели DeepSeek даёт 79 лотов и 1.79 ₽/1M, но объёмы у них другие</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R2</span>
+        Нет прямых аналогов по объёму: ⚡ Kimi K3.2 Flash · Claude Opus 5.6 / DeepSeek 1017 ┃ NEXUS …
+      </div>
+      <div class="action">Сравнивать цену не с чем. Это либо ваше преимущество (никто не предлагает такой объём), либо спрос на такой объём не сформирован — проверить по заказам.</div>
+      <div class="ev">объём не определён; сравнение по модели DeepSeek даёт 79 лотов и 1.79 ₽/1M, но объёмы у них другие</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R2</span>
+        Нет прямых аналогов по объёму: ⚡ Kimi K3.2 Flash · Claude Opus 5.6 / DeepSeek 1017 ┃ NEXUS …
+      </div>
+      <div class="action">Сравнивать цену не с чем. Это либо ваше преимущество (никто не предлагает такой объём), либо спрос на такой объём не сформирован — проверить по заказам.</div>
+      <div class="ev">объём не определён; сравнение по модели DeepSeek даёт 79 лотов и 1.79 ₽/1M, но объёмы у них другие</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R2</span>
+        Нет прямых аналогов по объёму: ⚡ Kimi K3.2 Flash · Claude Opus 5.6 / DeepSeek 1017 ┃ NEXUS …
+      </div>
+      <div class="action">Сравнивать цену не с чем. Это либо ваше преимущество (никто не предлагает такой объём), либо спрос на такой объём не сформирован — проверить по заказам.</div>
+      <div class="ev">объём не определён; сравнение по модели DeepSeek даёт 79 лотов и 1.79 ₽/1M, но объёмы у них другие</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R2</span>
+        Нет прямых аналогов по объёму: ⚡ Kimi K3.2 Flash · Claude Opus 5.6 / DeepSeek 1017 ┃ NEXUS …
+      </div>
+      <div class="action">Сравнивать цену не с чем. Это либо ваше преимущество (никто не предлагает такой объём), либо спрос на такой объём не сформирован — проверить по заказам.</div>
+      <div class="ev">объём не определён; сравнение по модели DeepSeek даёт 79 лотов и 1.79 ₽/1M, но объёмы у них другие</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R2</span>
+        Нет прямых аналогов по объёму: ⚡ Kimi K3.2 Flash · Claude Opus 5.6 / DeepSeek 1017 ┃ NEXUS …
+      </div>
+      <div class="action">Сравнивать цену не с чем. Это либо ваше преимущество (никто не предлагает такой объём), либо спрос на такой объём не сформирован — проверить по заказам.</div>
+      <div class="ev">объём не определён; сравнение по модели DeepSeek даёт 79 лотов и 1.79 ₽/1M, но объёмы у них другие</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R8</span>
+        Свободная зона 10–30 за 1M токенов
+      </div>
+      <div class="action">Проверить лот с ценой в диапазоне 10–30 за 1M токенов: предложения мало, а спрос выше среднего.</div>
+      <div class="ev">в зоне 111 лотов при среднем 1243.3 отзывов на лот у их продавцов против 1131.2 в среднем по категории</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R8</span>
+        Свободная зона 30–100 за 1M токенов
+      </div>
+      <div class="action">Проверить лот с ценой в диапазоне 30–100 за 1M токенов: предложения мало, а спрос выше среднего.</div>
+      <div class="ev">в зоне 50 лотов при среднем 2354.3 отзывов на лот у их продавцов против 1131.2 в среднем по категории</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R9</span>
+        Сверхдешёвые лоты-якоря: 2 шт.
+      </div>
+      <div class="action">Оставить один пробник для входа, а остальные дешёвые лоты объединить или поднять: обилие цен в 5–15 ₽ снижает средний чек.</div>
+      <div class="ev">цены: 3.85 ₽, 18.99 ₽</div>
+    </div>
+
+  </details>
+  <details open>
+    <summary>
+      <b>Токены GLM</b> <span class="muted">· GLM</span>      — 2000 лотов, 150 продавцов
+· задач: 16<span class="badge ok">вы есть</span>    </summary>
+
+    <div class="grid2" style="margin-top:14px">
+      <div class="panel">
+        <h3 style="margin-top:0">Рынок</h3>
+        <table>
+          <tr><th>Метрика</th><th class="num-col">Значение</th></tr>
+          <tr><td>Лотов / продавцов</td><td class="num-col">2000 / 150</td></tr>
+          <tr><td>Цена лота, медиана</td><td class="num-col">180 ₽</td></tr>
+          <tr><td>Цена лота, p25–p75</td><td class="num-col">30.65 ₽ – 999 ₽</td></tr>
+          <tr><td>Цена за 1M токенов, медиана</td><td class="num-col">1.16</td></tr>
+          <tr><td>Лотов с распознанным объёмом</td><td class="num-col">2000 из 2000</td></tr>
+          <tr><td>Автовыдача в категории</td><td class="num-col">48%</td></tr>
+          <tr><td>Продавцов онлайн</td><td class="num-col">99%</td></tr>
+          <tr><td>Лотов с промо</td><td class="num-col">0.0%</td></tr>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin-top:0">Распределение цен за 1M токенов</h3>
+        <div class="bars">
+          <div class="bar-col">
+            <div class="bar-cnt">311</div>
+            <div class="bar " style="height: 59.4%"></div>
+            <div class="bar-lbl"><0.001</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">4</div>
+            <div class="bar opp" style="height: 0.8%"></div>
+            <div class="bar-lbl">0.001–0.003</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">4</div>
+            <div class="bar " style="height: 0.8%"></div>
+            <div class="bar-lbl">0.01–0.03</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">11</div>
+            <div class="bar " style="height: 2.1%"></div>
+            <div class="bar-lbl">0.03–0.1</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">118</div>
+            <div class="bar " style="height: 22.5%"></div>
+            <div class="bar-lbl">0.1–0.3</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">524</div>
+            <div class="bar " style="height: 100.0%"></div>
+            <div class="bar-lbl">0.3–1</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">434</div>
+            <div class="bar " style="height: 82.8%"></div>
+            <div class="bar-lbl">1–3</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">390</div>
+            <div class="bar " style="height: 74.4%"></div>
+            <div class="bar-lbl">3–10</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">108</div>
+            <div class="bar " style="height: 20.6%"></div>
+            <div class="bar-lbl">10–30</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">27</div>
+            <div class="bar " style="height: 5.2%"></div>
+            <div class="bar-lbl">30–100</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">39</div>
+            <div class="bar " style="height: 7.4%"></div>
+            <div class="bar-lbl">100–300</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">12</div>
+            <div class="bar opp" style="height: 2.3%"></div>
+            <div class="bar-lbl">300–1 000</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">18</div>
+            <div class="bar " style="height: 3.4%"></div>
+            <div class="bar-lbl">>1 000</div>
+          </div>
+        </div>
+        <div class="small muted">Зелёным — зоны, где спрос выше среднего, а предложения меньше.</div>
+      </div>
+    </div>
+
+    <h3>Ваши лоты против рынка</h3>
+    <table>
+      <tr>
+        <th>Лот</th><th>Объём</th><th class="num-col">Цена</th><th class="num-col">₽/1M</th>
+        <th class="num-col">Медиана аналогов ₽/1M</th><th class="num-col">Отклонение</th>
+        <th class="num-col">Аналогов</th><th>Авто</th>
+      </tr>
+      <tr>
+        <td>⚡ GLM-5.3 Flash Uncensored · Claude Opus 5.6 / DeepSeek 1017 ┃ NEXUS A…</td>
+        <td class="nowrap">10M</td>
+        <td class="num-col nowrap">3.85 ₽</td>
+        <td class="num-col nowrap">0.3850</td>
+        <td class="num-col nowrap">1.99</td>
+        <td class="num-col nowrap">
+<span class="badge ok">-81%</span>
+        </td>
+        <td class="num-col">14</td>
+        <td><span class="badge no">нет</span></td>
+      </tr>
+      <tr>
+        <td>⚡ GLM-5.3 Flash Uncensored · Claude Opus 5.6 / DeepSeek 1017 ┃ NEXUS A…</td>
+        <td class="nowrap">100M</td>
+        <td class="num-col nowrap">18.99 ₽</td>
+        <td class="num-col nowrap">0.1899</td>
+        <td class="num-col nowrap">1.93</td>
+        <td class="num-col nowrap">
+<span class="badge ok">-90%</span>
+        </td>
+        <td class="num-col">17</td>
+        <td><span class="badge no">нет</span></td>
+      </tr>
+      <tr>
+        <td>⚡ GLM-5.3 Flash Uncensored · Claude Opus 5.6 / DeepSeek 1017 ┃ NEXUS A…</td>
+        <td class="nowrap">300M</td>
+        <td class="num-col nowrap">53.99 ₽</td>
+        <td class="num-col nowrap">0.1800</td>
+        <td class="num-col nowrap">2.29</td>
+        <td class="num-col nowrap">
+<span class="badge ok">-92%</span>
+        </td>
+        <td class="num-col">19</td>
+        <td><span class="badge no">нет</span></td>
+      </tr>
+      <tr>
+        <td>⚡ GLM-5.3 Flash Uncensored · Claude Opus 5.6 / DeepSeek 1017 ┃ NEXUS A…</td>
+        <td class="nowrap">500M</td>
+        <td class="num-col nowrap">86.49 ₽</td>
+        <td class="num-col nowrap">0.1730</td>
+        <td class="num-col nowrap">3.27</td>
+        <td class="num-col nowrap">
+<span class="badge ok">-95%</span>
+        </td>
+        <td class="num-col">14</td>
+        <td><span class="badge no">нет</span></td>
+      </tr>
+      <tr>
+        <td>⚡ GLM-5.3 Flash Uncensored · Claude Opus 5.6 / DeepSeek 1017 ┃ NEXUS A…</td>
+        <td class="nowrap">1B</td>
+        <td class="num-col nowrap">164 ₽</td>
+        <td class="num-col nowrap">0.1645</td>
+        <td class="num-col nowrap">0.0535</td>
+        <td class="num-col nowrap">
+<span class="badge no">+208%</span>
+        </td>
+        <td class="num-col">8</td>
+        <td><span class="badge no">нет</span></td>
+      </tr>
+      <tr>
+        <td>⚡ GLM-5.3 Flash Uncensored · Claude Opus 5.6 / DeepSeek 1017 ┃ NEXUS A…</td>
+        <td class="nowrap">2B</td>
+        <td class="num-col nowrap">314 ₽</td>
+        <td class="num-col nowrap">0.1570</td>
+        <td class="num-col nowrap">0.1140</td>
+        <td class="num-col nowrap">
+<span class="badge no">+38%</span>
+        </td>
+        <td class="num-col">12</td>
+        <td><span class="badge no">нет</span></td>
+      </tr>
+      <tr>
+        <td>⚡ GLM-5.3 Flash Uncensored · Claude Opus 5.6 / DeepSeek 1017 ┃ NEXUS A…</td>
+        <td class="nowrap">3B</td>
+        <td class="num-col nowrap">457 ₽</td>
+        <td class="num-col nowrap">0.1523</td>
+        <td class="num-col nowrap">0.5754</td>
+        <td class="num-col nowrap">
+<span class="badge ok">-74%</span>
+        </td>
+        <td class="num-col">4</td>
+        <td><span class="badge no">нет</span></td>
+      </tr>
+      <tr>
+        <td>⚡ GLM-5.3 Flash Uncensored · Claude Opus 5.6 / DeepSeek 1017 ┃ NEXUS A…</td>
+        <td class="nowrap">5B</td>
+        <td class="num-col nowrap">745 ₽</td>
+        <td class="num-col nowrap">0.1490</td>
+        <td class="num-col nowrap">0.9938</td>
+        <td class="num-col nowrap">
+<span class="badge ok">-85%</span>
+        </td>
+        <td class="num-col">3</td>
+        <td><span class="badge no">нет</span></td>
+      </tr>
+      <tr>
+        <td>⚡ GLM-5.3 Flash Uncensored · Claude Opus 5.6 / DeepSeek 1017 ┃ NEXUS A…</td>
+        <td class="nowrap">10B</td>
+        <td class="num-col nowrap">1 459 ₽</td>
+        <td class="num-col nowrap">0.1459</td>
+        <td class="num-col nowrap">0.9490</td>
+        <td class="num-col nowrap">
+<span class="badge ok">-85%</span>
+        </td>
+        <td class="num-col">5</td>
+        <td><span class="badge no">нет</span></td>
+      </tr>
+      <tr>
+        <td>⚡ GLM-5.3 Flash Uncensored · Claude Opus 5.6 / DeepSeek 1017 ┃ NEXUS A…</td>
+        <td class="nowrap">25B</td>
+        <td class="num-col nowrap">2 990 ₽</td>
+        <td class="num-col nowrap">0.1196</td>
+        <td class="num-col nowrap">0.9389</td>
+        <td class="num-col nowrap">
+<span class="badge ok">-87%</span>
+        </td>
+        <td class="num-col">4</td>
+        <td><span class="badge no">нет</span></td>
+      </tr>
+    </table>
+
+    <h3>Свободные зоны</h3>
+    <table>
+      <tr><th>Диапазон ₽/1M</th><th class="num-col">Лотов</th><th class="num-col">Отзывов на лот</th></tr>
+      <tr><td>0.001–0.003</td><td class="num-col">4</td><td class="num-col">3077.8</td></tr>
+      <tr><td>300–1 000</td><td class="num-col">12</td><td class="num-col">4246.9</td></tr>
+    </table>
+
+    <h3>Конкуренты сверху</h3>
+    <table>
+      <tr>
+        <th>Продавец</th><th class="num-col">Балл</th><th class="num-col">Отзывы</th>
+        <th class="num-col">Рейтинг</th><th>Онлайн</th><th class="num-col">Авто</th>
+        <th class="num-col">Лотов</th><th>Цены</th><th>Модели</th>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/6083771/">StasikD</a></td>
+        <td class="num-col">84.8</td>
+        <td class="num-col">12228</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">22</td>
+        <td class="nowrap small">1.16 ₽ – 3 283 ₽</td>
+        <td class="small">GLM</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/15857327/">theblesswield</a></td>
+        <td class="num-col">81.7</td>
+        <td class="num-col">5330</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">30</td>
+        <td class="nowrap small">1.16 ₽ – 17 000 ₽</td>
+        <td class="small">GLM</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/2729142/">flatt5631623</a></td>
+        <td class="num-col">81.5</td>
+        <td class="num-col">4936</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">15</td>
+        <td class="nowrap small">34.83 ₽ – 685 ₽</td>
+        <td class="small">GLM</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/5212996/">Semeeg</a></td>
+        <td class="num-col">80.3</td>
+        <td class="num-col">3587</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">20</td>
+        <td class="nowrap small">2.89 ₽ – 19 387 ₽</td>
+        <td class="small">GLM</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/15632176/">dreamFN</a></td>
+        <td class="num-col">80.0</td>
+        <td class="num-col">4518</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">92%</td>
+        <td class="num-col">26</td>
+        <td class="nowrap small">1.16 ₽ – 4 614 ₽</td>
+        <td class="small">GLM</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/4604999/">natpush</a></td>
+        <td class="num-col">79.1</td>
+        <td class="num-col">2605</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">29</td>
+        <td class="nowrap small">1.02 ₽ – 83 985 ₽</td>
+        <td class="small">GLM</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/3427434/">Deadyyyy</a></td>
+        <td class="num-col">76.2</td>
+        <td class="num-col">3523</td>
+        <td class="num-col">4.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">20</td>
+        <td class="nowrap small">30.00 ₽ – 78 500 ₽</td>
+        <td class="small">GLM</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/15107057/">WSkup</a></td>
+        <td class="num-col">75.5</td>
+        <td class="num-col">993</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">18</td>
+        <td class="nowrap small">58.04 ₽ – 6 499 ₽</td>
+        <td class="small">GLM</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/8583228/">comadie4ka</a></td>
+        <td class="num-col">75.1</td>
+        <td class="num-col">894</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">11</td>
+        <td class="nowrap small">1.16 ₽ – 1 509 ₽</td>
+        <td class="small">Claude, GLM</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/9437965/">Xtoening</a></td>
+        <td class="num-col">75.1</td>
+        <td class="num-col">893</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">100%</td>
+        <td class="num-col">22</td>
+        <td class="nowrap small">3.23 ₽ – 13 800 ₽</td>
+        <td class="small">GLM</td>
+      </tr>
+    </table>
+
+    <details>
+      <summary>Какие модели продают в категории</summary>
+      <div class="small muted" style="margin-top:8px">
+<span class="badge rule">GLM · 1780</span> <span class="badge rule">GPT-6 · 174</span> <span class="badge rule">Claude Opus · 162</span> <span class="badge rule">Claude · 158</span> <span class="badge rule">Kimi · 120</span> <span class="badge rule">DeepSeek · 77</span> <span class="badge rule">Gemini · 63</span> <span class="badge rule">Claude Sonnet · 49</span> <span class="badge rule">Codex · 48</span> <span class="badge rule">Grok · 40</span> <span class="badge rule">DeepSeek V4.1 · 33</span> <span class="badge rule">Qwen · 28</span>       </div>
+    </details>
+
+    <h3>Рекомендации по категории</h3>
+    <div class="rec p0">
+      <div class="title">
+        <span class="badge p0">P0</span>
+        <span class="badge rule">R2</span>
+        Дороже аналогов на 208%: ⚡ GLM-5.3 Flash Uncensored · Claude Opus 5.6 / DeepSeek 1017…
+      </div>
+      <div class="action">Снизить цену до 0.0535 ₽/1M за 1M токенов, то есть примерно до 53.50 ₽ за текущий объём.</div>
+      <div class="ev">лот 0.1645 ₽/1M против медианы 0.0535 ₽/1M у 8 похожих лотов; аналоги по объёму: 0.6×–1.7× от вашего объёма</div>
+    </div>
+    <div class="rec p0">
+      <div class="title">
+        <span class="badge p0">P0</span>
+        <span class="badge rule">R2</span>
+        Дороже аналогов на 38%: ⚡ GLM-5.3 Flash Uncensored · Claude Opus 5.6 / DeepSeek 1017…
+      </div>
+      <div class="action">Снизить цену до 0.1140 ₽/1M за 1M токенов, то есть примерно до 228 ₽ за текущий объём.</div>
+      <div class="ev">лот 0.1570 ₽/1M против медианы 0.1140 ₽/1M у 12 похожих лотов; аналоги по объёму: 0.4×–2.5× от вашего объёма</div>
+    </div>
+    <div class="rec p0">
+      <div class="title">
+        <span class="badge p0">P0</span>
+        <span class="badge rule">R4</span>
+        В описаниях нет аргументов, которые используют лидеры
+      </div>
+      <div class="action">Добавить в описания лотов: авто, без vpn, мгновенн, без vpn, авто. Формулировать как факт, например «автовыдача 24/7», «гарантия и замена ключа».</div>
+      <div class="ev">эти слова встречаются у 113 лотов конкурентов сверху, но отсутствуют во всех ваших описаниях в категории</div>
+    </div>
+    <div class="rec p0">
+      <div class="title">
+        <span class="badge p0">P0</span>
+        <span class="badge rule">R5</span>
+        Нет автовыдачи у 10 из 10 лотов
+      </div>
+      <div class="action">Включить автовыдачу на всех лотах категории: покупатель уходит к тому, кто выдаёт сразу, без ожидания ответа продавца.</div>
+      <div class="ev">у конкурентов сверху автовыдача у 98% лотов, у вас — у 0%</div>
+    </div>
+    <div class="rec p1">
+      <div class="title">
+        <span class="badge p1">P1</span>
+        <span class="badge rule">R2</span>
+        Дешевле аналогов на 81%: ⚡ GLM-5.3 Flash Uncensored · Claude Opus 5.6 / DeepSeek 1017…
+      </div>
+      <div class="action">Есть запас поднять цену до 1.99 ₽/1M за 1M токенов (≈19.93 ₽ за объём) без потери позиции.</div>
+      <div class="ev">лот 0.3850 ₽/1M против медианы 1.99 ₽/1M у 14 похожих лотов; аналоги по объёму: 0.6×–1.7× от вашего объёма</div>
+    </div>
+    <div class="rec p1">
+      <div class="title">
+        <span class="badge p1">P1</span>
+        <span class="badge rule">R2</span>
+        Дешевле аналогов на 90%: ⚡ GLM-5.3 Flash Uncensored · Claude Opus 5.6 / DeepSeek 1017…
+      </div>
+      <div class="action">Есть запас поднять цену до 1.93 ₽/1M за 1M токенов (≈193 ₽ за объём) без потери позиции.</div>
+      <div class="ev">лот 0.1899 ₽/1M против медианы 1.93 ₽/1M у 17 похожих лотов; аналоги по объёму: 0.6×–1.7× от вашего объёма</div>
+    </div>
+    <div class="rec p1">
+      <div class="title">
+        <span class="badge p1">P1</span>
+        <span class="badge rule">R2</span>
+        Дешевле аналогов на 92%: ⚡ GLM-5.3 Flash Uncensored · Claude Opus 5.6 / DeepSeek 1017…
+      </div>
+      <div class="action">Есть запас поднять цену до 2.29 ₽/1M за 1M токенов (≈687 ₽ за объём) без потери позиции.</div>
+      <div class="ev">лот 0.1800 ₽/1M против медианы 2.29 ₽/1M у 19 похожих лотов; аналоги по объёму: 0.6×–1.7× от вашего объёма</div>
+    </div>
+    <div class="rec p1">
+      <div class="title">
+        <span class="badge p1">P1</span>
+        <span class="badge rule">R2</span>
+        Дешевле аналогов на 95%: ⚡ GLM-5.3 Flash Uncensored · Claude Opus 5.6 / DeepSeek 1017…
+      </div>
+      <div class="action">Есть запас поднять цену до 3.27 ₽/1M за 1M токенов (≈1 634 ₽ за объём) без потери позиции.</div>
+      <div class="ev">лот 0.1730 ₽/1M против медианы 3.27 ₽/1M у 14 похожих лотов; аналоги по объёму: 0.6×–1.7× от вашего объёма</div>
+    </div>
+    <div class="rec p1">
+      <div class="title">
+        <span class="badge p1">P1</span>
+        <span class="badge rule">R2</span>
+        Дешевле аналогов на 74%: ⚡ GLM-5.3 Flash Uncensored · Claude Opus 5.6 / DeepSeek 1017…
+      </div>
+      <div class="action">Есть запас поднять цену до 0.5754 ₽/1M за 1M токенов (≈1 726 ₽ за объём) без потери позиции.</div>
+      <div class="ev">лот 0.1523 ₽/1M против медианы 0.5754 ₽/1M у 4 похожих лотов; аналоги по объёму: 0.6×–1.7× от вашего объёма; выборка маленькая, стоит перепроверить</div>
+    </div>
+    <div class="rec p1">
+      <div class="title">
+        <span class="badge p1">P1</span>
+        <span class="badge rule">R2</span>
+        Дешевле аналогов на 85%: ⚡ GLM-5.3 Flash Uncensored · Claude Opus 5.6 / DeepSeek 1017…
+      </div>
+      <div class="action">Есть запас поднять цену до 0.9938 ₽/1M за 1M токенов (≈4 969 ₽ за объём) без потери позиции.</div>
+      <div class="ev">лот 0.1490 ₽/1M против медианы 0.9938 ₽/1M у 3 похожих лотов; аналоги по объёму: 0.6×–1.7× от вашего объёма; выборка маленькая, стоит перепроверить</div>
+    </div>
+    <div class="rec p1">
+      <div class="title">
+        <span class="badge p1">P1</span>
+        <span class="badge rule">R2</span>
+        Дешевле аналогов на 85%: ⚡ GLM-5.3 Flash Uncensored · Claude Opus 5.6 / DeepSeek 1017…
+      </div>
+      <div class="action">Есть запас поднять цену до 0.9490 ₽/1M за 1M токенов (≈9 490 ₽ за объём) без потери позиции.</div>
+      <div class="ev">лот 0.1459 ₽/1M против медианы 0.9490 ₽/1M у 5 похожих лотов; аналоги по объёму: 0.4×–2.5× от вашего объёма</div>
+    </div>
+    <div class="rec p1">
+      <div class="title">
+        <span class="badge p1">P1</span>
+        <span class="badge rule">R2</span>
+        Дешевле аналогов на 87%: ⚡ GLM-5.3 Flash Uncensored · Claude Opus 5.6 / DeepSeek 1017…
+      </div>
+      <div class="action">Есть запас поднять цену до 0.9389 ₽/1M за 1M токенов (≈23 472 ₽ за объём) без потери позиции.</div>
+      <div class="ev">лот 0.1196 ₽/1M против медианы 0.9389 ₽/1M у 4 похожих лотов; аналоги по объёму: 0.4×–2.5× от вашего объёма; выборка маленькая, стоит перепроверить</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R3</span>
+        Большие разрывы между паками
+      </div>
+      <div class="action">Добавить промежуточный пак, чтобы покупатель не прыгал сразу через порядок объёма.</div>
+      <div class="ev">10M → 100M (в 10 раз)</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R8</span>
+        Свободная зона 0.001–0.003 за 1M токенов
+      </div>
+      <div class="action">Проверить лот с ценой в диапазоне 0.001–0.003 за 1M токенов: предложения мало, а спрос выше среднего.</div>
+      <div class="ev">в зоне 4 лотов при среднем 3077.8 отзывов на лот у их продавцов против 1122.6 в среднем по категории</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R8</span>
+        Свободная зона 300–1 000 за 1M токенов
+      </div>
+      <div class="action">Проверить лот с ценой в диапазоне 300–1 000 за 1M токенов: предложения мало, а спрос выше среднего.</div>
+      <div class="ev">в зоне 12 лотов при среднем 4246.9 отзывов на лот у их продавцов против 1122.6 в среднем по категории</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R9</span>
+        Сверхдешёвые лоты-якоря: 2 шт.
+      </div>
+      <div class="action">Оставить один пробник для входа, а остальные дешёвые лоты объединить или поднять: обилие цен в 5–15 ₽ снижает средний чек.</div>
+      <div class="ev">цены: 3.85 ₽, 18.99 ₽</div>
+    </div>
+
+  </details>
+  <details open>
+    <summary>
+      <b>Услуги DeepSeek</b> <span class="muted">· DeepSeek</span>      — 1389 лотов, 311 продавцов
+· задач: 2<span class="badge no">вас нет</span>    </summary>
+
+    <div class="grid2" style="margin-top:14px">
+      <div class="panel">
+        <h3 style="margin-top:0">Рынок</h3>
+        <table>
+          <tr><th>Метрика</th><th class="num-col">Значение</th></tr>
+          <tr><td>Лотов / продавцов</td><td class="num-col">1389 / 311</td></tr>
+          <tr><td>Цена лота, медиана</td><td class="num-col">77.29 ₽</td></tr>
+          <tr><td>Цена лота, p25–p75</td><td class="num-col">10.54 ₽ – 250 ₽</td></tr>
+          <tr><td>Цена за 1M токенов, медиана</td><td class="num-col">0.7565</td></tr>
+          <tr><td>Лотов с распознанным объёмом</td><td class="num-col">186 из 1389</td></tr>
+          <tr><td>Автовыдача в категории</td><td class="num-col">0%</td></tr>
+          <tr><td>Продавцов онлайн</td><td class="num-col">75%</td></tr>
+          <tr><td>Лотов с промо</td><td class="num-col">0.0%</td></tr>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin-top:0">Распределение цен за 1M токенов</h3>
+        <div class="bars">
+          <div class="bar-col">
+            <div class="bar-cnt">109</div>
+            <div class="bar " style="height: 100.0%"></div>
+            <div class="bar-lbl">0.3–1</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">39</div>
+            <div class="bar " style="height: 35.8%"></div>
+            <div class="bar-lbl">1–3</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">17</div>
+            <div class="bar opp" style="height: 15.6%"></div>
+            <div class="bar-lbl">3–10</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">21</div>
+            <div class="bar " style="height: 19.3%"></div>
+            <div class="bar-lbl">30–100</div>
+          </div>
+        </div>
+        <div class="small muted">Зелёным — зоны, где спрос выше среднего, а предложения меньше.</div>
+      </div>
+    </div>
+
+
+    <h3>Свободные зоны</h3>
+    <table>
+      <tr><th>Диапазон ₽/1M</th><th class="num-col">Лотов</th><th class="num-col">Отзывов на лот</th></tr>
+      <tr><td>3–10</td><td class="num-col">17</td><td class="num-col">1410.3</td></tr>
+    </table>
+
+    <h3>Конкуренты сверху</h3>
+    <table>
+      <tr>
+        <th>Продавец</th><th class="num-col">Балл</th><th class="num-col">Отзывы</th>
+        <th class="num-col">Рейтинг</th><th>Онлайн</th><th class="num-col">Авто</th>
+        <th class="num-col">Лотов</th><th>Цены</th><th>Модели</th>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/595207/">TAXAl2</a></td>
+        <td class="num-col">75.0</td>
+        <td class="num-col">13906</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">11</td>
+        <td class="nowrap small">1.17 ₽ – 8 666 ₽</td>
+        <td class="small">DeepSeek, GPT-5, Claude</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/3286547/">T10NF</a></td>
+        <td class="num-col">74.8</td>
+        <td class="num-col">13401</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">5</td>
+        <td class="nowrap small">385 ₽ – 18 490 ₽</td>
+        <td class="small">DeepSeek</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/2448145/">nutellals</a></td>
+        <td class="num-col">74.7</td>
+        <td class="num-col">12860</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">1</td>
+        <td class="nowrap small">154 ₽ – 154 ₽</td>
+        <td class="small"></td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/1106292/">sloniksky</a></td>
+        <td class="num-col">73.2</td>
+        <td class="num-col">9133</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">1</td>
+        <td class="nowrap small">154 ₽ – 154 ₽</td>
+        <td class="small"></td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/4974776/">shtormkiss</a></td>
+        <td class="num-col">72.1</td>
+        <td class="num-col">7005</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">1</td>
+        <td class="nowrap small">154 ₽ – 154 ₽</td>
+        <td class="small"></td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/7620265/">BasilisksTeam</a></td>
+        <td class="num-col">70.8</td>
+        <td class="num-col">5129</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">1</td>
+        <td class="nowrap small">154 ₽ – 154 ₽</td>
+        <td class="small"></td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/4939117/">levetro</a></td>
+        <td class="num-col">68.3</td>
+        <td class="num-col">2807</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">20</td>
+        <td class="nowrap small">10.26 ₽ – 10.26 ₽</td>
+        <td class="small">ChatGPT, Claude, DeepSeek</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/2964255/">Pozitv</a></td>
+        <td class="num-col">67.8</td>
+        <td class="num-col">2477</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">14</td>
+        <td class="nowrap small">351 ₽ – 351 ₽</td>
+        <td class="small">DeepSeek</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/4776708/">tarichso2</a></td>
+        <td class="num-col">66.4</td>
+        <td class="num-col">1807</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">13</td>
+        <td class="nowrap small">296 ₽ – 17 554 ₽</td>
+        <td class="small">DeepSeek</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/14177878/">Bandjome</a></td>
+        <td class="num-col">66.0</td>
+        <td class="num-col">1644</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">1</td>
+        <td class="nowrap small">133 ₽ – 133 ₽</td>
+        <td class="small">DeepSeek</td>
+      </tr>
+    </table>
+
+    <details>
+      <summary>Какие модели продают в категории</summary>
+      <div class="small muted" style="margin-top:8px">
+<span class="badge rule">DeepSeek · 500</span> <span class="badge rule">DeepSeek V4.1 · 238</span> <span class="badge rule">DeepSeek V4 Flash · 206</span> <span class="badge rule">DeepSeek V4 Pro · 96</span> <span class="badge rule">Claude · 70</span> <span class="badge rule">GLM · 37</span> <span class="badge rule">Gemini · 36</span> <span class="badge rule">ChatGPT · 30</span> <span class="badge rule">Kimi · 30</span> <span class="badge rule">Qwen · 23</span> <span class="badge rule">Claude Opus · 22</span> <span class="badge rule">DeepSeek R1 · 19</span>       </div>
+    </details>
+
+    <h3>Рекомендации по категории</h3>
+    <div class="rec p1">
+      <div class="title">
+        <span class="badge p1">P1</span>
+        <span class="badge rule">R12</span>
+        Вас нет в категории, где идёт торговля
+      </div>
+      <div class="action">Проверить запуск лотов здесь: медиана цены 77.29 ₽, цена за 1M токенов около 0.7565 ₽/1M.</div>
+      <div class="ev">1389 лотов от 311 продавцов, суммарно 643057 отзывов</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R8</span>
+        Свободная зона 3–10 за 1M токенов
+      </div>
+      <div class="action">Проверить лот с ценой в диапазоне 3–10 за 1M токенов: предложения мало, а спрос выше среднего.</div>
+      <div class="ev">в зоне 17 лотов при среднем 1410.3 отзывов на лот у их продавцов против 990.5 в среднем по категории</div>
+    </div>
+
+  </details>
+  <details open>
+    <summary>
+      <b>Услуги Hailuo AI</b> <span class="muted">· Hailuo AI</span>      — 621 лотов, 106 продавцов
+· задач: 13<span class="badge ok">вы есть</span>    </summary>
+
+    <div class="grid2" style="margin-top:14px">
+      <div class="panel">
+        <h3 style="margin-top:0">Рынок</h3>
+        <table>
+          <tr><th>Метрика</th><th class="num-col">Значение</th></tr>
+          <tr><td>Лотов / продавцов</td><td class="num-col">621 / 106</td></tr>
+          <tr><td>Цена лота, медиана</td><td class="num-col">274 ₽</td></tr>
+          <tr><td>Цена лота, p25–p75</td><td class="num-col">55.55 ₽ – 3 244 ₽</td></tr>
+          <tr><td>Цена за 1M токенов, медиана</td><td class="num-col">5.75</td></tr>
+          <tr><td>Лотов с распознанным объёмом</td><td class="num-col">26 из 621</td></tr>
+          <tr><td>Автовыдача в категории</td><td class="num-col">0%</td></tr>
+          <tr><td>Продавцов онлайн</td><td class="num-col">80%</td></tr>
+          <tr><td>Лотов с промо</td><td class="num-col">0.0%</td></tr>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin-top:0">Распределение цен за 1M токенов</h3>
+        <div class="bars">
+          <div class="bar-col">
+            <div class="bar-cnt">6</div>
+            <div class="bar opp" style="height: 33.3%"></div>
+            <div class="bar-lbl">1–3</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">18</div>
+            <div class="bar " style="height: 100.0%"></div>
+            <div class="bar-lbl">3–10</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">1</div>
+            <div class="bar " style="height: 5.6%"></div>
+            <div class="bar-lbl">10–30</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-cnt">1</div>
+            <div class="bar " style="height: 5.6%"></div>
+            <div class="bar-lbl">30–100</div>
+          </div>
+        </div>
+        <div class="small muted">Зелёным — зоны, где спрос выше среднего, а предложения меньше.</div>
+      </div>
+    </div>
+
+    <h3>Ваши лоты против рынка</h3>
+    <table>
+      <tr>
+        <th>Лот</th><th>Объём</th><th class="num-col">Цена</th><th class="num-col">₽/1M</th>
+        <th class="num-col">Медиана аналогов ₽/1M</th><th class="num-col">Отклонение</th>
+        <th class="num-col">Аналогов</th><th>Авто</th>
+      </tr>
+      <tr>
+        <td>⚡ MiniMax M3.1 Flash · Claude Opus 5.6 / DeepSeek 1017 ┃ NEXUS API ┃ 1…</td>
+        <td class="nowrap">—</td>
+        <td class="num-col nowrap">3.85 ₽</td>
+        <td class="num-col nowrap">—</td>
+        <td class="num-col nowrap">6.28</td>
+        <td class="num-col nowrap">
+<span class="muted">—</span>        </td>
+        <td class="num-col">14</td>
+        <td><span class="badge no">нет</span></td>
+      </tr>
+      <tr>
+        <td>⚡ MiniMax M3.1 Flash · Claude Opus 5.6 / DeepSeek 1017 ┃ NEXUS API ┃ 1…</td>
+        <td class="nowrap">—</td>
+        <td class="num-col nowrap">18.99 ₽</td>
+        <td class="num-col nowrap">—</td>
+        <td class="num-col nowrap">6.28</td>
+        <td class="num-col nowrap">
+<span class="muted">—</span>        </td>
+        <td class="num-col">14</td>
+        <td><span class="badge no">нет</span></td>
+      </tr>
+      <tr>
+        <td>⚡ MiniMax M3.1 Flash · Claude Opus 5.6 / DeepSeek 1017 ┃ NEXUS API ┃ 3…</td>
+        <td class="nowrap">—</td>
+        <td class="num-col nowrap">53.99 ₽</td>
+        <td class="num-col nowrap">—</td>
+        <td class="num-col nowrap">6.28</td>
+        <td class="num-col nowrap">
+<span class="muted">—</span>        </td>
+        <td class="num-col">14</td>
+        <td><span class="badge no">нет</span></td>
+      </tr>
+      <tr>
+        <td>⚡ MiniMax M3.1 Flash · Claude Opus 5.6 / DeepSeek 1017 ┃ NEXUS API ┃ 5…</td>
+        <td class="nowrap">—</td>
+        <td class="num-col nowrap">86.49 ₽</td>
+        <td class="num-col nowrap">—</td>
+        <td class="num-col nowrap">6.28</td>
+        <td class="num-col nowrap">
+<span class="muted">—</span>        </td>
+        <td class="num-col">14</td>
+        <td><span class="badge no">нет</span></td>
+      </tr>
+      <tr>
+        <td>⚡ MiniMax M3.1 Flash · Claude Opus 5.6 / DeepSeek 1017 ┃ NEXUS API ┃ 1…</td>
+        <td class="nowrap">—</td>
+        <td class="num-col nowrap">164 ₽</td>
+        <td class="num-col nowrap">—</td>
+        <td class="num-col nowrap">6.28</td>
+        <td class="num-col nowrap">
+<span class="muted">—</span>        </td>
+        <td class="num-col">14</td>
+        <td><span class="badge no">нет</span></td>
+      </tr>
+      <tr>
+        <td>⚡ MiniMax M3.1 Flash · Claude Opus 5.6 / DeepSeek 1017 ┃ NEXUS API ┃ 2…</td>
+        <td class="nowrap">—</td>
+        <td class="num-col nowrap">314 ₽</td>
+        <td class="num-col nowrap">—</td>
+        <td class="num-col nowrap">6.28</td>
+        <td class="num-col nowrap">
+<span class="muted">—</span>        </td>
+        <td class="num-col">14</td>
+        <td><span class="badge no">нет</span></td>
+      </tr>
+      <tr>
+        <td>⚡ MiniMax M3.1 Flash · Claude Opus 5.6 / DeepSeek 1017 ┃ NEXUS API ┃ 3…</td>
+        <td class="nowrap">—</td>
+        <td class="num-col nowrap">457 ₽</td>
+        <td class="num-col nowrap">—</td>
+        <td class="num-col nowrap">6.28</td>
+        <td class="num-col nowrap">
+<span class="muted">—</span>        </td>
+        <td class="num-col">14</td>
+        <td><span class="badge no">нет</span></td>
+      </tr>
+      <tr>
+        <td>⚡ MiniMax M3.1 Flash · Claude Opus 5.6 / DeepSeek 1017 ┃ NEXUS API ┃ 5…</td>
+        <td class="nowrap">—</td>
+        <td class="num-col nowrap">745 ₽</td>
+        <td class="num-col nowrap">—</td>
+        <td class="num-col nowrap">6.28</td>
+        <td class="num-col nowrap">
+<span class="muted">—</span>        </td>
+        <td class="num-col">14</td>
+        <td><span class="badge no">нет</span></td>
+      </tr>
+      <tr>
+        <td>⚡ MiniMax M3.1 Flash · Claude Opus 5.6 / DeepSeek 1017 ┃ NEXUS API ┃ 1…</td>
+        <td class="nowrap">—</td>
+        <td class="num-col nowrap">1 459 ₽</td>
+        <td class="num-col nowrap">—</td>
+        <td class="num-col nowrap">6.28</td>
+        <td class="num-col nowrap">
+<span class="muted">—</span>        </td>
+        <td class="num-col">14</td>
+        <td><span class="badge no">нет</span></td>
+      </tr>
+      <tr>
+        <td>⚡ MiniMax M3.1 Flash · Claude Opus 5.6 / DeepSeek 1017 ┃ NEXUS API ┃ 2…</td>
+        <td class="nowrap">—</td>
+        <td class="num-col nowrap">2 990 ₽</td>
+        <td class="num-col nowrap">—</td>
+        <td class="num-col nowrap">6.28</td>
+        <td class="num-col nowrap">
+<span class="muted">—</span>        </td>
+        <td class="num-col">14</td>
+        <td><span class="badge no">нет</span></td>
+      </tr>
+    </table>
+
+    <h3>Свободные зоны</h3>
+    <table>
+      <tr><th>Диапазон ₽/1M</th><th class="num-col">Лотов</th><th class="num-col">Отзывов на лот</th></tr>
+      <tr><td>1–3</td><td class="num-col">6</td><td class="num-col">5330.0</td></tr>
+    </table>
+
+    <h3>Конкуренты сверху</h3>
+    <table>
+      <tr>
+        <th>Продавец</th><th class="num-col">Балл</th><th class="num-col">Отзывы</th>
+        <th class="num-col">Рейтинг</th><th>Онлайн</th><th class="num-col">Авто</th>
+        <th class="num-col">Лотов</th><th>Цены</th><th>Модели</th>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/7270081/">Acclair</a></td>
+        <td class="num-col">75.0</td>
+        <td class="num-col">49670</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">1</td>
+        <td class="nowrap small">508 ₽ – 508 ₽</td>
+        <td class="small"></td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/445652/">Isengardwow</a></td>
+        <td class="num-col">71.6</td>
+        <td class="num-col">19989</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">6</td>
+        <td class="nowrap small">583 ₽ – 31 344 ₽</td>
+        <td class="small"></td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/1858601/">NeSWeaK</a></td>
+        <td class="num-col">71.1</td>
+        <td class="num-col">17335</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">6</td>
+        <td class="nowrap small">648 ₽ – 11 240 ₽</td>
+        <td class="small"></td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/15237335/">ranger007</a></td>
+        <td class="num-col">70.3</td>
+        <td class="num-col">14103</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">4</td>
+        <td class="nowrap small">660 ₽ – 10 998 ₽</td>
+        <td class="small"></td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/7373873/">Nigach</a></td>
+        <td class="num-col">67.9</td>
+        <td class="num-col">7326</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">2</td>
+        <td class="nowrap small">1.10 ₽ – 1.10 ₽</td>
+        <td class="small"></td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/5779752/">NestinYT</a></td>
+        <td class="num-col">67.5</td>
+        <td class="num-col">6567</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">3</td>
+        <td class="nowrap small">3 354 ₽ – 10 448 ₽</td>
+        <td class="small"></td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/15857327/">theblesswield</a></td>
+        <td class="num-col">66.7</td>
+        <td class="num-col">5330</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">6</td>
+        <td class="nowrap small">63.00 ₽ – 2 475 ₽</td>
+        <td class="small">MiniMax</td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/9982079/">Gyiuc</a></td>
+        <td class="num-col">66.5</td>
+        <td class="num-col">4984</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">6</td>
+        <td class="nowrap small">791 ₽ – 13 713 ₽</td>
+        <td class="small"></td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/2712226/">OLEHOI</a></td>
+        <td class="num-col">66.3</td>
+        <td class="num-col">4676</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">3</td>
+        <td class="nowrap small">1.10 ₽ – 1.10 ₽</td>
+        <td class="small"></td>
+      </tr>
+      <tr>
+        <td><a href="https://funpay.com/users/9161299/">lattn2005</a></td>
+        <td class="num-col">65.7</td>
+        <td class="num-col">3977</td>
+        <td class="num-col">5.0</td>
+        <td><span class="badge ok">да</span></td>
+        <td class="num-col">0%</td>
+        <td class="num-col">6</td>
+        <td class="nowrap small">635 ₽ – 11 017 ₽</td>
+        <td class="small"></td>
+      </tr>
+    </table>
+
+    <details>
+      <summary>Какие модели продают в категории</summary>
+      <div class="small muted" style="margin-top:8px">
+<span class="badge rule">MiniMax · 108</span> <span class="badge rule">Claude Opus · 53</span> <span class="badge rule">DeepSeek · 30</span> <span class="badge rule">GPT-6 · 24</span> <span class="badge rule">ChatGPT · 23</span> <span class="badge rule">Gemini · 16</span> <span class="badge rule">Claude · 7</span> <span class="badge rule">Kimi · 7</span> <span class="badge rule">Codex · 6</span> <span class="badge rule">Cursor · 4</span> <span class="badge rule">Cline · 4</span> <span class="badge rule">Grok · 3</span>       </div>
+    </details>
+
+    <h3>Рекомендации по категории</h3>
+    <div class="rec p1">
+      <div class="title">
+        <span class="badge p1">P1</span>
+        <span class="badge rule">R4</span>
+        В описаниях нет аргументов, которые используют лидеры
+      </div>
+      <div class="action">Добавить в описания лотов: гарант, пополнен, гарантия. Формулировать как факт, например «автовыдача 24/7», «гарантия и замена ключа».</div>
+      <div class="ev">эти слова встречаются у 19 лотов конкурентов сверху, но отсутствуют во всех ваших описаниях в категории</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R2</span>
+        Нет прямых аналогов по объёму: ⚡ MiniMax M3.1 Flash · Claude Opus 5.6 / DeepSeek 1017 ┃ NEX…
+      </div>
+      <div class="action">Сравнивать цену не с чем. Это либо ваше преимущество (никто не предлагает такой объём), либо спрос на такой объём не сформирован — проверить по заказам.</div>
+      <div class="ev">объём не определён; сравнение по модели DeepSeek даёт 14 лотов и 6.28 ₽/1M, но объёмы у них другие</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R2</span>
+        Нет прямых аналогов по объёму: ⚡ MiniMax M3.1 Flash · Claude Opus 5.6 / DeepSeek 1017 ┃ NEX…
+      </div>
+      <div class="action">Сравнивать цену не с чем. Это либо ваше преимущество (никто не предлагает такой объём), либо спрос на такой объём не сформирован — проверить по заказам.</div>
+      <div class="ev">объём не определён; сравнение по модели DeepSeek даёт 14 лотов и 6.28 ₽/1M, но объёмы у них другие</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R2</span>
+        Нет прямых аналогов по объёму: ⚡ MiniMax M3.1 Flash · Claude Opus 5.6 / DeepSeek 1017 ┃ NEX…
+      </div>
+      <div class="action">Сравнивать цену не с чем. Это либо ваше преимущество (никто не предлагает такой объём), либо спрос на такой объём не сформирован — проверить по заказам.</div>
+      <div class="ev">объём не определён; сравнение по модели DeepSeek даёт 14 лотов и 6.28 ₽/1M, но объёмы у них другие</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R2</span>
+        Нет прямых аналогов по объёму: ⚡ MiniMax M3.1 Flash · Claude Opus 5.6 / DeepSeek 1017 ┃ NEX…
+      </div>
+      <div class="action">Сравнивать цену не с чем. Это либо ваше преимущество (никто не предлагает такой объём), либо спрос на такой объём не сформирован — проверить по заказам.</div>
+      <div class="ev">объём не определён; сравнение по модели DeepSeek даёт 14 лотов и 6.28 ₽/1M, но объёмы у них другие</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R2</span>
+        Нет прямых аналогов по объёму: ⚡ MiniMax M3.1 Flash · Claude Opus 5.6 / DeepSeek 1017 ┃ NEX…
+      </div>
+      <div class="action">Сравнивать цену не с чем. Это либо ваше преимущество (никто не предлагает такой объём), либо спрос на такой объём не сформирован — проверить по заказам.</div>
+      <div class="ev">объём не определён; сравнение по модели DeepSeek даёт 14 лотов и 6.28 ₽/1M, но объёмы у них другие</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R2</span>
+        Нет прямых аналогов по объёму: ⚡ MiniMax M3.1 Flash · Claude Opus 5.6 / DeepSeek 1017 ┃ NEX…
+      </div>
+      <div class="action">Сравнивать цену не с чем. Это либо ваше преимущество (никто не предлагает такой объём), либо спрос на такой объём не сформирован — проверить по заказам.</div>
+      <div class="ev">объём не определён; сравнение по модели DeepSeek даёт 14 лотов и 6.28 ₽/1M, но объёмы у них другие</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R2</span>
+        Нет прямых аналогов по объёму: ⚡ MiniMax M3.1 Flash · Claude Opus 5.6 / DeepSeek 1017 ┃ NEX…
+      </div>
+      <div class="action">Сравнивать цену не с чем. Это либо ваше преимущество (никто не предлагает такой объём), либо спрос на такой объём не сформирован — проверить по заказам.</div>
+      <div class="ev">объём не определён; сравнение по модели DeepSeek даёт 14 лотов и 6.28 ₽/1M, но объёмы у них другие</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R2</span>
+        Нет прямых аналогов по объёму: ⚡ MiniMax M3.1 Flash · Claude Opus 5.6 / DeepSeek 1017 ┃ NEX…
+      </div>
+      <div class="action">Сравнивать цену не с чем. Это либо ваше преимущество (никто не предлагает такой объём), либо спрос на такой объём не сформирован — проверить по заказам.</div>
+      <div class="ev">объём не определён; сравнение по модели DeepSeek даёт 14 лотов и 6.28 ₽/1M, но объёмы у них другие</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R2</span>
+        Нет прямых аналогов по объёму: ⚡ MiniMax M3.1 Flash · Claude Opus 5.6 / DeepSeek 1017 ┃ NEX…
+      </div>
+      <div class="action">Сравнивать цену не с чем. Это либо ваше преимущество (никто не предлагает такой объём), либо спрос на такой объём не сформирован — проверить по заказам.</div>
+      <div class="ev">объём не определён; сравнение по модели DeepSeek даёт 14 лотов и 6.28 ₽/1M, но объёмы у них другие</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R2</span>
+        Нет прямых аналогов по объёму: ⚡ MiniMax M3.1 Flash · Claude Opus 5.6 / DeepSeek 1017 ┃ NEX…
+      </div>
+      <div class="action">Сравнивать цену не с чем. Это либо ваше преимущество (никто не предлагает такой объём), либо спрос на такой объём не сформирован — проверить по заказам.</div>
+      <div class="ev">объём не определён; сравнение по модели DeepSeek даёт 14 лотов и 6.28 ₽/1M, но объёмы у них другие</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R8</span>
+        Свободная зона 1–3 за 1M токенов
+      </div>
+      <div class="action">Проверить лот с ценой в диапазоне 1–3 за 1M токенов: предложения мало, а спрос выше среднего.</div>
+      <div class="ev">в зоне 6 лотов при среднем 5330.0 отзывов на лот у их продавцов против 1718.8 в среднем по категории</div>
+    </div>
+    <div class="rec p2">
+      <div class="title">
+        <span class="badge p2">P2</span>
+        <span class="badge rule">R9</span>
+        Сверхдешёвые лоты-якоря: 2 шт.
+      </div>
+      <div class="action">Оставить один пробник для входа, а остальные дешёвые лоты объединить или поднять: обилие цен в 5–15 ₽ снижает средний чек.</div>
+      <div class="ev">цены: 3.85 ₽, 18.99 ₽</div>
+    </div>
+
+  </details>
+
+  <footer>
+    Отчёт построен по публичным страницам FunPay. Разметка сайта может измениться —
+    если числа выглядят странно, сначала проверьте парсер тестами (<code>python -m pytest</code>).
+    Спрос оценивается косвенно, по числу отзывов продавцов: точных данных о продажах FunPay не публикует.
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var REPO = "xyesos6567/funpay-market-analyzer";
+  var WORKFLOW = "analyze.yml";
+  var TOKEN_KEY = "fpa_github_token";
+  var API = "https://api.github.com";
+
+  var btn = document.getElementById("refresh-btn");
+  var status = document.getElementById("refresh-status");
+  var tokenBlock = document.getElementById("token-block");
+  var tokenInput = document.getElementById("token-input");
+  var tokenSave = document.getElementById("token-save");
+  var tokenClear = document.getElementById("token-clear");
+  var tokenCreate = document.getElementById("token-create-link");
+
+  if (!btn) return;
+
+  // Ссылка сразу с нужными правами: меньше шансов выбрать лишнее.
+  tokenCreate.href = "https://github.com/settings/personal-access-tokens/new"
+    + "?name=funpay-report-refresh"
+    + "&description=" + encodeURIComponent("Refresh market report")
+    + "&target_name=" + encodeURIComponent(REPO.split("/")[0])
+    + "&expires_in=90";
+
+  function setStatus(text, kind) {
+    status.textContent = text || "";
+    status.style.color = kind === "err" ? "var(--p0)" : (kind === "ok" ? "var(--ok)" : "");
+  }
+
+  function getToken() {
+    try { return localStorage.getItem(TOKEN_KEY) || ""; } catch (e) { return ""; }
+  }
+  function setToken(value) {
+    try {
+      if (value) localStorage.setItem(TOKEN_KEY, value);
+      else localStorage.removeItem(TOKEN_KEY);
+    } catch (e) { /* приватный режим — токен просто не сохранится */ }
+  }
+
+  function api(path, options) {
+    var opts = options || {};
+    opts.headers = Object.assign({
+      "Accept": "application/vnd.github+json",
+      "Authorization": "Bearer " + getToken(),
+      "X-GitHub-Api-Version": "2022-11-28"
+    }, opts.headers || {});
+    return fetch(API + path, opts).then(function (r) {
+      if (r.status === 204) return null;
+      return r.json().then(function (body) {
+        if (!r.ok) {
+          var err = new Error((body && body.message) || ("HTTP " + r.status));
+          err.status = r.status;
+          throw err;
+        }
+        return body;
+      });
+    });
+  }
+
+  function showTokenForm() {
+    tokenBlock.hidden = false;
+    tokenInput.focus();
+  }
+
+  tokenSave.addEventListener("click", function () {
+    var value = tokenInput.value.trim();
+    if (!value) return;
+    setToken(value);
+    tokenInput.value = "";
+    tokenBlock.hidden = true;
+    setStatus("Токен сохранён. Нажмите «Обновить сейчас».", "ok");
+  });
+
+  tokenClear.addEventListener("click", function () {
+    setToken("");
+    tokenInput.value = "";
+    setStatus("Токен удалён из браузера.");
+  });
+
+  function pollRun(startedAt) {
+    var attempt = 0;
+    var maxAttempts = 60; // ~5 минут
+    var timer = setInterval(function () {
+      attempt++;
+      api("/repos/" + REPO + "/actions/runs?event=workflow_dispatch&per_page=5")
+        .then(function (data) {
+          var run = (data.workflow_runs || []).filter(function (r) {
+            return r.created_at && new Date(r.created_at).getTime() >= startedAt - 5000;
+          })[0];
+
+          if (!run) {
+            setStatus("Сбор запускается… " + attempt * 5 + " с");
+            return;
+          }
+          if (run.status === "completed") {
+            clearInterval(timer);
+            if (run.conclusion === "success") {
+              setStatus("Готово. Загружаю свежие данные…", "ok");
+              setTimeout(function () {
+                location.href = location.pathname + "?t=" + Date.now();
+              }, 1200);
+            } else {
+              setStatus("Сбор завершился с ошибкой (" + run.conclusion + "). " +
+                        "Подробности: " + run.html_url, "err");
+              btn.disabled = false;
+              btn.textContent = "↻ Обновить сейчас";
+            }
+            return;
+          }
+          setStatus("Сбор идёт… " + attempt * 5 + " с");
+        })
+        .catch(function (err) {
+          // Неверный токен или нет прав — дальше опрашивать бессмысленно.
+          if (err.status === 401 || err.status === 403 || err.status === 404) {
+            clearInterval(timer);
+            setStatus("GitHub отклонил токен: " + err.message, "err");
+            btn.disabled = false;
+            btn.textContent = "↻ Обновить сейчас";
+            showTokenForm();
+            return;
+          }
+          if (attempt > maxAttempts) {
+            clearInterval(timer);
+            setStatus("Сбор не завершился за 5 минут. Проверьте запуск на GitHub.", "err");
+            btn.disabled = false;
+            btn.textContent = "↻ Обновить сейчас";
+          }
+        });
+    }, 5000);
+  }
+
+  btn.addEventListener("click", function () {
+    if (!getToken()) {
+      setStatus("Сначала сохраните токен GitHub — это делается один раз.");
+      showTokenForm();
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "Запускаю…";
+    setStatus("Отправляю запрос на сбор…");
+
+    var startedAt = Date.now();
+    api("/repos/" + REPO + "/actions/workflows/" + WORKFLOW + "/dispatches", {
+      method: "POST",
+      body: JSON.stringify({ ref: "main" })
+    })
+      .then(function () {
+        btn.textContent = "Сбор идёт…";
+        setStatus("Запущено. Обычно занимает 1–2 минуты.");
+        pollRun(startedAt);
+      })
+      .catch(function (err) {
+        btn.disabled = false;
+        btn.textContent = "↻ Обновить сейчас";
+        if (err.status === 401) {
+          setStatus("Токен не подошёл. Вставьте действующий.", "err");
+          showTokenForm();
+        } else if (err.status === 403 || err.status === 404) {
+          setStatus("У токена нет права Actions: Read and write на репозиторий " + REPO, "err");
+          showTokenForm();
+        } else {
+          setStatus("Не удалось запустить: " + err.message, "err");
+        }
+      });
+  });
+})();
+</script>
+</body>
+</html>
